@@ -204,7 +204,7 @@ def main():
             if neu >= args.max or time.time() > t_end:
                 break
             sk = s['session_key']
-            print(f"→ {s.get('year')} {s.get('circuit_short_name')} {s['session_name']} ({sk})", flush=True)
+            print(f"-> {s.get('year')} {s.get('circuit_short_name')} {s['session_name']} ({sk})", flush=True)
             data = archive_full(api, s, weather) if s['session_name'] in FULL else archive_qual(api, s)
             p = os.path.join(ROOT, 's', f'{sk}.json')
             save(p, data)

@@ -1365,6 +1365,7 @@ body.mob .tch{width:140px}
 .sCard.devC{border-color:rgba(181,123,255,.5)}
 #gDisc{position:fixed;inset:0;z-index:9650;display:grid;place-items:center;padding:16px;background:rgba(2,5,10,.78);backdrop-filter:blur(6px)}#gDisc .gdC{max-width:560px;max-height:90vh;overflow:auto;background:#0d1420;border:1px solid rgba(255,179,64,.5);border-radius:16px;padding:22px 26px;color:#dde6f0;line-height:1.5}
 #gDisc small{color:#ffb340;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.16em}#gDisc h2{margin:4px 0 10px;font:800 28px "Barlow Condensed",sans-serif}#gDisc ul{padding-left:18px;margin:10px 0}#gDisc li{margin-bottom:6px}#gDisc .btn{margin-top:10px}
+.rtvCancel{margin-top:16px;pointer-events:auto}#rvOv .rtvCancel{position:relative;z-index:2}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -5968,7 +5969,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='57.6';
+const GAMEVER='57.7';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -12547,13 +12548,17 @@ rlVOpen=function(){let el=$('rlV');if(!el){el=document.createElement('div');el.i
 const RLS3={grn:['GRÜN','#2fd27a'],yel:['GELB','#ffd34d'],sc:['SAFETY CAR','#ffb340'],vsc:['VIRTUELLES SC','#ffb340'],red:['ROTE FLAGGE','#ff3b3b'],chq:['ZIEL','#fff']};
 {const ui=rlUi;rlUi=function(){const V=RL.V;if(!V||!$('rlV'))return;if(V.mode!=='replay')return ui.apply(this,arguments);
   const t=V.now,ord=rlOrder(V,t),ld=ord[0],lap=Math.max(0,rlLap(V,ld,t)),S=(()=>{let s='grn';for(const x of V.stat){if(x.t>t)break;s=x.s}return s})(),Sx=RLS3[S]||RLS3.grn;V.stNow=S;
-  $('rvF').innerHTML=`<span class="rvPill" style="--c:${Sx[1]}">${Sx[0]}</span>`;const el=t-V.t0;$('rvC').textContent=(el<0?'−':'')+rlCd(Math.abs(el)).replace(/^00:/,'');
+  rlSetH($('rvF'),`<span class="rvPill" style="--c:${Sx[1]}">${Sx[0]}</span>`);const el=t-V.t0;$('rvC').textContent=(el<0?'−':'')+rlCd(Math.abs(el)).replace(/^00:/,'');
   const tw=$('rvTw'),rh=clamp(Math.floor((innerHeight-150)/22),16,30);tw.style.setProperty('--rh',rh+'px');
-  tw.innerHTML=`<div class="rtvTh"><b>${t<V.t0?'START':'RUNDE '+Math.min(V.nLaps,Math.max(1,lap))+'<i>/'+V.nLaps+'</i>'}</b><span data-rl="gm">${V.gapLd?'ZUM FÜHRENDEN':'INTERVALL'}</span></div>`+ord.map((d,i)=>{const O=V.tl&&V.tl[d],dv=V.drv[d]||{},iv=rlIv(V,d,t),l=rlLap(V,d,t),ty=rlTyre(V,d,Math.max(1,l)),out=!O||t>O.last+2500||O.stops.some(s=>s.b===Infinity&&t>s.a),pit=rlInPit(V,d,t),np=V.pitL.filter(p=>p.d===d&&p.t<=t).length,pn=(V.pen[d]||[]).filter(p=>p.t<=t&&!(p.srv&&p.srv<=t)),inv=(V.inv[d]||[]).some(x=>x.a<=t&&x.b>t);
-      const v=V.gapLd?(iv&&iv.g):(iv&&iv.i),gap=out?'AUS':pit?'BOX':i===0?(t<V.t0?'':'Führung'):v!=null?(typeof v==='string'?v:'+'+v.toFixed(1).replace('.',',')):'';
-      return `<div class="rtvR ${V.cam.f===d?'on':''} ${out?'out':''}" data-rl="fo:${d}"><i>${i+1}</i><u style="background:#${dv.team_colour||'888'}"></u><b>${esc(dv.name_acronym||d)}${pn.map(p=>`<mark class="rvPn">${esc(p.txt)}</mark>`).join('')}${inv?'<mark class="rvIv">🔎</mark>':''}</b><span class="${out?'no':pit?'pit':''}">${gap}</span><em style="--c:${RLC[ty]||'#666'}">${ty?ty[0]:''}</em></div>`}).join('');
+  rlRows(tw,`<div class="rtvTh"><b>${t<V.t0?'START':'RUNDE '+Math.min(V.nLaps,Math.max(1,lap))+'<i>/'+V.nLaps+'</i>'}</b><span data-rl="gm">${V.gapLd?'ZUM FÜHRENDEN':'INTERVALL'}</span></div>`,ord.map((d,i)=>{const O=V.tl&&V.tl[d],dv=V.drv[d]||{},iv=rlIv(V,d,t),l=rlLap(V,d,t),ty=rlTyre(V,d,Math.max(1,l)),out=!O||t>O.last+2500||O.stops.some(s=>s.b===Infinity&&t>s.a),pit=rlInPit(V,d,t),np=V.pitL.filter(p=>p.d===d&&p.t<=t).length,pn=(V.pen[d]||[]).filter(p=>p.t<=t&&!(p.srv&&p.srv<=t)),inv=(V.inv[d]||[]).some(x=>x.a<=t&&x.b>t);
+      const dns=V.dns&&V.dns.has(d),pls=V.pls&&V.pls.has(d)&&t<V.t0+45000,v=V.gapLd?(iv&&iv.g):(iv&&iv.i),gap=dns?'DNS':pls?'BOXENGASSE':out?'AUS':pit?'BOX':i===0?(t<V.t0?'':'Führung'):v!=null?(typeof v==='string'?v:'+'+v.toFixed(1).replace('.',',')):'';
+      return `<div class="rtvR ${V.cam.f===d?'on':''} ${out?'out':''}" data-rl="fo:${d}"><i>${i+1}</i><u style="background:#${dv.team_colour||'888'}"></u><b>${esc(dv.name_acronym||d)}${pn.map(p=>`<mark class="rvPn">${esc(p.txt)}</mark>`).join('')}${inv?'<mark class="rvIv">🔎</mark>':''}</b><span class="${dns||out?'no':pls||pit?'pit':''}">${gap}</span><em style="--c:${RLC[ty]||'#666'}">${ty?ty[0]:''}</em></div>`}));
   const pct=(t-V.tA)/(V.tEnd-V.tA)*100,mk=V.ev.filter(e=>['sc','vsc','red','pen','inc','chq'].includes(e.k)).map(e=>`<i class="k-${e.k}" style="left:${(e.t-V.tA)/(V.tEnd-V.tA)*100}%"></i>`).join('');
-  $('rvBar').innerHTML=`<div class="rtvTl" data-rl="tl"><div class="rvTlB"><u style="width:${clamp(pct,0,100)}%"></u>${mk}</div></div><div class="rtvCt"><button class="rtvB pr" data-rl="pp">${V.play?'❚❚':'▶'}</button>${[1,2,4,8,16].map(s=>`<button class="rtvB ${V.sp===s?'on':''}" data-rl="sp:${s}">${s}×</button>`).join('')}<span class="rtvS"></span>${[['1','Nah'],['2','Mittel'],['3','Weit'],['0','Strecke']].map(z=>`<button class="rtvB ${!V.free&&V.cam.z===+z[0]?'on':''}" data-rl="cz:${z[0]}">${z[1]}</button>`).join('')}<button class="rtvB ${V.free?'warn':''}" data-rl="cf">${V.free?'Folgen':'Freie Kamera'}</button><span class="rtvS"></span><button class="rtvB" data-rl="lg">Protokoll</button></div>`}}
+  const bar=$('rvBar');rlSetH(bar,`<div class="rtvTl" data-rl="tl"><div class="rvTlB"><u></u>${mk}</div></div><div class="rtvCt"><button class="rtvB pr" data-rl="pp">${V.play?'❚❚':'▶'}</button>${[1,2,4,8,16].map(s=>`<button class="rtvB ${V.sp===s?'on':''}" data-rl="sp:${s}">${s}×</button>`).join('')}<span class="rtvS"></span>${[['1','Nah'],['2','Mittel'],['3','Weit'],['0','Strecke']].map(z=>`<button class="rtvB ${!V.free&&V.cam.z===+z[0]?'on':''}" data-rl="cz:${z[0]}">${z[1]}</button>`).join('')}<button class="rtvB ${V.free?'warn':''}" data-rl="cf">${V.free?'Folgen':'Freie Kamera'}</button><span class="rtvS"></span><button class="rtvB" data-rl="lg">Protokoll</button></div>`);const pu=bar.querySelector('.rvTlB u');if(pu)pu.style.width=clamp(pct,0,100)+'%'}}
+function rlSetH(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
+/* Kopf + Zeilen: nur geänderte Zeilen anfassen, Elemente bleiben bestehen (kein Flackern beim Hover) */
+function rlRows(el,head,rows){if(!el)return;if(!el._rw||el.children.length!==rows.length+1){el._h=null;el.innerHTML=head+rows.join('');el._rw=rows.slice();el._hd=head;return}
+  if(el._hd!==head){el.children[0].outerHTML=head;el._hd=head}for(let i=0;i<rows.length;i++){if(el._rw[i]===rows[i])continue;el._rw[i]=rows[i];const m=/^<div class="([^"]*)" data-rl="([^"]*)">([\s\S]*)<\/div>$/.exec(rows[i]),c=el.children[i+1];if(!m||!c){c.outerHTML=rows[i];continue}c.className=m[1];c.setAttribute('data-rl',m[2]);c.innerHTML=m[3]}}
 /* Einblendungen unten rechts und Funk */
 function r3L3(h,cls,ms){const el=$('rtvL3');if(!el)return;const d=document.createElement('div');d.className='rtvC '+(cls||'');d.innerHTML=h;el.appendChild(d);while(el.children.length>3)el.firstChild.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},ms||5000)}
 function r3Rad(V,e){const el=$('rtvRad');if(!el)return;const dv=V.drv[e.d]||{},on=$('rvRad')&&$('rvRad').checked&&V.sp<=2;el.style.setProperty('--c','#'+(dv.team_colour||'888'));
@@ -13014,9 +13019,9 @@ async function f1aJson(p){const r=await fetch(F1A.base+p,{cache:'no-cache'});if(
 async function f1aIdx(){if(F1A.idx&&Date.now()-F1A.idxAt<600000)return F1A.idx;F1A.idxAt=Date.now();try{F1A.idx=await f1aJson('index.json')}catch(_){F1A.idx=F1A.idx||{sessions:{},years:[]}}return F1A.idx}
 async function f1aMeta(y){const I=await f1aIdx();if(!(I.years||[]).includes(+y))return null;if(!F1A.meta[y]||Date.now()-F1A.meta[y].lt>600000){try{const m=await f1aJson(y+'/meta.json');m.lt=Date.now();F1A.meta[y]=m}catch(_){return F1A.meta[y]||null}}return F1A.meta[y]}
 function f1aFile(sk){if(!F1A.files[sk]){F1A.files[sk]=f1aJson('s/'+sk+'.json').catch(e=>{delete F1A.files[sk];throw e});F1A.order.push(sk);
-    while(F1A.order.length>3){const o=F1A.order.shift();delete F1A.files[o];delete F1A.dec[o]}}return F1A.files[sk]}
+    while(F1A.order.length>2){const o=F1A.order.shift();delete F1A.files[o];delete F1A.dec[o]}}return F1A.files[sk]}
 function f1aDec(sk,f){if(F1A.dec[sk])return F1A.dec[sk];const D={};for(const [d,o] of Object.entries(f.location||{})){const n=o.t.length,T=new Float64Array(n),X=new Int32Array(n),Y=new Int32Array(n);let t=o.t0,x=0,y=0;
-    for(let i=0;i<n;i++){t+=o.t[i];x+=o.x[i];y+=o.y[i];T[i]=t;X[i]=x;Y[i]=y}D[d]={T,X,Y}}return F1A.dec[sk]=D}
+    for(let i=0;i<n;i++){t+=o.t[i];x+=o.x[i];y+=o.y[i];T[i]=t;X[i]=x;Y[i]=y}D[d]={T,X,Y}}f.location=null;return F1A.dec[sk]=D}
 const f1aIso=t=>new Date(t).toISOString();
 function f1aParse(path){const i=path.indexOf('?'),ep=i<0?path:path.slice(0,i),P={};(i<0?'':path.slice(i+1)).split('&').forEach(s=>{const m=/^([a-z_]+)(=|>=|<=|>|<)(.*)$/.exec(s);if(m)P[m[1]+(m[2]==='='?'':m[2][0])]=decodeURIComponent(m[3])});return {ep,P}}
 async function f1aGet(path){const {ep,P}=f1aParse(path);const I=await f1aIdx();
@@ -13034,6 +13039,64 @@ async function f1aGet(path){const {ep,P}=f1aParse(path);const I=await f1aIdx();
 /* Hinweis anpassen: archivierte Rennen gehen trotz Sperre */
 {const rp=rlPaint;rlPaint=function(){rp.apply(this,arguments);const s=document.querySelector('#rlP .rlLive span');if(s&&RL.lockT>Date.now())s.textContent=tl('Gerade läuft eine Formel-1-Session, OpenF1 sperrt so lange den kostenlosen Zugang. Alle Rennen aus dem Archiv kannst du trotzdem ansehen; neue Rennen kommen automatisch ins Archiv, sobald die Session vorbei ist.')}}
 setTimeout(()=>{f1aIdx().catch(()=>{})},3000);
+/* =====================================================================
+   UNDER INVESTIGATION 57.7 – Rennrückblick (Echte Rennen): Ausfälle, Nicht-Starter,
+   Start aus der Boxengasse, Abbrechen beim Laden
+   ===================================================================== */
+{const rb=r3Build;r3Build=function(V){rb.apply(this,arguments);try{r3Fix(V)}catch(e){console.error(e)}}}
+function r3Fix(V){try{const C=r3Corners.c||(r3Corners.c=new WeakMap());if(!C.get(V.t))C.set(V.t,r3Corners(V.t))}catch(_){}const L=V.t.L,end=V.chqT||V.tEnd,stat=t=>{let s='grn';for(const x of V.stat){if(x.t>t)break;s=x.s}return s};
+  /* Nicht gestartet laut Ergebnis */
+  V.dns=new Set((V.res||[]).filter(r=>r.dns).map(r=>r.driver_number));
+  /* Start aus der Boxengasse: in der Startaufstellung, aber ohne Startplatz */
+  V.pls=new Set((V.grid||[]).filter(d=>!(V.slot&&V.slot[d])&&!V.dns.has(d)));
+  /* Datenlücken (eingefrorene/fehlende Positionen) mit den offiziellen Rundenzeiten füllen */
+  for(const k of Object.keys(V.tl)){const d=+k,O=V.tl[d],LP=(V.lapsBy[d]||[]).filter(l=>l.date_start).map(l=>({n:l.lap_number,t:rlMs(l.date_start),u:(l.lap_duration||0)*1000})).sort((a,b)=>a.t-b.t);if(LP.length<2)continue;
+    const lapD=t=>{let j=-1;for(let q=0;q<LP.length;q++){if(LP[q].t<=t)j=q;else break}if(j<0)return null;const a=LP[j],nx=LP[j+1],du=nx?nx.t-a.t:(a.u||90000);return (a.n-1)*L+L*clamp((t-a.t)/Math.max(1,du),0,1)};
+    let changed=false;for(let i=0;i<O.T.length-1;i++){const t1=O.T[i],t2=O.T[i+1];if(t2-t1<15000)continue;if(!LP.some(l=>l.t>t1&&l.t<t2))continue;const a1=lapD(t1),a2=lapD(t2);if(a1==null||a2==null)continue;
+      const off=O.D[i]-a1,off2=O.D[i+1]-a2,sh=off-off2;if(Math.abs(sh)>L*.3)for(let q=i+1;q<O.D.length;q++)O.D[q]+=sh;
+      const T2=[],D2=[],X2=[],Y2=[];for(let t=t1+1500;t<t2-500;t+=1500){const dd=lapD(t);if(dd==null)continue;const D=dd+off,p=rl2Pt(V.t,((D%L)+L)%L);T2.push(t);D2.push(D);X2.push(p.x);Y2.push(p.y)}
+      if(!T2.length)continue;const ins=(A,B)=>A.splice(i+1,0,...B);ins(O.T,T2);ins(O.D,D2);ins(O.X,X2);ins(O.Y,Y2);ins(O.P,T2.map(()=>-1));ins(O.S,T2.map(()=>0));i+=T2.length;changed=true;
+      O.stops=O.stops.filter(s=>!(s.a>=t1-3000&&s.a<=t2))}
+    if(changed){for(let i=1;i<O.D.length;i++)if(O.D[i]<O.D[i-1])O.D[i]=O.D[i-1];const n=O.D.length,v=new Array(n).fill(0);for(let i=1;i<n-1;i++)v[i]=(O.D[i+1]-O.D[i-1])/Math.max(1,O.T[i+1]-O.T[i-1])*R3.KMH;v[0]=v[1];v[n-1]=v[n-2];O.V=v}}
+  /* Ausfall laut Ergebnis: nach der letzten Runde dort, wo das Auto langsam wird */
+  for(const r of V.res||[]){if(!(r.dnf||r.dsq))continue;const d=r.driver_number,O=V.tl[d];if(!O||O.stops.some(s=>s.b===Infinity&&s.ret))continue;const LP=(V.lapsBy[d]||[]).filter(l=>l.date_start).sort((a,b)=>a.lap_number-b.lap_number),la=LP[LP.length-1];if(!la)continue;
+    const t1=rlMs(la.date_start),avg=LP.filter(l=>l.lap_duration).reduce((a,l,_,A)=>a+l.lap_duration*1000/A.length,0)||100000;let a=t1+avg*2.5;
+    for(let i=Math.max(0,r3Bs(O.T,t1));i<O.T.length;i++){if(O.T[i]>t1+avg*2.5)break;let j=i;while(j<O.T.length-1&&O.T[j]-O.T[i]<30000)j++;if(O.T[j]-O.T[i]>=20000&&(O.D[j]-O.D[i])/(O.T[j]-O.T[i])*R3.KMH<35){a=O.T[i];break}}
+    O.stops=O.stops.filter(s=>s.a<a);O.stops.push({a,b:Infinity,crash:false,x:O.X[Math.max(0,r3Bs(O.T,a))],y:O.Y[Math.max(0,r3Bs(O.T,a))],side:1,offT:0,ret:true})}
+  /* Ausfall: ab einem Zeitpunkt bis zum Rennende kaum noch Fortschritt (auch in der Garage) */
+  const dnf=new Set((V.res||[]).filter(r=>r.dnf||r.dsq).map(r=>r.driver_number));
+  for(const k of Object.keys(V.tl)){const d=+k,O=V.tl[d],n=O.T.length;if(n<10)continue;if(O.stops.some(s=>s.b===Infinity))continue;
+    let iEnd=r3Bs(O.T,end);if(iEnd<0)continue;iEnd=Math.min(iEnd,n-1);const Dend=O.D[iEnd];let i=iEnd;
+    while(i>0&&Dend-O.D[i-1]<120)i--;
+    const tA=O.T[i];if(end-tA<(dnf.has(d)?20000:90000)||tA<V.t0+5000||stat(tA)==='red')continue;
+    O.stops.push({a:tA,b:Infinity,crash:false,x:O.X[i],y:O.Y[i],side:1,offT:0,ret:true})}
+  /* lange Stopps an der Box (Reparatur in der Garage): Auto ausblenden, in der Tabelle „BOX“ */
+  for(const k of Object.keys(V.tl)){const d=+k,O=V.tl[d];for(const st of O.stops){if(st.b===Infinity||st.ret||st.b-st.a<120000||stat(st.a)==='red')continue;
+    const nearPit=V.pitP&&(r3ProjO(V.pitP,st.x,st.y)||{d:1e9}).d<450,pitWin=V.pitL.some(p=>p.d===d&&st.a<=p.t+15000&&st.b>=p.t-((p.lane||25)*1000)-15000);if(nearPit||pitWin)st.gar=true}}
+  /* Nicht-Starter ganz ausblenden */
+  V.dns.forEach(d=>{const O=V.tl[d];if(O)O.stops=[{a:O.T[0]-5000,b:Infinity,crash:false,x:O.X[0],y:O.Y[0],side:1,offT:0,ret:true}]})}
+{const rp=r3Pos;r3Pos=function(V,d,t){if(V.dns&&V.dns.has(d))return null;const O=V.tl[d];if(O){const st=O.stops.find(s=>(s.ret&&t>s.a+8000)||(s.gar&&t>s.a+4000&&t<s.b-4000));if(st)return null}return rp.apply(this,arguments)}}
+{const ip=rlInPit;rlInPit=function(V,d,t){const O=V.tl&&V.tl[d];if(O&&O.stops.some(s=>s.gar&&t>=s.a&&t<=s.b))return true;return ip.apply(this,arguments)}}
+/* Abbrechen beim Laden */
+{const ch=rlChrome;rlChrome=function(){const r=ch.apply(this,arguments),V=RL.V,ov=$('rvOv');if(V&&ov&&V.mode==='load'&&!ov.querySelector('[data-rl="vx"]')){const d=ov.firstElementChild||ov;d.insertAdjacentHTML('beforeend',`<button class="btn rtvCancel" data-rl="vx">✕ ${tl('Abbrechen')}</button>`)}return r}}
+Object.assign(EN,{'Abbrechen':'Cancel'});
+/* Schnellere Projektion auf Strecke/Boxengasse (gleiches Ergebnis, ohne Objekte pro Versuch) */
+function rl2ProjFast(T,x,y,hint){const P=T.pts,n=P.length;let bd=Infinity,bi=-1,bq=0;
+  const run=(i0,i1,wrap)=>{for(let k=i0;k<=i1;k++){const i=wrap?((k%n)+n)%n:k,a=P[i],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1;let q=((x-a[0])*dx+(y-a[1])*dy)/l2;q=q<0?0:q>1?1:q;const ex=x-a[0]-dx*q,ey=y-a[1]-dy*q,d2=ex*ex+ey*ey;if(d2<bd){bd=d2;bi=i;bq=q}}};
+  if(hint!=null){run(hint-25,hint+35,true);if(Math.sqrt(bd)<RL2.OFF*1.5)return rl2Mk(T,x,y,bi,bq,Math.sqrt(bd))}bd=Infinity;run(0,n-1,false);return bi<0?null:rl2Mk(T,x,y,bi,bq,Math.sqrt(bd))}
+function rl2Mk(T,x,y,i,q,d){const P=T.pts,n=P.length,a=P[i],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1;return {d,i,s:T.cum[i]+q*l,off:(dx*(y-a[1])-dy*(x-a[0]))/l}}
+rl2Proj=rl2ProjFast;
+r3ProjO=function(P,x,y){const A=P.pts;let bd=Infinity,bi=-1,bq=0,bl=0;for(let i=0;i<A.length-1;i++){const a=A[i],c=A[i+1],dx=c[0]-a[0],dy=c[1]-a[1],l2=dx*dx+dy*dy||1;let q=((x-a[0])*dx+(y-a[1])*dy)/l2;q=q<0?0:q>1?1:q;const ex=x-a[0]-dx*q,ey=y-a[1]-dy*q,d2=ex*ex+ey*ey;if(d2<bd){bd=d2;bi=i;bq=q;bl=l2}}
+  return bi<0?null:{d:Math.sqrt(bd),s:P.cum[bi]+bq*Math.sqrt(bl)}};
+/* Projektionen schon beim Laden der Positionsblöcke vorberechnen → kein langes Einfrieren am Ende */
+const r3Key=(x,y)=>x*131071+y;
+{const g=rlGet;rlGet=async function(path,keep){const r=await g.apply(this,arguments),V=RL.V;
+  try{if(V&&V.mode==='load'&&V.t&&/^location\?session_key=\d+&date>/.test(path)&&Array.isArray(r)){const C=V._pc||(V._pc=new Map()),H=V._ph||(V._ph={});
+      for(const p of r){const x=p.x,y=-p.y,k=r3Key(x,y);if(C.has(k))continue;const pr=rl2ProjFast(V.t,x,y,H[p.driver_number]);if(pr){H[p.driver_number]=pr.i;C.set(k,pr)}}}}catch(_){}
+  return r}}
+{const rb=r3Build;r3Build=function(V){const C=V._pc;if(!C)return rb.apply(this,arguments);const orig=rl2Proj;
+  rl2Proj=function(T,x,y,hint){if(T===V.t){const c=C.get(r3Key(x,y));if(c&&(hint==null||Math.abs(c.i-hint)<60||Math.abs(c.i-hint)>T.pts.length-60||c.d>=RL2.OFF*1.5))return c}return orig.apply(this,arguments)};
+  try{return rb.apply(this,arguments)}finally{rl2Proj=orig;V._pc=null;V._ph=null}}}
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
