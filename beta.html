@@ -1345,6 +1345,8 @@ mark.rvIv{background:none;font-size:11px}
 .pkMy{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px}.pkMy small{letter-spacing:.14em;opacity:.8}.pkMy b{color:#ffd34d}
 .pkD{display:flex;gap:4px;justify-content:center}.pkD svg{width:26px;height:26px}
 #kOs.o5 #kCur,#kOs #kCur{z-index:1000;pointer-events:none}
+.lhead .appI{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(0,180,255,.6);color:#bfe8ff;background:rgba(0,120,200,.18)}.lhead .appI span{font-weight:800;color:#00b4ff}.lhead .appI+.lled{margin-left:0}
+#appHelp{position:fixed;inset:0;z-index:9700;background:rgba(2,5,10,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}#appHelp .apH{max-width:460px;background:#0b1422;border:1px solid rgba(0,180,255,.35);border-radius:16px;padding:22px 24px;color:#dde9f5}#appHelp h3{margin:0 0 8px;font:800 24px "Barlow Condensed",sans-serif;letter-spacing:.04em}#appHelp ol{margin:12px 0;padding-left:20px;line-height:1.7}#appHelp .btn{margin-top:10px}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -5948,7 +5950,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='57.2';
+const GAMEVER='57.3';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -12787,6 +12789,29 @@ rlPre=async function(sk){let S=null;try{S=await rlSchedule()}catch(_){S=RL.sched
   if(left<=0&&left>-3000&&!V.goShown){V.goShown=1;try{rlBanner('LIGHTS OUT!','go')}catch(_){}}}}
 {const ui=rlUi;rlUi=function(){ui.apply(this,arguments);const V=RL.V,tw=$('rvTw');if(V&&V.mode==='pre'&&tw&&!V.grid.length)tw.insertAdjacentHTML('beforeend',`<p class="mut sm" style="padding:8px">${V.off?tl('Startaufstellung gerade nicht erreichbar – neuer Versuch jede Minute.'):tl('Lade Startaufstellung …')}</p>`)}}
 Object.assign(EN,{'OpenF1 ist gerade überlastet. Neuer Versuch in einer Minute …':'OpenF1 is busy right now. Retrying in a minute …','Streckendaten gerade nicht erreichbar':'Track data currently unavailable','neuer Versuch jede Minute':'retrying every minute','Lade Strecke …':'Loading track …','Startaufstellung gerade nicht erreichbar – neuer Versuch jede Minute.':'Starting grid currently unavailable – retrying every minute.','Lade Startaufstellung …':'Loading starting grid …'});
+/* =====================================================================
+   UNDER INVESTIGATION 57.3 – Als App installieren (nur auf der Website)
+   Manifest + Service Worker liegen neben index.html. Die App lädt immer die Website,
+   ist also automatisch aktuell; ohne Internet startet die zuletzt geladene Version.
+   ===================================================================== */
+const APP={ev:null,done:0,web:location.protocol==='https:'&&/\.github\.io$/i.test(location.hostname)};
+const appIsApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true}catch(_){return false}};
+if(APP.web){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.appendChild(a)}catch(_){}
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.ev=e;appBtn()});
+  addEventListener('appinstalled',()=>{APP.ev=null;APP.done=1;appBtn();try{soToast(tl('Installiert! Du findest Under Investigation jetzt im Startmenü und auf dem Desktop.'))}catch(_){}})}
+function appBtn(){const h=document.querySelector('#menu .lhead');if(!h)return;let b=$('appInst');const show=APP.web&&!APP.done&&!appIsApp();
+  if(!show){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='appInst';b.className='btn sm appI';b.title=tl('Als Programm für Windows installieren – bleibt immer aktuell');b.innerHTML=`<span>⬇</span> ${tl('App installieren')}`;const ref=h.querySelector('.lled')||$('lClock');h.insertBefore(b,ref||null);b.addEventListener('click',appGo)}}
+async function appGo(){if(APP.ev){const e=APP.ev;APP.ev=null;try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')APP.done=1}catch(_){}appBtn();return}appHelp()}
+function appHelp(){let o=$('appHelp');if(o)o.remove();o=document.createElement('div');o.id='appHelp';const edge=/Edg\//.test(navigator.userAgent),chr=/Chrome\//.test(navigator.userAgent)&&!edge;
+  o.innerHTML=`<div class="apH"><h3>${tl('Als App installieren')}</h3><p>${tl('Die App öffnet sich in einem eigenen Fenster, liegt im Startmenü und auf dem Desktop und lädt automatisch immer die neueste Version.')}</p>
+   <ol>${edge?`<li>${tl('Oben rechts auf „…“ klicken')}</li><li>${tl('„Apps“ → „Diese Website als App installieren“')}</li><li>${tl('Haken bei „Desktopverknüpfung erstellen“ setzen')}</li>`:chr?`<li>${tl('Oben rechts auf „⋮“ klicken')}</li><li>${tl('„Streamen, speichern und teilen“ → „Seite als App installieren …“')}</li>`:`<li>${tl('Öffne diese Seite in Microsoft Edge oder Google Chrome – dein Browser kann keine Apps installieren.')}</li>`}</ol>
+   <p class="mut sm">${tl('Ist die App schon installiert, findest du sie im Startmenü unter „Under Investigation“.')}</p><button class="btn primary" data-apx="1">OK</button></div>`;
+  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-apx]'))o.remove()})}
+appBtn();setInterval(appBtn,3000);
+Object.assign(EN,{'App installieren':'Install app','Als App installieren':'Install as app','Als Programm für Windows installieren – bleibt immer aktuell':'Install as a Windows program – always up to date','Installiert! Du findest Under Investigation jetzt im Startmenü und auf dem Desktop.':'Installed! You can find Under Investigation in the Start menu and on the desktop.',
+  'Die App öffnet sich in einem eigenen Fenster, liegt im Startmenü und auf dem Desktop und lädt automatisch immer die neueste Version.':'The app opens in its own window, sits in the Start menu and on the desktop and always loads the newest version.','Oben rechts auf „…“ klicken':'Click “…” at the top right','„Apps“ → „Diese Website als App installieren“':'“Apps” → “Install this site as an app”','Haken bei „Desktopverknüpfung erstellen“ setzen':'Tick “Create desktop shortcut”','Oben rechts auf „⋮“ klicken':'Click “⋮” at the top right','„Streamen, speichern und teilen“ → „Seite als App installieren …“':'“Cast, save and share” → “Install page as app …”','Öffne diese Seite in Microsoft Edge oder Google Chrome – dein Browser kann keine Apps installieren.':'Open this page in Microsoft Edge or Google Chrome – your browser cannot install apps.','Ist die App schon installiert, findest du sie im Startmenü unter „Under Investigation“.':'If the app is already installed, find it in the Start menu under “Under Investigation”.'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
