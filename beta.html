@@ -1403,6 +1403,14 @@ body.noTacho #scHud .tch{display:none}
 .hWk.off{--c:#ffd34d}.hWk.off .wkE b{font-size:22px;color:#ffe9a8;letter-spacing:.12em}.hWk.off .wkE span{font-size:14px;color:#d6e0ea}
 .hWk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,11,19,.55),rgba(6,11,19,.15));pointer-events:none;z-index:0}.hWk>*{position:relative;z-index:1}
 .hDock .hT{font-size:clamp(13px,1.15vw,17px);white-space:nowrap}.hDock .hS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hDock>div{min-width:0}
+/* Strecken-Kachel: eine rotierende Vorschau */
+.hTrk.hasMini .hArt{opacity:0}
+.hTrk .hMini{right:3%;top:50%;transform:translateY(-50%);width:min(48%,230px);display:flex;flex-direction:column;align-items:center;gap:4px}
+.hMini .hmr{position:relative;width:100%;aspect-ratio:240/150;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(39,211,195,.35);overflow:hidden}
+.hMini .hmr canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block!important;border:0!important;background:none!important;opacity:0;transition:opacity .7s}
+.hMini .hmr canvas.on{opacity:1}
+.hMini .hmrN{display:flex;gap:8px;align-items:baseline;max-width:100%;font-size:12px;color:#d6e0ea}.hMini .hmrN b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.hMini .hmrN i{font-style:normal;color:#7fe7dc;font-size:11px;flex:none}
+.hTrk.hasMini .hTx{right:auto;max-width:52%}.hTrk.hasMini .hT{font-size:clamp(20px,1.9vw,30px)}.hTrk .hMini{width:min(42%,220px)}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -6006,7 +6014,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.1';
+const GAMEVER='58.2';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -13239,6 +13247,18 @@ if(typeof mkBetNew==='function'){const f=mkBetNew;mkBetNew=async function(u){if(
 Object.assign(EN,{'Zeitfahren · Rennen · Zuschauen':'Time trial · Race · Watch','RENNEN EINRICHTEN':'SET UP RACE','DU':'YOU','IM ZIEL':'FINISHED','Runde':'Lap','Autos':'Cars','Eigene Autos':'Own cars','Safety Cars':'Safety cars',
   'KOSTENLOS EINKAUFEN':'FREE SHOPPING','TACHO ANZEIGEN':'SHOW SPEEDOMETER','1 Woche weiter':'Skip 1 week','5 Wochen weiter':'Skip 5 weeks','Bis Saisonende':'To season end','Level +1':'Level +1','Energie & Stress zurücksetzen':'Reset energy & stress','Alle Autos in die Garage':'All cars to garage','Glücksspiel-Hinweis erneut':'Show gambling notice again','Karriere als Datei':'Career as file','Testaktion ausgeführt.':'Test action done.'});
 Object.assign(EN,{'SELBST FAHREN':'DRIVE YOURSELF','SELBST FAHREN · RENNEN':'DRIVE YOURSELF · RACE','Gegeneinander Rennen fahren':'Race against each other'});
+/* Strecken-Kachel: eine große Vorschau, alle eigenen Strecken nacheinander (Überblendung) */
+const HMR={i:0,sig:'',img:[],t:0};
+{const hp=homePaint;homePaint=function(){const r=hp.apply(this,arguments);try{hmrBuild()}catch(_){}return r}}
+function hmrBuild(){const m=$('hMini'),tile=m&&m.closest('.hTrk');if(!m)return;const L=CUST.map((c,i)=>c?{c,i}:null).filter(Boolean),sig=L.map(x=>x.c.name+':'+(x.c.t||'')+':'+(x.c.pts||[]).length).join('|');
+  if(tile)tile.classList.toggle('hasMini',L.length>0);if(!L.length){m.innerHTML='';HMR.sig='';return}
+  if(sig!==HMR.sig||!m.querySelector('.hmr')){HMR.sig=sig;HMR.img=L.map(x=>{const cv=document.createElement('canvas');cv.width=150;cv.height=94;try{previewDraw(cv.getContext('2d'),buildTrack(custDef(x.c,x.i)))}catch(_){}return {cv,n:x.c.name||tl('Eigene Strecke')}});HMR.i%=L.length;
+    m.innerHTML=`<div class="hmr"><canvas width="150" height="94" class="a"></canvas><canvas width="150" height="94" class="b"></canvas></div><div class="hmrN"><b></b><i></i></div>`;hmrShow(false)}}
+function hmrShow(fade){const m=$('hMini');if(!m||!HMR.img.length)return;const it=HMR.img[HMR.i%HMR.img.length],cs=m.querySelectorAll('.hmr canvas');if(cs.length<2)return;
+  const top=fade?(cs[0].classList.contains('on')?cs[1]:cs[0]):cs[0],other=top===cs[0]?cs[1]:cs[0],g=top.getContext('2d');g.clearRect(0,0,150,94);g.drawImage(it.cv,0,0);
+  top.classList.add('on');other.classList.remove('on');const b=m.querySelector('.hmrN b'),i=m.querySelector('.hmrN i');if(b)b.textContent=it.n;if(i)i.textContent=HMR.img.length>1?`${HMR.i%HMR.img.length+1}/${HMR.img.length}`:''}
+setInterval(()=>{if(G||HMR.img.length<2||document.hidden)return;const m=$('hMini');if(!m||!m.offsetParent)return;HMR.i=(HMR.i+1)%HMR.img.length;hmrShow(true)},3500);
+setTimeout(()=>{try{hmrBuild()}catch(_){}},1500);
 /* =====================================================================
    UNDER INVESTIGATION 58.0 – Garage als echte Halle + Dragrace (400 m)
    ===================================================================== */
