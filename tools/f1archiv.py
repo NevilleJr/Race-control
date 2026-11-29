@@ -99,6 +99,93 @@ def pack_loc(rows):
     return out
 
 
+def thin_loc(L, gap=450):
+    out = []
+    for q in L:
+        if out and q[0] - out[-1][0] < gap:
+            continue
+        out.append(q)
+    return out
+
+
+def cols(rows):
+    """Liste gleichartiger Objekte spaltenweise: {_c:[Schlüssel], r:[[Werte]]}"""
+    if not isinstance(rows, list) or len(rows) < 30 or not all(isinstance(r, dict) for r in rows):
+        return rows
+    keys = []
+    for r in rows:
+        for k in r:
+            if k not in keys:
+                keys.append(k)
+    R = [[r.get(k) for k in keys] for r in rows]
+    dc = []
+    for j, k in enumerate(keys):
+        if k not in ('date', 'date_start'):
+            continue
+        try:
+            vals = [None if row[j] is None else int(round(ms(row[j]))) for row in R]
+        except Exception:
+            continue
+        prev = 0
+        for i, v in enumerate(vals):
+            if v is None:
+                R[i][j] = None
+            else:
+                R[i][j] = v - prev; prev = v
+        dc.append(j)
+    out = {'_c': keys, 'r': R}
+    if dc:
+        out['_d'] = dc
+    return out
+
+
+def compact(data):
+    """Format 2: weniger Messpunkte, Spalten statt Objekte, ohne ungenutzte Felder."""
+    if data.get('v') == 2:
+        return data
+    laps = data.get('laps')
+    if isinstance(laps, list):
+        data['laps'] = [{k: v for k, v in l.items() if not k.startswith('segments_')} for l in laps]
+    iv = data.get('intervals')
+    if isinstance(iv, list) and iv:
+        last, keep = {}, []
+        for r in sorted(iv, key=lambda r: r.get('date') or ''):
+            try:
+                t = ms(r['date'])
+            except Exception:
+                continue
+            d = r.get('driver_number')
+            if d in last and t - last[d] < 4000:
+                continue
+            last[d] = t
+            keep.append({k: r.get(k) for k in ('date', 'driver_number', 'gap_to_leader', 'interval')})
+        data['intervals'] = keep
+    loc = data.get('location') or {}
+    nl = {}
+    for d, o in loc.items():
+        if 'tt' in o:
+            nl[d] = o; continue
+        T, X, Y = [], [], []
+        t, x, y = o['t0'], 0, 0
+        for i in range(len(o['t'])):
+            t += o['t'][i]; x += o['x'][i]; y += o['y'][i]
+            T.append(t); X.append(x); Y.append(y)
+        pts = thin_loc(list(zip(T, X, Y)))
+        tt, xx, yy = [], [], []
+        pdl, pt, px, py = 0, pts[0][0], 0, 0
+        for i, (t, x, y) in enumerate(pts):
+            dl = t - pt if i else 0
+            tt.append(dl - pdl if i else 0); xx.append(x - px); yy.append(y - py)
+            pdl, pt, px, py = dl, t, x, y
+        nl[d] = {'t0': pts[0][0], 'tt': tt, 'x': xx, 'y': yy}
+    data['location'] = nl
+    for k, v in list(data.items()):
+        if k not in ('location', 'session') and isinstance(v, list):
+            data[k] = cols(v)
+    data['v'] = 2
+    return data
+
+
 def load(p, d):
     try:
         with open(p, encoding='utf-8') as f:
@@ -164,7 +251,21 @@ def main():
     ap.add_argument('--jahr', type=int, default=datetime.now(timezone.utc).year)
     ap.add_argument('--max', type=int, default=6, help='höchstens so viele neue Sessions pro Lauf')
     ap.add_argument('--minuten', type=float, default=40, help='Zeitbudget pro Lauf')
+    ap.add_argument('--umpacken', action='store_true', help='vorhandene Dateien ins kompakte Format 2 bringen')
     args = ap.parse_args()
+    if args.umpacken:
+        idx_p = os.path.join(ROOT, 'index.json'); idx = load(idx_p, {'sessions': {}})
+        for f in sorted(os.listdir(os.path.join(ROOT, 's'))):
+            p = os.path.join(ROOT, 's', f); d = load(p, None)
+            if not d or d.get('v') == 2:
+                continue
+            a = os.path.getsize(p); save(p, compact(d)); b = os.path.getsize(p)
+            k = f[:-5]
+            if k in idx['sessions']:
+                idx['sessions'][k]['b'] = b
+            print(f'{f}: {a // 1024} KB -> {b // 1024} KB', flush=True)
+        save(idx_p, idx)
+        return
     t_end = time.time() + args.minuten * 60
     api = Api()
     idx_p = os.path.join(ROOT, 'index.json')
@@ -207,7 +308,7 @@ def main():
             print(f"-> {s.get('year')} {s.get('circuit_short_name')} {s['session_name']} ({sk})", flush=True)
             data = archive_full(api, s, weather) if s['session_name'] in FULL else archive_qual(api, s)
             p = os.path.join(ROOT, 's', f'{sk}.json')
-            save(p, data)
+            save(p, compact(data))
             idx['sessions'][str(sk)] = {'k': 'full' if s['session_name'] in FULL else 'q', 'mk': s['meeting_key'], 'ck': s['circuit_key'],
                                         'n': s['session_name'], 'y': s.get('year'), 'b': os.path.getsize(p)}
             idx['at'] = int(time.time() * 1000)

@@ -13020,20 +13020,23 @@ async function f1aIdx(){if(F1A.idx&&Date.now()-F1A.idxAt<600000)return F1A.idx;F
 async function f1aMeta(y){const I=await f1aIdx();if(!(I.years||[]).includes(+y))return null;if(!F1A.meta[y]||Date.now()-F1A.meta[y].lt>600000){try{const m=await f1aJson(y+'/meta.json');m.lt=Date.now();F1A.meta[y]=m}catch(_){return F1A.meta[y]||null}}return F1A.meta[y]}
 function f1aFile(sk){if(!F1A.files[sk]){F1A.files[sk]=f1aJson('s/'+sk+'.json').catch(e=>{delete F1A.files[sk];throw e});F1A.order.push(sk);
     while(F1A.order.length>2){const o=F1A.order.shift();delete F1A.files[o];delete F1A.dec[o]}}return F1A.files[sk]}
-function f1aDec(sk,f){if(F1A.dec[sk])return F1A.dec[sk];const D={};for(const [d,o] of Object.entries(f.location||{})){const n=o.t.length,T=new Float64Array(n),X=new Int32Array(n),Y=new Int32Array(n);let t=o.t0,x=0,y=0;
-    for(let i=0;i<n;i++){t+=o.t[i];x+=o.x[i];y+=o.y[i];T[i]=t;X[i]=x;Y[i]=y}D[d]={T,X,Y}}f.location=null;return F1A.dec[sk]=D}
+function f1aDec(sk,f){if(F1A.dec[sk])return F1A.dec[sk];const D={};for(const [d,o] of Object.entries(f.location||{})){const n=(o.tt||o.t).length,T=new Float64Array(n),X=new Int32Array(n),Y=new Int32Array(n);let t=o.t0,x=0,y=0;
+    const dd=o.tt;let dl=0;for(let i=0;i<n;i++){if(dd){if(i){dl+=dd[i];t+=dl}}else t+=o.t[i];x+=o.x[i];y+=o.y[i];T[i]=t;X[i]=x;Y[i]=y}D[d]={T,X,Y}}f.location=null;return F1A.dec[sk]=D}
 const f1aIso=t=>new Date(t).toISOString();
+/* Spaltenformat (Archiv v2) wieder in Objekte wandeln; Zeitspalten sind als ms-Differenzen gespeichert */
+function f1aRows(f,ep){const v=f[ep];if(!v||Array.isArray(v)||!v._c)return v;f._x=f._x||{};if(f._x[ep])return f._x[ep];const C=v._c,D=new Set(v._d||[]),pv=C.map(()=>0);
+  return f._x[ep]=v.r.map(row=>{const o={};for(let j=0;j<C.length;j++){let x=row[j];if(D.has(j)&&x!=null){pv[j]+=x;x=new Date(pv[j]).toISOString()}o[C[j]]=x}return o})}
 function f1aParse(path){const i=path.indexOf('?'),ep=i<0?path:path.slice(0,i),P={};(i<0?'':path.slice(i+1)).split('&').forEach(s=>{const m=/^([a-z_]+)(=|>=|<=|>|<)(.*)$/.exec(s);if(m)P[m[1]+(m[2]==='='?'':m[2][0])]=decodeURIComponent(m[3])});return {ep,P}}
 async function f1aGet(path){const {ep,P}=f1aParse(path);const I=await f1aIdx();
   if(ep==='sessions'||ep==='meetings'){if(!P.year)return undefined;const M=await f1aMeta(P.year);if(!M)return undefined;let L=ep==='sessions'?M.sessions:M.meetings;
     for(const k of ['circuit_key','meeting_key','session_name','session_key'])if(P[k]!=null)L=L.filter(x=>String(x[k])===String(P[k]));return L}
-  if(ep==='weather'&&P.meeting_key){const sk=Object.keys(I.sessions||{}).find(k=>String(I.sessions[k].mk)===String(P.meeting_key)&&I.sessions[k].k==='full');if(!sk)return undefined;const f=await f1aFile(sk);return f.weather||[]}
+  if(ep==='weather'&&P.meeting_key){const sk=Object.keys(I.sessions||{}).find(k=>String(I.sessions[k].mk)===String(P.meeting_key)&&I.sessions[k].k==='full');if(!sk)return undefined;const f=await f1aFile(sk);return f1aRows(f,'weather')||[]}
   const sk=P.session_key;if(!sk||!(I.sessions||{})[sk])return undefined;const f=await f1aFile(sk);F1A.used++;
   if(ep==='location'){const D=f1aDec(sk,f),a=P['date>']?Date.parse(P['date>']):-Infinity,b=P['date<']?Date.parse(P['date<']):Infinity,out=[];
     for(const [d,R] of Object.entries(D)){if(P.driver_number!=null&&String(P.driver_number)!==d)continue;const T=R.T;let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<=a)lo=m+1;else hi=m}
       for(let i=lo;i<T.length&&T[i]<b;i++)out.push({date:f1aIso(T[i]),x:R.X[i],y:R.Y[i],z:0,driver_number:+d,session_key:+sk})}
     out.sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:0);return out}
-  let L=f[ep];if(!Array.isArray(L))return [];if(P.driver_number!=null)L=L.filter(x=>String(x.driver_number)===String(P.driver_number));return L}
+  let L=f1aRows(f,ep);if(!Array.isArray(L))return [];if(P.driver_number!=null)L=L.filter(x=>String(x.driver_number)===String(P.driver_number));return L}
 {const g=rlGet;rlGet=async function(path,keep){if(keep&&RL.mem&&RL.mem[path])return RL.mem[path];let r;try{r=await f1aGet(path)}catch(_){r=undefined}
   if(r!==undefined){if(keep&&RL.mem)RL.mem[path]=r;return r}return g.apply(this,arguments)}}
 /* Hinweis anpassen: archivierte Rennen gehen trotz Sperre */
