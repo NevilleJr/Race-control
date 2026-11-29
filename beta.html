@@ -1395,6 +1395,14 @@ body.noTacho #scHud .tch{display:none}
 .ev2Info{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:rgba(20,192,255,.08);border:1px solid rgba(20,192,255,.25);color:#cfe8f7;font-size:13px}
 .devA{display:flex;flex-wrap:wrap;gap:6px}
 #drag7{overflow:auto;place-items:start center}.dr7{margin:auto 0}
+
+/* 58.1 Startbildschirm: 20 Spalten, Strecke der Woche breit, Leiste mit fünf gleich breiten Kacheln */
+@media (min-width:901px) and (min-height:521px){#menu.lst #lHome.hgrid{grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:1.12fr 1fr .74fr .44fr;grid-template-areas:"c c c c c c c c r r r r r r r o o o o o" "c c c c c c c c e e e e e e e o o o o o" "w w w w w w w w w w t t t t t l l l l l" "h h h h u u u u s s s s a a a a f f f f"}}
+.hWk{gap:18px;padding:12px 20px}.hWk canvas{height:min(100%,104px)!important;border-color:rgba(255,211,77,.45)}
+.hWk .wkT small{font-size:13px;color:#ffd34d}.hWk .wkT b{font-size:clamp(22px,2.1vw,32px);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}.hWk .wkT span,.hWk .wkT em u{color:#d6e0ea}
+.hWk.off{--c:#ffd34d}.hWk.off .wkE b{font-size:22px;color:#ffe9a8;letter-spacing:.12em}.hWk.off .wkE span{font-size:14px;color:#d6e0ea}
+.hWk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,11,19,.55),rgba(6,11,19,.15));pointer-events:none;z-index:0}.hWk>*{position:relative;z-index:1}
+.hDock .hT{font-size:clamp(13px,1.15vw,17px);white-space:nowrap}.hDock .hS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hDock>div{min-width:0}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -5998,7 +6006,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.0';
+const GAMEVER='58.1';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -7721,7 +7729,7 @@ function sclHide(){const p=$('lScl');if(p)p.classList.add('hide')}
 function sclOpen(){
   ['lOpts','lFb','lTe','lSet','lEve','lOnl'].forEach(id=>$(id)&&$(id).classList.add('hide'));
   let p=$('lScl');if(!p){p=document.createElement('div');p.id='lScl';$('lSet').parentNode.appendChild(p)}
-  p.classList.remove('hide');sclRender();lShow('setup','SAFETY-CAR-RENNEN');
+  p.classList.remove('hide');sclRender();lShow('setup','SELBST FAHREN · RENNEN');
 }
 function sclRender(){
   const p=$('lScl');if(!p||p.classList.contains('hide'))return;
@@ -7876,7 +7884,7 @@ function scrLamps(){let el=$('scrLamps');const R=G&&G.scRace,on=R&&!R.on;
 {const ep=evePanel;evePanel=function(on){
   if(on&&G&&G.scRace){ep(true);const el=$('evePanel'),R=G.scRace,O=scrOrder(),p=O.findIndex(x=>x.me)+1,lap=clamp(Math.floor(G.sc.dist/T.L),0,R.laps);
     const best=G.eveLaps.length?Math.min(...G.eveLaps.map(l=>l.t)):null,lead=O[0];
-    el.innerHTML=`<div class="evT">${tl('SAFETY-CAR-RENNEN')}</div><div class="evRow"><span>${tl('Platz')}</span><b>${p}/${O.length}</b></div><div class="evRow"><span>${tl('Runde')}</span><b>${Math.max(1,Math.min(lap,R.laps))}/${R.laps}</b></div>
+    el.innerHTML=`<div class="evT">${tl('RENNEN')}</div><div class="evRow"><span>${tl('Platz')}</span><b>${p}/${O.length}</b></div><div class="evRow"><span>${tl('Runde')}</span><b>${Math.max(1,Math.min(lap,R.laps))}/${R.laps}</b></div>
      <div class="evRow"><span>${tl('Rennzeit')}</span><b>${eveFmt(R.fin!=null?R.fin:R.t)}</b></div><div class="evRow"><span>${tl('Beste Runde')}</span><b>${best!=null?eveFmt(best):'–'}</b></div>
      <div class="evLb">${O.map((o,i)=>`<div class="lbR ${o.me?'me':''}"><i>${i+1}</i><span>${esc(o.name)}${o.ai?' <small class="mut">KI</small>':''}</span><b>${o.fin!=null?eveFmt(o.fin):i===0?'':'+'+Math.max(0,(lead.dist-o.dist)/140).toFixed(1)}</b></div>`).join('')}</div>`;
     return}
@@ -7889,7 +7897,7 @@ function scrResult(upd){
   const rows=O.map((o,i)=>`<div class="lbR ${o.me?'me':''}"><i>${i+1}</i><span>${esc(o.name)}${o.ai?' <small class="mut">KI</small>':''}</span><b>${o.fin!=null?(i===0?eveFmt(o.fin):'+'+(o.fin-O[0].fin).toFixed(2)):tl('noch unterwegs')}</b></div>`).join('');
   if(upd&&el){el.querySelector('.scrRows').innerHTML=rows;el.querySelector('h2').textContent=p===1?tl('SIEG!'):`P${p}`;return}
   if(el)el.remove();el=document.createElement('div');el.id='scrRes';
-  el.innerHTML=`<div class="scrC"><div class="evT">${tl('SAFETY-CAR-RENNEN')} · ${esc((TRACKS[EVE.track]||{}).name||'')}</div><h2>${p===1?tl('SIEG!'):`P${p}`}</h2><div class="scrRows">${rows}</div>
+  el.innerHTML=`<div class="scrC"><div class="evT">${tl('RENNEN')} · ${esc((TRACKS[EVE.track]||{}).name||'')}</div><h2>${p===1?tl('SIEG!'):`P${p}`}</h2><div class="scrRows">${rows}</div>
    <p class="mut sm">${tl('Beste Runde')}: ${best!=null?eveFmt(best):'–'} · ${tl('Ausritte')}: ${G.scOffs||0} · ${tl('Unfälle')}: ${G.eveCrash||0}</p>
    <div class="fbrow">${G.scRace.host?`<button class="btn primary" data-scr="menu">${tl('Alle zurück zur Lobby')}</button>`:`<button class="btn primary" data-scr="menu">${tl('Zurück zur Lobby')}</button>`}<button class="btn" data-scr="leave">${G.scRace.host?tl('Lobby schließen'):tl('Lobby verlassen')}</button></div></div>`;
   document.body.appendChild(el);
@@ -8291,7 +8299,7 @@ function homeHTML(){
   return `<div class="hm hCareer" data-home="career" tabindex="0">${HART.career}<div class="hTx"><div class="hT">KARRIERE</div><div class="hSub" id="monCareer"></div></div><div class="hGo"><span id="monBest"></span><b>WEITER ▸</b></div></div>
    <div class="hm hRace"><div class="hHalf" data-home="single" tabindex="0">${HART.single}<div class="hT">RENNEN</div><div class="hS">Einzelrennen</div></div><div class="hHalf hSeas" data-home="season" tabindex="0">${HART.season}<div class="hT">SAISON</div><div class="hS">3–7 Rennen</div></div></div>
    <div class="hm hOnl" data-home="online" tabindex="0">${HART.online}<div class="hTx"><div class="hT">ONLINE</div><div class="hS">Lobbies & Strecken</div></div></div>
-   <div class="hm hEve" data-home="eve" tabindex="0">${HART.eve}<div class="hTx"><div class="hT">SAFETY CAR</div><div class="hS">Testen & Rennen fahren</div></div></div>
+   <div class="hm hEve" data-home="eve" tabindex="0">${HART.eve}<div class="hTx"><div class="hT">SELBST FAHREN</div><div class="hS">Testen & Rennen fahren</div></div></div>
    <div class="hm hTrk" data-home="tracks" tabindex="0">${HART.pen}<div class="hTx"><div class="hT">STRECKEN</div><div class="hS" id="hTrkN"></div></div><div class="hMini" id="hMini"></div></div>
    <div class="hm hDock hChat" data-so="open" tabindex="0"><span class="hI">${HIC.chat}</span><div><div class="hT">CHAT</div><div class="hS" id="soTile"></div></div></div>
    <div class="hm hDock hTut" data-home="tutorial" tabindex="0"><span class="hI">${HIC.tut}</span><div><div class="hT">TUTORIAL</div><div class="hS">5 Minuten</div></div></div>
@@ -8314,7 +8322,7 @@ function onlOpen(tab){
   let p=$('lOnl');if(!p){p=document.createElement('div');p.id='lOnl';$('lSet').parentNode.appendChild(p)}
   p.classList.remove('hide');
   p.innerHTML=`<div class="fb onl"><div class="setTabs"><span data-ot="lob" class="${ONL.tab==='lob'?'on':''}">Lobbies</span><span data-ot="trk" class="${ONL.tab==='trk'?'on':''}">Strecken</span><span data-so="open">Freunde & Chat</span></div>
-   ${ONL.tab==='lob'?`<div class="onNew"><div class="onN race" data-onl="host:"><span>${HIC2.flag}</span><div><b>RENNLEITUNG</b><i>Gemeinsam ein Rennen leiten</i></div><em>Lobby eröffnen</em></div><div class="onN sc" data-scl="host:"><span>${HIC2.car}</span><div><b>SAFETY-CAR-RENNEN</b><i>Gegeneinander fahren</i></div><em>Lobby eröffnen</em></div></div>
+   ${ONL.tab==='lob'?`<div class="onNew"><div class="onN race" data-onl="host:"><span>${HIC2.flag}</span><div><b>RENNLEITUNG</b><i>Gemeinsam ein Rennen leiten</i></div><em>Lobby eröffnen</em></div><div class="onN sc" data-scl="host:"><span>${HIC2.car}</span><div><b>SELBST FAHREN</b><i>Gegeneinander Rennen fahren</i></div><em>Lobby eröffnen</em></div></div>
      <div class="lobBox"><div class="lbTitle">${tl('OFFENE LOBBIES')}</div><div class="lobList">${lobRows()}</div></div>`
    :`<div class="lobBox"><div class="fbrow" style="margin-top:0"><input id="onlQ" placeholder="${tl('Strecke oder Spieler suchen …')}" value="${esc(ONL.q)}"><button class="btn" data-onl="reload:">${tl('Neu laden')}</button><button class="btn primary" data-onl="own:">${tl('Eigene Strecke hochladen')}</button></div><div id="onlMsg" class="mut sm"></div><div class="onlGrid" id="onlGrid"></div></div>`}</div>`;
   lShow('setup','ONLINE');trAll&&trAll();if(ONL.tab==='trk')onlLoad(false);lobWatch();
@@ -8347,7 +8355,7 @@ function eveHTML(){
   </div>`;
 }
 let evScroll=0;
-{const eo=eveOpen;eveOpen=function(){const s=$('evTs');if(s)evScroll=s.scrollLeft;const r=eo.apply(this,arguments);$('lTitle').textContent=tl('SAFETY CAR');
+{const eo=eveOpen;eveOpen=function(){const s=$('evTs');if(s)evScroll=s.scrollLeft;const r=eo.apply(this,arguments);$('lTitle').textContent=tl('SELBST FAHREN');
   const t=$('evTs');if(t){t.scrollLeft=evScroll;t.querySelectorAll('canvas').forEach(c=>{const i=+c.dataset.tc;try{previewDraw(c.getContext('2d'),(typeof TP!=='undefined'&&TP[i]&&TP.length===TRACKS.length?TP[i]:buildTrack(TRACKS[i])))}catch(_){}});
     const on=t.querySelector('.on');if(on&&(on.offsetLeft<t.scrollLeft||on.offsetLeft+on.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=on.offsetLeft-40}
   return r}}
@@ -13230,6 +13238,7 @@ if(typeof mkBetNew==='function'){const f=mkBetNew;mkBetNew=async function(u){if(
 
 Object.assign(EN,{'Zeitfahren · Rennen · Zuschauen':'Time trial · Race · Watch','RENNEN EINRICHTEN':'SET UP RACE','DU':'YOU','IM ZIEL':'FINISHED','Runde':'Lap','Autos':'Cars','Eigene Autos':'Own cars','Safety Cars':'Safety cars',
   'KOSTENLOS EINKAUFEN':'FREE SHOPPING','TACHO ANZEIGEN':'SHOW SPEEDOMETER','1 Woche weiter':'Skip 1 week','5 Wochen weiter':'Skip 5 weeks','Bis Saisonende':'To season end','Level +1':'Level +1','Energie & Stress zurücksetzen':'Reset energy & stress','Alle Autos in die Garage':'All cars to garage','Glücksspiel-Hinweis erneut':'Show gambling notice again','Karriere als Datei':'Career as file','Testaktion ausgeführt.':'Test action done.'});
+Object.assign(EN,{'SELBST FAHREN':'DRIVE YOURSELF','SELBST FAHREN · RENNEN':'DRIVE YOURSELF · RACE','Gegeneinander Rennen fahren':'Race against each other'});
 /* =====================================================================
    UNDER INVESTIGATION 58.0 – Garage als echte Halle + Dragrace (400 m)
    ===================================================================== */
