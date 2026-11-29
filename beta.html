@@ -5948,7 +5948,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='57.0';
+const GAMEVER='57.1';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -12745,6 +12745,47 @@ function tunRl(g,V,k,cars,dpr,now){const T=V.t;if(!T||!T.pts)return;const X=tunR
     g.save();g.lineCap='butt';g.lineJoin='round';g.strokeStyle='#59606a';g.lineWidth=230;g.stroke(P);g.strokeStyle='#e9ecef';g.lineWidth=172;g.stroke(P);g.strokeStyle=argPat(g).asph;g.lineWidth=150;g.stroke(P);g.restore()}
   for(const x of X)for(const c of cars){if(c.pit)continue;const s=c.D!=null?((c.D%L)+L)%L:null;if(s==null||near(s,x.sB)>span+20)continue;g.globalAlpha=c.a==null?1:c.a;rl2Car(g,Object.assign({},c,{h:c.h+(c.spin||0),stop:c.stop&&!c.crash}),c.d===V.cam.f,now);g.globalAlpha=1}
   if(TUN.fx&&pre)tunLens(g,pre,TUN.fx.x,TUN.fx.y)}
+/* =====================================================================
+   UNDER INVESTIGATION 57.1 – Echte Rennen, wenn OpenF1 nicht antwortet (429 / offline)
+   Kalender wird gespeichert, Countdown und Startampel laufen immer nach der Uhr,
+   fehlende Strecke / Startaufstellung wird jede Minute neu versucht.
+   ===================================================================== */
+const RLSK='rc_f1sched';
+function rlSchedSave(S){try{const all=(S.all||[]).map(s=>({session_key:s.session_key,meeting_key:s.meeting_key,circuit_key:s.circuit_key,session_name:s.session_name,date_start:s.date_start,date_end:s.date_end,circuit_short_name:s.circuit_short_name,country_name:s.country_name,year:s.year}));
+  localStorage.setItem(RLSK,JSON.stringify({yr:RL.yr,at:S.at,races:S.races,all}))}catch(_){}}
+function rlSchedLoad(){try{const o=JSON.parse(localStorage.getItem(RLSK)||'null');if(o&&o.yr===RL.yr&&o.races&&o.races.length)return Object.assign(o,{M:{},off:true})}catch(_){}return null}
+{const sc=rlSchedule,fetchS=async()=>{const S=await sc();if(S&&!S.off&&S.races&&S.races.length)rlSchedSave(S);return S};
+  rlSchedule=async function(){const S0=RL.sched;if(S0&&!S0.off&&Date.now()-S0.at<600000)return S0;const C=S0||rlSchedLoad();if(!C)return fetchS();if(!RL.sched)RL.sched=C;
+    if(!RL.sbg&&(!C.lt||Date.now()-C.lt>60000)){C.lt=Date.now();C.at=0;RL.sbg=fetchS().then(()=>{try{rlPaint()}catch(_){}},()=>{}).finally(()=>{RL.sbg=null})}return RL.sched}}
+/* Übersicht: ohne Kalender jede Minute neu versuchen */
+{const op=rlOpen;rlOpen=async function(){await op.apply(this,arguments);clearTimeout(RL.rto);const el=$('rlP');if(!el||el.classList.contains('hide'))return;
+  if(RL.err&&!RL.sched){const b=el.querySelector('.rlB');if(b)b.insertAdjacentHTML('beforeend',`<p class="mut sm">${tl('OpenF1 ist gerade überlastet. Neuer Versuch in einer Minute …')}</p>`)}
+  if(RL.err)RL.rto=setTimeout(()=>{const e=$('rlP');if(e&&!e.classList.contains('hide')&&!RL.V)rlOpen()},60000)}}
+/* Vorschau: alles einzeln laden, Fehler nicht endgültig */
+async function rlPreLoad(V){if(V.busy)return;V.busy=1;const r=V.r,live=()=>RL.V===V;let bad=null;
+  try{if(!V.t){try{const t=await rlTrack(r.ck,r.mk,r.name);if(t&&live()){V.t=rlTrkPrep(t);rlChrome()}}catch(e){bad=e}}
+    if(!V.grid.length&&live()){try{const S=RL.sched||await rlSchedule(),A=S.all||[];
+        const q=A.filter(s=>s.meeting_key===r.mk&&/Qualifying/.test(s.session_name)&&(r.type==='Race'?s.session_name==='Qualifying':s.session_name!=='Qualifying')).sort((a,b)=>rlMs(b.date_start)-rlMs(a.date_start))[0]||A.filter(s=>s.meeting_key===r.mk&&/Qualifying/.test(s.session_name))[0];
+        const dr=await rlGet('drivers?session_key='+(q?q.session_key:r.sk),true);(dr||[]).forEach(d=>V.drv[d.driver_number]=d);
+        let res=q&&rlMs(q.date_end)<Date.now()?await rlGet('session_result?session_key='+q.session_key,true):[];res=(res||[]).filter(x=>x.position).sort((a,b)=>a.position-b.position);
+        V.grid=res.map(x=>x.driver_number);if(!V.grid.length)V.grid=Object.keys(V.drv).map(Number);V.q=q;V.cam.f=V.grid[0]}catch(e){bad=bad||e}}
+    if(!V.w&&live()){try{const w=await rlGet('weather?meeting_key='+r.mk);V.w=w&&w.length?w[w.length-1]:null}catch(_){}}}
+  finally{V.busy=0}
+  V.off=bad&&(!V.t||!V.grid.length)?(bad.code||'?'):'';if(live())rlChrome()}
+rlPre=async function(sk){let S=null;try{S=await rlSchedule()}catch(_){S=RL.sched}const r=S&&S.races.find(x=>x.sk===sk);if(!r)return;rlVOpen();
+  const V=RL.V={mode:'pre',r,t:null,drv:{},grid:[],cam:{f:null,z:2},msg:'',fd:[],lt:0,off:''};const C=rlTrkCache();if(C[r.ck]&&C[r.ck].pts&&C[r.ck].pts.length>100)V.t=rlTrkPrep(C[r.ck]);
+  rlChrome();rlPreLoad(V);let n=0;RL.poll=setInterval(()=>{if(RL.V!==V)return;n++;if(!V.t||!V.grid.length)rlPreLoad(V);if(n%3===0)rlPoll()},60000)};
+/* Bild: Countdown und Ampel auch ohne Strecke */
+{const fr=rlFrame;rlFrame=function(){fr.apply(this,arguments);const V=RL.V,cv=$('rvCv');if(!V||!cv||V.mode!=='pre')return;
+  const g=cv.getContext('2d'),W=cv.width,H=cv.height,dpr=Math.min(2,devicePixelRatio||1),now=performance.now(),left=V.r.start-Date.now();
+  if(!V.t){if(now-(V.tu2||0)>250){V.tu2=now;rlUi()}g.setTransform(1,0,0,1,0,0);g.textAlign='center';g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,W,H);
+    g.fillStyle='#fff';g.font=`800 ${Math.round(72*dpr)}px "Barlow Condensed",sans-serif`;g.fillText(left>0?rlCd(left):left>-2500?'LIGHTS OUT!':V.ready?'▶':'LIVE',W/2,H/2+20*dpr);
+    g.font=`600 ${Math.round(15*dpr)}px "Barlow",sans-serif`;g.fillStyle='rgba(255,255,255,.75)';
+    g.fillText(V.off?tl('Streckendaten gerade nicht erreichbar')+` (${V.off}) · `+tl('neuer Versuch jede Minute'):tl('Lade Strecke …'),W/2,H/2+56*dpr);rlLights(g,W,H,dpr)}
+  /* Startmoment: Banner einmal zeigen */
+  if(left<=0&&left>-3000&&!V.goShown){V.goShown=1;try{rlBanner('LIGHTS OUT!','go')}catch(_){}}}}
+{const ui=rlUi;rlUi=function(){ui.apply(this,arguments);const V=RL.V,tw=$('rvTw');if(V&&V.mode==='pre'&&tw&&!V.grid.length)tw.insertAdjacentHTML('beforeend',`<p class="mut sm" style="padding:8px">${V.off?tl('Startaufstellung gerade nicht erreichbar – neuer Versuch jede Minute.'):tl('Lade Startaufstellung …')}</p>`)}}
+Object.assign(EN,{'OpenF1 ist gerade überlastet. Neuer Versuch in einer Minute …':'OpenF1 is busy right now. Retrying in a minute …','Streckendaten gerade nicht erreichbar':'Track data currently unavailable','neuer Versuch jede Minute':'retrying every minute','Lade Strecke …':'Loading track …','Startaufstellung gerade nicht erreichbar – neuer Versuch jede Minute.':'Starting grid currently unavailable – retrying every minute.','Lade Startaufstellung …':'Loading starting grid …'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
