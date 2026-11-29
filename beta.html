@@ -5948,7 +5948,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='57.1';
+const GAMEVER='57.2';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -12604,10 +12604,11 @@ const LOANB=[[200000,40],[500000,52],[1000000,60]];
   return h.replace(/(<div class="ln8">)/,'$1'+big)}}
 /* ---------- Kasino: Sperre in neuen Karrieren, All-in ---------- */
 {const kc=KH2.casino;KH2.casino=()=>{if(K&&!K.casOk){if((K.st.races||0)>=2)K.casOk=1;else return `<div class="cs57l"><div>${I5.casino}</div><h3>Das Kasino öffnet nach deinen ersten zwei Rennen</h3><p>In einer neuen Karriere musst du erst zwei Rennen leiten, bevor du spielen darfst. Bisher: <b>${K.st.races||0} von 2</b>.</p><p class="mut sm">So lohnt es sich nicht, die Karriere zu löschen, nur um wieder mit Startgeld zu spielen.</p></div>`}
-  let h=kc();const allin=K.money>0&&KCAS.bet===Math.floor(K.money)&&K.money>20000;return h.replace(/(<div class="bt8">[\s\S]*?)(<\/div>)/,`$1<button class="ch8 allin ${allin?'on':''}" data-k57="allin">ALL IN</button>$2`)}}
+  let h=kc();const allin=false;return h.replace(/(<div class="bt8">[\s\S]*?)(<\/div>)/,`$1<button class="ch8 allin ${allin?'on':''}" data-k57="allin">ALL IN</button>$2`)}}
 document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-k57]');if(!q||!K)return;e.preventDefault();e.stopPropagation();const a=q.dataset.k57;
   if(a==='allin'){if(K.money<=0){kToast('Dein Konto ist leer.','n');return}kPop('<span class="ai57t">⚠ ALLES SETZEN?</span>',`<div class="ai57"><b>${kEur(Math.floor(K.money))}</b><p>Du setzt dein <u>gesamtes Konto</u> auf ein einziges Spiel.</p><p>Verlierst du, ist alles weg. Gehälter, Personal und Kreditraten laufen trotzdem weiter.</p></div>`,'<button class="btn" data-kk="pop">Abbrechen</button><button class="btn danger" data-k57="allin2">Ja, alles setzen</button>');return}
-  if(a==='allin2'){KCAS.bet=Math.floor(K.money);const p=$('kPop');if(p)p.remove();kToast('All in: '+kEur(KCAS.bet),'n');kRender()}},true);
+  if(a==='allin2'){const C=KCAS,p=$('kPop');if(p)p.remove();if(C.roll||(C.bj&&!C.bj.end)||C.hl){kToast('Erst die laufende Runde beenden.','n');kRender();return}const v=Math.floor(K.money);if(v<=0){kToast('Dein Konto ist leer.','n');return}
+    const act={bj:'deal',ro:'rospin',sl:'slspin',wh:'whspin',hl:'hlgo',di:'diroll'}[C.g];if(!act){kRender();return}const prev=CASB.includes(C.bet)?C.bet:200;C.bet=v;C.dbl=null;C.bj=null;kToast('All in: '+kEur(v)+' – neu ausgeteilt','n');kCas(act,'');C.bet=prev;kRender()}},true);
 /* ---------- Überweisungen ---------- */
 const XF={to:'',amt:'',n:'',err:'',busy:false,inc:{},out:{},un:null,warn:0};
 function xfMe(){const A=acc42();return A&&A.user&&A.user.uid}
