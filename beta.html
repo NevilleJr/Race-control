@@ -1366,6 +1366,8 @@ body.mob .tch{width:140px}
 #gDisc{position:fixed;inset:0;z-index:9650;display:grid;place-items:center;padding:16px;background:rgba(2,5,10,.78);backdrop-filter:blur(6px)}#gDisc .gdC{max-width:560px;max-height:90vh;overflow:auto;background:#0d1420;border:1px solid rgba(255,179,64,.5);border-radius:16px;padding:22px 26px;color:#dde6f0;line-height:1.5}
 #gDisc small{color:#ffb340;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.16em}#gDisc h2{margin:4px 0 10px;font:800 28px "Barlow Condensed",sans-serif}#gDisc ul{padding-left:18px;margin:10px 0}#gDisc li{margin-bottom:6px}#gDisc .btn{margin-top:10px}
 .rtvCancel{margin-top:16px;pointer-events:auto}#rvOv .rtvCancel{position:relative;z-index:2}
+.rlIw{display:flex;flex-direction:column;gap:6px}.rlIw .rlI{width:100%}.rlIa{display:flex;gap:6px}.rlIa .btn:first-child{flex:1}.rlIa .mkSpin{width:12px;height:12px}
+.rlIw .rlC{width:100%;flex:1}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -5969,7 +5971,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='57.7';
+const GAMEVER='57.8';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -12532,11 +12534,11 @@ rlFrame=function(){const V=RL.V,cv=$('rvCv');if(!V||!cv)return;const box=cv.pare
     lab(c.x,c.y,(rk[c.d]&&!c.stop?rk[c.d]+' ':'')+c.n+(c.box?' · BOX':''),c.col,c.stop?'rgba(170,20,20,.94)':c.d===V.cam.f?'rgba(5,9,16,.96)':'rgba(5,9,16,.72)',c.stop?'⚠':pn?pn.txt:iv?'🔎':'',c.stop?'#ff3b3b':pn?'#ff7a1a':'#7a52d9',c.a)}
   if(sc)lab(sc.x,sc.y,'SAFETY CAR','#ff9f0a','rgba(60,35,0,.92)');
   /* Mini-Karte rechts oben */
-  if(V.cam.z>0||V.free){const mw=190*dpr,mh=130*dpr,mx=W-mw-14*dpr,my=64*dpr,mz=Math.min(mw/(x1-x0+600),mh/(y1-y0+600));g.fillStyle='rgba(5,9,16,.66)';g.beginPath();g.roundRect(mx,my,mw,mh,12*dpr);g.fill();
-    g.save();g.translate(mx+mw/2,my+mh/2);g.scale(mz,mz);g.translate(-(x0+x1)/2,-(y0+y1)/2);g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=2.2*dpr/mz;g.beginPath();T.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();
+  if(V.cam.z>0||V.free){const mw=190*dpr,mh=130*dpr,mx=W-mw-14*dpr,my=64*dpr,mz=Math.min(mw/(x1-x0+1800),mh/(y1-y0+1800));g.fillStyle='rgba(5,9,16,.66)';g.beginPath();g.roundRect(mx,my,mw,mh,12*dpr);g.fill();
+    g.save();g.beginPath();g.roundRect(mx+5*dpr,my+5*dpr,mw-10*dpr,mh-10*dpr,9*dpr);g.clip();g.save();g.translate(mx+mw/2,my+mh/2);g.scale(mz,mz);g.translate(-(x0+x1)/2,-(y0+y1)/2);g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=2.2*dpr/mz;g.beginPath();T.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();
     if(V.ys&&V.mode==='replay')for(const y of V.ys){if(!(y.a<=V.now&&y.b>V.now))continue;g.strokeStyle='#ffd34d';g.lineWidth=4*dpr/mz;g.beginPath();for(let s=(y.sec-1)/V.nSec*T.L;s<=y.sec/V.nSec*T.L;s+=60){const p=rl2Pt(T,s);g.lineTo(p.x,p.y)}g.stroke()}
     for(const c of cars){g.fillStyle=c.col;g.beginPath();g.arc(c.x,c.y,(c.d===V.cam.f?4.5:3)*dpr/mz,0,TAU);g.fill()}if(sc){g.fillStyle='#ff9f0a';g.beginPath();g.arc(sc.x,sc.y,4*dpr/mz,0,TAU);g.fill()}
-    g.strokeStyle='rgba(255,211,77,.8)';g.lineWidth=1.5*dpr/mz;g.strokeRect(k.x-W/2/k.z,k.y-H/2/k.z,W/k.z,H/k.z);g.restore()}
+    g.strokeStyle='rgba(255,211,77,.8)';g.lineWidth=1.5*dpr/mz;g.strokeRect(k.x-W/2/k.z,k.y-H/2/k.z,W/k.z,H/k.z);g.restore();g.restore();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1.5*dpr;g.beginPath();g.roundRect(mx+.75*dpr,my+.75*dpr,mw-1.5*dpr,mh-1.5*dpr,12*dpr);g.stroke()}
   rlLights(g,W,H,dpr)};
 /* ---------- TV-Oberfläche ---------- */
 rlVOpen=function(){let el=$('rlV');if(!el){el=document.createElement('div');el.id='rlV';document.body.appendChild(el)}el.className='tv';
@@ -13100,6 +13102,21 @@ const r3Key=(x,y)=>x*131071+y;
 {const rb=r3Build;r3Build=function(V){const C=V._pc;if(!C)return rb.apply(this,arguments);const orig=rl2Proj;
   rl2Proj=function(T,x,y,hint){if(T===V.t){const c=C.get(r3Key(x,y));if(c&&(hint==null||Math.abs(c.i-hint)<60||Math.abs(c.i-hint)>T.pts.length-60||c.d>=RL2.OFF*1.5))return c}return orig.apply(this,arguments)};
   try{return rb.apply(this,arguments)}finally{rl2Proj=orig;V._pc=null;V._ph=null}}}
+/* ---------- Strecken echter Rennen immer speichern können ---------- */
+async function rlTrkGet(ck){const C=rlTrkCache();if(C[ck]&&C[ck].pts&&C[ck].pts.length>100)return C[ck];let S=RL.sched;if(!S)try{S=await rlSchedule()}catch(_){}
+  const r=S&&S.races.slice().reverse().find(x=>String(x.ck)===String(ck));if(!r)return null;return await rlTrack(r.ck,r.mk,r.name)}
+addEventListener('click',async e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-rl^="tg:"],[data-rl^="tf:"]');if(!q)return;e.preventDefault();e.stopPropagation();if(q.dataset.busy)return;
+  const i=q.dataset.rl.indexOf(':'),a=q.dataset.rl.slice(0,i),v=q.dataset.rl.slice(i+1),old=q.innerHTML;q.dataset.busy=1;q.innerHTML='<i class="mkSpin"></i>';
+  try{const t=await rlTrkGet(v);if(!t){rlToast(tl('Für diese Strecke gibt es noch keine Positionsdaten.'));return}
+    if(a==='tg'){const nm=rlTrkGame(t).name;if(CUST.some(c=>c&&c.name===nm)){rlToast(`„${nm}“ ${tl('ist schon in deinen Strecken.')}`);return}rlTrkToGame(t)}else rlTrkFile(t)}
+  catch(_){rlToast(tl('Die Strecke konnte gerade nicht geladen werden. Versuch es gleich noch einmal.'))}finally{delete q.dataset.busy;q.innerHTML=old}},true);
+{const rp=rlPaint;rlPaint=function(){rp.apply(this,arguments);const el=$('rlP'),S=RL.sched;if(!el||!S)return;
+  el.querySelectorAll('.rlL > .rlI, .rlG > .rlC').forEach(b=>{const sk=+String(b.dataset.rl||'').split(':')[1],r=S.races.find(x=>x.sk===sk);if(!r)return;const w=document.createElement('div');w.className='rlIw';b.replaceWith(w);w.appendChild(b);
+    w.insertAdjacentHTML('beforeend',`<div class="rlIa"><button class="btn sm" data-rl="tg:${esc(String(r.ck))}" title="${tl('In meine Strecken übernehmen')}">＋ ${tl('In meine Strecken')}</button><button class="btn sm" data-rl="tf:${esc(String(r.ck))}" title="${tl('Als Datei herunterladen')}">⬇</button></div>`)})}}
+Object.assign(EN,{'In meine Strecken':'To my tracks','In meine Strecken übernehmen':'Add to my tracks','Als Datei herunterladen':'Download as file','Für diese Strecke gibt es noch keine Positionsdaten.':'There is no position data for this track yet.','ist schon in deinen Strecken.':'is already in your tracks.','Die Strecke konnte gerade nicht geladen werden. Versuch es gleich noch einmal.':'The track could not be loaded right now. Please try again shortly.'});
+/* Nicht weiter herauszoomen als „ganze Strecke sichtbar“ */
+function rlZFit(V){const cv=$('rvCv');if(!cv||!V.t)return .01;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of V.t.pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}return Math.min(cv.width/(x1-x0+1200),cv.height/(y1-y0+1200))}
+{const fr=rlFrame;rlFrame=function(){const V=RL.V;if(V&&V.free&&V.t){const m=rlZFit(V)*.9;if(V.free.z<m)V.free.z=m}return fr.apply(this,arguments)}}
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);

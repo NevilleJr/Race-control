@@ -271,6 +271,22 @@ def main():
     idx_p = os.path.join(ROOT, 'index.json')
     idx = load(idx_p, {'v': 1, 'sessions': {}, 'years': []})
     neu = 0
+    # nur aktuelle und vergangene Saison behalten
+    alt = [k for k, v in idx['sessions'].items() if (v.get('y') or args.jahr) < args.jahr - 1]
+    for k in alt:
+        try:
+            os.remove(os.path.join(ROOT, 's', f'{k}.json'))
+        except OSError:
+            pass
+        del idx['sessions'][k]
+    for y in [y for y in idx.get('years', []) if y < args.jahr - 1]:
+        idx['years'].remove(y)
+        try:
+            os.remove(os.path.join(ROOT, str(y), 'meta.json')); os.rmdir(os.path.join(ROOT, str(y)))
+        except OSError:
+            pass
+    if alt:
+        print(f'{len(alt)} alte Sessions entfernt (vor {args.jahr - 1}).')
     try:
         yrs = {}
         for y in (args.jahr, args.jahr - 1):
