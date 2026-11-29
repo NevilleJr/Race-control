@@ -1331,6 +1331,20 @@ mark.rvIv{background:none;font-size:11px}
 .rlC.fresh{border-color:rgba(255,211,77,.5)}
 #rlP .rlB{scrollbar-width:thin}
 @media (max-width:900px){.rlHero{grid-template-columns:1fr}}
+/* ===== 57: Bank, Kasino, Poker ===== */
+.ch8.allin{width:auto;padding:0 12px;border-radius:999px;background:linear-gradient(180deg,#ff3b30,#a30d0d)!important;color:#fff;font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.08em;box-shadow:0 0 0 2px #ffd34d,0 0 18px rgba(255,59,48,.7);animation:ai57 1.4s ease-in-out infinite}
+.ch8.allin.on{box-shadow:0 0 0 3px #fff,0 0 26px rgba(255,59,48,1)}@keyframes ai57{50%{box-shadow:0 0 0 2px #ffd34d,0 0 30px rgba(255,59,48,1)}}
+.ai57t{color:#ff4d4d}.ai57{text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,59,48,.12);border:2px solid #ff3b30}.ai57 b{display:block;font:800 40px "Barlow Condensed",sans-serif;color:#ff4d4d}.ai57 u{text-decoration:none;color:#ff8a80;font-weight:800}
+.cs57l{text-align:center;padding:40px 20px}.cs57l>div svg{width:90px;height:90px}.cs57l h3{margin:12px 0 6px}
+.ln57{border:1px solid rgba(255,179,64,.45)}
+.xf57{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding-top:14px}
+.xfF{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.xfF button{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer}.xfF button.on{border-color:#2fd27a;background:rgba(47,210,122,.14)}.xfF .soAv{width:26px;height:26px}
+.xfL{display:block;font-size:12px;opacity:.85;margin-bottom:8px}.xfL input{display:block;width:100%;margin-top:4px}
+.xfS{display:flex;justify-content:space-between;font-size:13px;margin:6px 0 10px}
+.pkH{display:flex;gap:2px;justify-content:center;margin-top:4px}.pkH .c8{transform:scale(.62);margin:-10px -9px}.pkH.big .c8{transform:scale(.95);margin:0 -2px}.pkN{font-style:normal;font-size:11px;color:#ffd34d}
+.pkMy{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px}.pkMy small{letter-spacing:.14em;opacity:.8}.pkMy b{color:#ffd34d}
+.pkD{display:flex;gap:4px;justify-content:center}.pkD svg{width:26px;height:26px}
+#kOs.o5 #kCur,#kOs #kCur{z-index:1000;pointer-events:none}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -5934,7 +5948,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='56.2';
+const GAMEVER='57.0';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -7204,14 +7218,14 @@ setInterval(()=>{
 /* =====================================================================
    UNDER INVESTIGATION 39 – Fahrhilfe-Stufen, neue Einstellungen, Standardwerte
    ===================================================================== */
-const SET_DEF={scAssist:'strong',defLaps:'8',defChaos:'normal',defWx:'dry',defQuali:'on',defForm:'on'};
+const SET_DEF={scAssist:'light',defLaps:'8',defChaos:'normal',defWx:'dry',defQuali:'on',defForm:'on'};
 for(const k in SET_DEF)if(SETS[k]==null)SETS[k]=SET_DEF[k];
 /* ---------- Fahrhilfe ---------- */
 const SC_ASSIST={
   none:{n:'Keine',speed:false,follow:0,aim:0,aimS:0,lim:1.0},
   light:{n:'Wenig',speed:false,follow:.45,aim:.45,aimS:.12,lim:.8},
   strong:{n:'Stark',speed:true,follow:.8,aim:1.4,aimS:.55,lim:.6}};
-function scAssistKey(){return G&&G.mp&&!scAmDriver()?(G.scInA||'strong'):(SETS.scAssist||'strong')}
+function scAssistKey(){if(G&&G.scAs)return G.scAs;return G&&G.mp&&!scAmDriver()?(G.scInA||'strong'):(SETS.scAssist||'light')}
 function scAssistCfg(){return SC_ASSIST[scAssistKey()]||SC_ASSIST.strong}
 /* für den Endbildschirm merken, wer mit welcher Hilfe gefahren ist */
 setInterval(()=>{if(!G||!scActive()||!G.scDriverId)return;const S=G.scStat||(G.scStat={who:null,lvl:{}});S.who=scDriverName();const k=scAssistKey();S.lvl[k]=(S.lvl[k]||0)+1},500);
@@ -7646,12 +7660,12 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
 /* =====================================================================
    2) Safety-Car-Rennen: Lobby
    ===================================================================== */
-const SCR_LVL={easy:{n:'Leicht',c:.78,v:.86},mid:{n:'Mittel',c:.88,v:.93},hard:{n:'Schwer',c:.97,v:.985}};
+const SCR_LVL={easy:{n:'Leicht',c:.8,v:.88},mid:{n:'Mittel',c:.91,v:.95},hard:{n:'Schwer',c:.98,v:.99},pro:{n:'Profi',c:1.02,v:1.01}};
 const SCR_CARS=[['Bernd','#e10600'],['Lotta','#14c0ff'],['Mick','#3ddc84'],['Greta','#ff5fa2'],['Kalle','#b388ff'],['Jonte','#ffd34d'],['Frieda','#ff8a00']];
-const SCM={track:0,laps:3,opp:3,lvl:'mid',view:null};
+const SCM={track:0,laps:3,opp:3,lvl:'mid',as:'light',view:null};
 function scrDefaults(){SCM.opp=clamp(+SETS.scrOpp||0,0,7);SCM.lvl=SCR_LVL[SETS.scrLvl]?SETS.scrLvl:'mid';SCM.laps=+SETS.scrLaps||3}
 scrDefaults();
-function sclView(){return {name:(TRACKS[SCM.track]||{}).name||'',laps:SCM.laps,opp:SCM.opp,lvl:SCM.lvl}}
+function sclView(){return {name:(TRACKS[SCM.track]||{}).name||'',laps:SCM.laps,opp:SCM.opp,lvl:SCM.lvl,as:SCM.as}}
 function sclSend(){if(NET.role==='host'&&NET.kind==='sc')netAll({t:'scl',cfg:sclView()});lobPub(true)}
 function sclHide(){const p=$('lScl');if(p)p.classList.add('hide')}
 function sclOpen(){
@@ -7667,13 +7681,13 @@ function sclRender(){
   if(NET.role==='host'){
     h=`<div class="mrow"><div class="mpHd">${tl('DEINE LOBBY')}</div><div style="flex:1"></div><button class="btn" data-so="invite">${tl('Freunde einladen')}</button><button class="btn" data-scl="leave:">${tl('Lobby schließen')}</button></div>${lobPlayers()}
      <div class="setGrid scrOpts"><div><h4>STRECKE</h4><select id="sclTrack">${TRACKS.map((t,i)=>`<option value="${i}" ${i===SCM.track?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
-      <div><h4>RENNRUNDEN</h4>${seg('laps',[[2,'2'],[3,'3'],[5,'5'],[8,'8']])}</div><div><h4>KI-GEGNER</h4>${seg('opp',[[0,'Keine'],[1,'1'],[3,'3'],[5,'5'],[7,'7']])}</div><div><h4>STÄRKE DER KI</h4>${seg('lvl',[['easy','Leicht'],['mid','Mittel'],['hard','Schwer']])}</div></div>
+      <div><h4>RENNRUNDEN</h4>${seg('laps',[[2,'2'],[3,'3'],[5,'5'],[8,'8']])}</div><div><h4>KI-GEGNER</h4>${seg('opp',[[0,'Keine'],[1,'1'],[3,'3'],[5,'5'],[7,'7']])}</div><div><h4>STÄRKE DER KI</h4>${seg('lvl',[['easy','Leicht'],['mid','Mittel'],['hard','Schwer'],['pro','Profi']])}</div><div><h4>FAHRHILFE FÜR ALLE</h4>${seg('as',[['none','Keine'],['light','Wenig'],['strong','Stark']])}</div></div>
      <div class="mrow lobHost">${lobPwBox()}</div>
      <div class="fbrow"><button class="btn primary" data-scl="start:" ${NET.players.length+SCM.opp<2?'disabled':''}>${NET.players.length+SCM.opp<2?tl('Warte auf Mitspieler oder füge KI-Gegner hinzu'):tl('Rennen starten')} · ${NET.players.length} ${tl('Spieler')}</button></div>
      <p class="mut sm">${tl('Alle fahren auf ihrem eigenen Gerät. Lass dieses Fenster im Vordergrund, solange KI-Gegner mitfahren.')}</p>`;
   }else if(NET.role==='client'){const c=SCM.view;
     h=`<div class="mrow"><div class="mpHd">${tl('LOBBY BEIGETRETEN')}</div><div class="mpSt" style="flex:1">${tl('Warte auf den Start durch den Host …')}</div><button class="btn" data-scl="leave:">${tl('Verlassen')}</button></div>${lobPlayers()}
-     ${c?`<div class="sclInfo"><div><span>${tl('Strecke')}</span><b>${esc(c.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('KI-Gegner')}</span><b>${esc(c.opp)}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div></div>`:''}`;
+     ${c?`<div class="sclInfo"><div><span>${tl('Strecke')}</span><b>${esc(c.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('KI-Gegner')}</span><b>${esc(c.opp)}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div><div><span>${tl('Fahrhilfe')}</span><b>${tl({none:'Keine',light:'Wenig',strong:'Stark'}[c.as]||'Wenig')}</b></div></div>`:''}`;
   }else h=`${lobAskHTML()}<div class="lbE">${NET.joining?tl('Verbinde …'):''}</div><div class="fbrow"><button class="btn" data-scl="back:">${tl('Zurück')}</button></div>`;
   if(NET.st)h+=`<div class="mpSt" style="color:var(--warn);margin-top:6px">${esc(NET.st)}</div>`;
   p.innerHTML=`<div class="fb scl">${h}</div>`;if($('lobPwC'))$('lobPwC').value=pwc;
@@ -7689,7 +7703,7 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
   else if(a==='leave'){netLeave();SEL.net='solo';sclHide();homeAct('online')}
   else if(a==='back'){NET.kind='race';LOB.ask=null;NET.st='';sclHide();homeAct('online')}
   else if(a==='start')scmHostGo();
-  else if(NET.role==='host'){SCM[a]=a==='lvl'?v:+v;sclSend();sclRender()}
+  else if(NET.role==='host'){SCM[a]=a==='lvl'||a==='as'?v:+v;sclSend();sclRender()}
 },true);
 {const hp=hostPicked;hostPicked=function(conn,pl){const r=hp(conn,pl);if(NET.kind==='sc'){try{conn.send({t:'scl',cfg:sclView()})}catch(_){}if(!G)sclRender()}return r}}
 /* im SC-Modus führt das Menü immer zur SC-Lobby */
@@ -7705,7 +7719,7 @@ function scmHostGo(){
   const L=SCR_LVL[SCM.lvl],ai=[];
   for(let i=0;i<SCM.opp;i++){const j=(Math.random()-.5)*.05;ai.push({name:SCR_CARS[i][0],col:SCR_CARS[i][1],c:L.c+j,vm:SC_VTOP*(L.v+j*.5),lane:(Math.random()-.5)*HALF*.5,react:.1+Math.random()*.35})}
   const grid=[...NET.players.map(p=>p.id),...ai.map((_,i)=>'ai'+i)];for(let i=grid.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[grid[i],grid[j]]=[grid[j],grid[i]]}
-  const t=TRACKS[SCM.track],d={t:'scgo',trk:SCM.track<TRK_BASE?SCM.track:-1,def:SCM.track>=TRK_BASE?{name:t.name,km:t.km,w:t.w,street:t.street,sm:1,sc:1.8,pts:t.pts}:null,laps:SCM.laps,ai,grid,pl:NET.players.map(p=>({id:p.id,name:p.name,col:p.col}))};
+  const t=TRACKS[SCM.track],d={t:'scgo',trk:SCM.track<TRK_BASE?SCM.track:-1,def:SCM.track>=TRK_BASE?{name:t.name,km:t.km,w:t.w,street:t.street,sm:1,sc:1.8,pts:t.pts}:null,laps:SCM.laps,as:SCM.as,ai,grid,pl:NET.players.map(p=>({id:p.id,name:p.name,col:p.col}))};
   netAll(d);scmGo(d);lobPub(true);
 }
 function scmGo(d){
@@ -9718,9 +9732,9 @@ kOfficeSVG=(s=>function(){return s().replace('viewBox="0 0 1240 640"','viewBox="
 const AR5=[['duel','Duell','Einer gegen einen',1,2],['sprint','Sprint','Fünf Gegner, 2 Runden',5,2],['endu','Langstrecke','Sieben Gegner, 5 Runden',7,5],['free','Zeitfahren','Allein gegen die Uhr',0,10]];
 const CLUB5=['Parkplatz','Vorstadt','Landstraße','Hafen','Bergpass','Innenstadt','Nordring','Legenden'];
 const sp5=s=>({a:s.a*1.22,v:s.v*1.2,b:s.b*1.15,g:s.g*1.12});
-function kDrive(o,tr,mode){const c=kCar0(o.id),s=kCarStat(o),M=AR5.find(x=>x[0]===mode),club=mode==='club',n=club?5:M[3],laps=club?3:M[4],rk=kGar().rk||0,as={strong:.79,light:.84,none:.9}[SETS.scAssist||'strong']||.82,sk=as+(club?rk*.011-.02:0);
+function kDrive(o,tr,mode){const c=kCar0(o.id),s=kCarStat(o),M=AR5.find(x=>x[0]===mode),club=mode==='club',n=club?5:M[3],laps=club?3:M[4],rk=kGar().rk||0,as={strong:.95,light:.985,none:1.01}[SETS.scAssist||'light']||.985,sk=as+(club?rk*.011-.02:0);
   if(NET.role)netLeave();const me=sp5(s),models=KCARS.map((k,i)=>[i,Math.abs(k[3]-c[3])]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>KCARS[x[0]]),ai=[];
-  for(let i=0;i<n;i++){const f=.985+Math.random()*.03,k=sk+(Math.random()-.5)*.05;ai.push({name:kName().split(' ')[0],col:kPick(KCOL8),c:k*Math.sqrt(me.g),vm:SC_VTOP*me.v*f*(.94+k*.06),am:me.a*f,lane:(Math.random()-.5)*30,react:.15+Math.random()*.35,b5:kPick(models)[5]})}
+  for(let i=0;i<n;i++){const f=.985+Math.random()*.03,k=sk+(Math.random()-.5)*.05;ai.push({name:kName().split(' ')[0],col:kPick(KCOL8),c:k*Math.sqrt(me.g),vm:SC_VTOP*me.v*f*(.975+k*.04),am:me.a*f*1.03,lane:(Math.random()-.5)*30,react:.06+Math.random()*.16,b5:kPick(models)[5]})}
   NET.myId='host';kHide();scmGo({t:'scgo',solo:true,trk:tr,def:null,laps,ai,grid:kShuf(['host',...ai.map((_,i)=>'ai'+i)]),pl:[{id:'host',name:K.name,col:o.col}]});if(!G)return;
   G.scCar={s:me,col:o.col,id:o.id,b5:c[5]};G.kSim={n,lvl:'mid',mode,car:o.id,tr};G.scRace.opp.forEach((x,i)=>{const a=ai.find(q=>q.name===x.name);x.b5=a?a.b5:'g'});document.body.classList.add('car5');
   addLog('RENNEN',`${tl(club?'Clubrennen':M[1])} · ${c[1]}`,'good')}
@@ -10709,11 +10723,11 @@ function loanTake(i){const o=LOAN[i];if(!o)return;const L=K.loans=K.loans||[],am
 function loanPay(id,all){const l=(K.loans||[]).find(x=>x.id===id);if(!l)return;const v=all?Math.ceil(l.left):Math.min(Math.ceil(l.left),l.rate);if(K.money<v){kToast(tl('Dafür reicht das Geld nicht.'),'n');return}K.money-=v;l.left=Math.max(0,l.left-v);if(l.left<1){K.loans=K.loans.filter(x=>x!==l);kToast(tl('Kredit abbezahlt!'),'g')}kSave();kRender()}
 /* jede Woche: Zinsen, Rate, Mahnungen */
 {const w=kWeek;kWeek=function(first){const r=w.apply(this,arguments);if(first||!K||!K.loans||!K.loans.length)return r;const LS=K.loan=K.loan||{miss:0,dun:0};let paid=0,miss=0;
-  for(const l of K.loans){l.left*=1+l.r;l.wk++;const v=Math.min(Math.ceil(l.left),l.rate+(l.wk>=l.w?Math.ceil(l.left):0));if(K.money>=v){K.money-=v;l.left-=v;paid+=v}else{miss++;l.left+=Math.round(l.rate*.1)}}
+  for(const l of K.loans){l.left*=1+l.r;l.wk++;const v=Math.min(Math.ceil(l.left),l.rate+(l.wk>=l.w?Math.ceil(l.left):0));if(K.money>=v){K.money-=v;l.left-=v;paid+=v}else{miss++;K.money-=v;l.left-=v;paid+=v}}
   K.loans=K.loans.filter(l=>l.left>=1);
   if(miss){LS.miss++;LS.dun++;K.stress=clamp(K.stress+6,0,100);K.hap=clamp(K.hap-5,0,100);
-    if(LS.dun>=3){LS.dun=0;const take=Math.min(Math.max(0,K.money),Math.round(loanDebt()*.25));K.money-=take;for(const l of K.loans){const s=Math.min(l.left,take*(l.left/Math.max(1,loanDebt()+take)));l.left-=s}K.rel.ve=clamp(K.rel.ve-6,0,100);K.rel.me=clamp(K.rel.me-4,0,100);kMail(tl('Inkasso'),tl('Pfändung'),tl('Drei Raten sind offen. Wir haben einen Teil deines Kontos gepfändet. Die Presse hat davon Wind bekommen.'))}
-    else kMail(tl('Bank'),tl('Mahnung'),tl('Deine Kreditrate konnte nicht abgebucht werden. Die Schulden wachsen, und dein Zins steigt beim nächsten Kredit.'))}
+    K.rel.ve=clamp(K.rel.ve-3,0,100);K.rel.po=clamp(K.rel.po-2,0,100);if(LS.dun>=3){K.rel.me=clamp(K.rel.me-4,0,100);LS.dun=0}
+    kMail(tl('Bank'),tl('Rate trotz fehlender Deckung abgebucht'),tl('Deine Kreditrate wurde trotzdem abgebucht. Dein Konto ist jetzt im Minus. Bank und Verband verlieren Vertrauen in dich, und dein Zins steigt beim nächsten Kredit.'))}
   else{LS.dun=0;if(paid)K.loanPaid=(K.loanPaid||0)+paid}
   kSave();return r}}
 function loanHTML(){const L=K.loans||[],d=loanDebt(),max=loanMax(),r=loanRate();
@@ -11934,6 +11948,7 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
   if(a==='spin'){S.jpWon=0;gxSpin()}else if(a==='auto'){if(S.auto){S.auto=0;kRender()}else{S.auto=9;S.jpWon=0;gxSpin()}}else if(a==='pt'){S.pt=!S.pt;kRender()}},true);
 /* ---------- Tische mit Freunden ---------- */
 CASG.push(['tisch','Mit Freunden']);
+const ct6Nm=g=>({ro:'Roulette',kp:'Kartenpott',pk:'Poker',wf:'Würfelduell'})[g]||'Tisch';
 const CT6={l:null,cur:null,D:null,un:null,lun:null,sel:[],g:'ro',err:'',seen:{},done:{},tick:0,rob:'r',z:17,first:true};
 const ct6Me=()=>{const A=acc42();return A&&A.user&&A.user.uid};
 function ct6Clean(d){const o=d.data()||{},m=(o.m||[]).slice(0,4).map(String),nm={};m.forEach(u=>nm[u]=nm16((o.nm||{})[u]||soName(u)));const p={};m.forEach(u=>{const x=(o.p||{})[u];if(x&&typeof x==='object')p[u]={rd:mkI(x.rd,0,1e6),b:String(x.b||'').slice(0,3),z:mkI(x.z,0,36),s:mkI(x.s,0,1e7),e:String(x.e||'').slice(0,4),et:+x.et||0}});
@@ -11941,7 +11956,7 @@ function ct6Clean(d){const o=d.data()||{},m=(o.m||[]).slice(0,4).map(String),nm=
 /* Liste der eigenen Tische laufend halten, Einladungen melden */
 setInterval(()=>{const A=acc42(),me=ct6Me();if(!A||!me){if(CT6.lun){CT6.lun();CT6.lun=null}return}if(CT6.lun)return;
   CT6.lun=A.db.collection('ctab').where('m','array-contains',me).onSnapshot(sn=>{const L=sn.docs.map(ct6Clean);
-    if(!CT6.first)L.forEach(o=>{if(!CT6.seen[o.id]&&o.host!==me){try{nt53Push('duel',`${o.nm[o.host]}: ${tl('Kasino-Tisch')}`,esc(tl(o.g==='ro'?'Roulette mit Freunden':'Kartenpott mit Freunden')),'',false);kToast(`${o.nm[o.host]} ${tl('lädt dich an einen Kasino-Tisch ein.')}`,'g')}catch(_){}}});
+    if(!CT6.first)L.forEach(o=>{if(!CT6.seen[o.id]&&o.host!==me){try{nt53Push('duel',`${o.nm[o.host]}: ${tl('Kasino-Tisch')}`,esc(tl(ct6Nm(o.g)+' mit Freunden')),'',false);kToast(`${o.nm[o.host]} ${tl('lädt dich an einen Kasino-Tisch ein.')}`,'g')}catch(_){}}});
     L.forEach(o=>CT6.seen[o.id]=1);CT6.first=false;CT6.l=L.sort((a,b)=>b.at-a.at);if(CT6.cur&&!L.some(o=>o.id===CT6.cur)){CT6.cur=null;CT6.D=null}ct6Paint()},()=>{CT6.l=[];CT6.err=tl('Dieser Bereich ist auf dem Server noch nicht freigeschaltet.')})},3000);
 function ct6Paint(){if(KCAS.g!=='tisch'||!K)return;const c=document.querySelector('.tb8.g-tisch .ct6');if(!c){try{kOsPaint()}catch(_){}return}const h=ct6Inner();if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h}}
 function ct6Open(id){const A=acc42();if(CT6.un){CT6.un();CT6.un=null}CT6.cur=id;CT6.D=null;if(!id||!A)return ct6Paint();
@@ -11951,7 +11966,7 @@ async function ct6New(){const A=acc42(),me=ct6Me(),sel=CT6.sel.filter(isFr).slic
 const ct6R=()=>{const A=acc42();return A&&CT6.cur?A.db.collection('ctab').doc(CT6.cur):null};
 /* Gastgeber: Runden steuern */
 setInterval(()=>{const D=CT6.D,me=ct6Me();if(!D||D.host!==me||!K)return;const now=Date.now(),R=ct6R();if(!R)return;const inR=D.m.filter(u=>D.p[u]&&D.p[u].rd===D.rd&&D.p[u].s>0);
-  if(D.ph==='bet'&&(now>=D.t||(inR.length&&inR.length===D.m.length))){if(inR.length)R.update({ph:'spin',sd:Math.floor(Math.random()*2e9)+1,t:now+7000}).catch(()=>{});else R.update({t:now+25000}).catch(()=>{})}
+  if(D.ph==='bet'&&(now>=D.t||(inR.length&&inR.length===D.m.length&&(typeof ct6Ready!=='function'||ct6Ready(D))))){if(inR.length)R.update({ph:'spin',sd:Math.floor(Math.random()*2e9)+1,t:now+7000}).catch(()=>{});else R.update({t:now+25000}).catch(()=>{})}
   else if(D.ph==='spin'&&now>=D.t)R.update({ph:'bet',rd:D.rd+1,t:now+25000,sd:0}).catch(()=>{})},1000);
 setInterval(()=>{if(CT6.D&&KCAS.g==='tisch'){const e=document.querySelector('.ct6 .ct6t');if(e)e.textContent=Math.max(0,Math.ceil((CT6.D.t-Date.now())/1000))+' s'}},500);
 /* Ergebnis einer Runde (für alle gleich aus der Saat) */
@@ -11968,9 +11983,9 @@ async function ct6Bet(){const D=CT6.D,me=ct6Me(),R=ct6R();if(!D||D.ph!=='bet'||!
 async function ct6Emo(x){const D=CT6.D,me=ct6Me(),R=ct6R();if(!D||!R)return;const o=Object.assign({rd:0,b:'',z:0,s:0},D.p[me]||{},{e:x,et:Date.now()});try{await R.update({['p.'+me]:o})}catch(_){}}
 function ct6Inner(){const A=acc42(),me=ct6Me();if(!A)return `<p class="mut">${tl('Nur mit Konto und Internet.')}</p>`;if(CT6.err&&!CT6.l)return `<p class="mut">${CT6.err}</p>`;const D=CT6.D;
   if(!CT6.cur){const fr=Object.keys(SO.fr||{}).filter(isFr),L=CT6.l||[];
-    return `${L.length?`<div class="ct6L">${L.map(o=>`<button data-ct6="open:${esc(o.id)}"><b>${tl(o.g==='ro'?'Roulette':'Kartenpott')}</b><span>${o.m.map(u=>esc(u===me?tl('Du'):o.nm[u])).join(', ')}</span><em>${tl('Platz nehmen')} ▸</em></button>`).join('')}</div>`:''}
-     <div class="ct6N"><h4>${tl('NEUER TISCH')}</h4><div class="seg">${[['ro','Roulette'],['kp','Kartenpott']].map(x=>`<span class="${CT6.g===x[0]?'on':''}" data-ct6="g:${x[0]}">${tl(x[1])}</span>`).join('')}</div>
-     <p class="mut sm">${CT6.g==='ro'?tl('Alle setzen auf dasselbe Rad. Alle 25 Sekunden wird gedreht.'):tl('Jeder zahlt den Einsatz in den Pott, jeder bekommt eine Karte. Die höchste Karte gewinnt den Pott (5 % gehen ans Haus).')}</p>
+    return `${L.length?`<div class="ct6L">${L.map(o=>`<button data-ct6="open:${esc(o.id)}"><b>${tl(ct6Nm(o.g))}</b><span>${o.m.map(u=>esc(u===me?tl('Du'):o.nm[u])).join(', ')}</span><em>${tl('Platz nehmen')} ▸</em></button>`).join('')}</div>`:''}
+     <div class="ct6N"><h4>${tl('NEUER TISCH')}</h4><div class="seg">${[['ro','Roulette'],['kp','Kartenpott'],['pk','Poker'],['wf','Würfelduell']].map(x=>`<span class="${CT6.g===x[0]?'on':''}" data-ct6="g:${x[0]}">${tl(x[1])}</span>`).join('')}</div>
+     <p class="mut sm">${CT6.g==='pk'?tl('Jeder zahlt den Einsatz und bekommt fünf Karten. Wer bleibt, legt das Doppelte nach. Die beste Hand gewinnt den Pott (5 % gehen ans Haus).'):CT6.g==='wf'?tl('Jeder zahlt den Einsatz und würfelt mit zwei Würfeln. Die höchste Augensumme gewinnt den Pott (5 % gehen ans Haus).'):CT6.g==='ro'?tl('Alle setzen auf dasselbe Rad. Alle 25 Sekunden wird gedreht.'):tl('Jeder zahlt den Einsatz in den Pott, jeder bekommt eine Karte. Die höchste Karte gewinnt den Pott (5 % gehen ans Haus).')}</p>
      ${fr.length?`<div class="ocF">${fr.map(u=>{const on=presTxt(u).on;return `<button class="${CT6.sel.includes(u)?'on':''}" data-ct6="sel:${esc(u)}">${avHTML(SO.prof[u]||{name:soName(u)})}<b>${esc(soName(u))}</b><small class="${on?'ok':''}">${on?'● online':'offline'}</small></button>`}).join('')}</div>`:`<p class="mut">${tl('Noch keine Freunde. Füge sie im Chat hinzu.')}</p>`}
      <button class="btn primary" data-ct6="new" ${CT6.sel.length?'':'disabled'}>${tl('Tisch eröffnen')} · ${tl('Einsatz')} ${kEur(KCAS.bet)}</button></div>${CT6.err?`<p class="no sm">${CT6.err}</p>`:''}`}
   if(!D)return `<p class="mut">${tl('Lade …')}</p>`;
@@ -11981,7 +11996,7 @@ function ct6Inner(){const A=acc42(),me=ct6Me();if(!A)return `<p class="mut">${tl
   let mid='';if(D.g==='ro'){const n=W?W.n:null,ang=n!=null?-(ROW.indexOf(n)*360/37)+720:0;mid=`<div class="ro8 ct6ro"><div class="rw8"><svg viewBox="0 0 220 220" class="${W?'ct6sp':''}" style="--a:${ang}deg">${roSvg()}</svg><b class="res">${W?`<u class="${n===0?'g':RED.includes(n)?'r':'s'}">${n}</u>`:''}</b></div>
      ${D.ph==='bet'&&!myIn?`<div class="rb8">${ROB.filter(x=>x[0]!=='n').map(x=>`<button class="${CT6.rob===x[0]?'on':''} ${x[0]}" data-ct6="rob:${x[0]}">${tl(x[1])}<small>×${x[2]}</small></button>`).join('')}<button class="${CT6.rob==='n'?'on':''}" data-ct6="rob:n">${tl('Zahl')} ${CT6.z} <small>×36</small></button></div>`:''}</div>`}
   else mid=`<div class="ct6pot"><small>${tl('POTT')}</small><b>${kEur(D.m.reduce((a,u)=>a+(D.p[u]&&D.p[u].rd===D.rd?D.p[u].s:0),0))}</b><span>${tl('Einsatz pro Runde')}: ${kEur(D.st)}</span></div>`;
-  return `<div class="ct6H"><button class="btn sm" data-ct6="list">◂ ${tl('Tische')}</button><b>${tl(D.g==='ro'?'Roulette mit Freunden':'Kartenpott mit Freunden')}</b><span>${tl('Runde')} ${D.rd} · ${D.ph==='bet'?tl('Einsätze'):tl('Auflösung')} <u class="ct6t"></u></span><button class="btn sm danger" data-ct6="leave">${host?tl('Tisch schließen'):tl('Aufstehen')}</button></div>
+  return `<div class="ct6H"><button class="btn sm" data-ct6="list">◂ ${tl('Tische')}</button><b>${tl(ct6Nm(D.g)+' mit Freunden')}</b><span>${tl('Runde')} ${D.rd} · ${D.ph==='bet'?tl('Einsätze'):tl('Auflösung')} <u class="ct6t"></u></span><button class="btn sm danger" data-ct6="leave">${host?tl('Tisch schließen'):tl('Aufstehen')}</button></div>
    <div class="ct6T"><div class="ct6S">${D.m.map(seat).join('')}</div>${mid}</div>
    <div class="act8">${D.ph==='bet'?(myIn?`<em class="mut">${tl('Dein Einsatz steht. Warte auf die anderen …')}</em>`:`<button class="btn primary big8" data-ct6="bet">${tl('Setzen')} · ${kEur(D.g==='kp'?D.st:KCAS.bet)}</button>`):''}${['👏','😂','😱','🔥','🍀'].map(x=>`<button class="btn sm ct6em" data-ct6="emo:${x}">${x}</button>`).join('')}</div>`}
 function ct6HTML(){return `<div class="ct6">${ct6Inner()}</div>`}
@@ -12486,6 +12501,7 @@ rlFrame=function(){const V=RL.V,cv=$('rvCv');if(!V||!cv)return;const box=cv.pare
   const near=k.z>.13*dpr;
   for(const c of cars){g.globalAlpha=c.a==null?1:c.a;if(near){const h=c.h+(c.spin||0);rl2Car(g,Object.assign({},c,{h,stop:c.stop&&!c.crash}),c.d===V.cam.f,now)}else{g.fillStyle=c.col;g.beginPath();g.arc(c.x,c.y,7.5/k.z*dpr,0,TAU);g.fill();g.lineWidth=2.2/k.z*dpr;g.strokeStyle=c.stop?'#ff3b3b':c.d===V.cam.f?'#ffd34d':'#0b0f15';g.stroke()}g.globalAlpha=1}
   if(sc){if(near)rl2SC(g,sc.x,sc.y,sc.h,now);else{g.fillStyle='#fff';g.beginPath();g.arc(sc.x,sc.y,8/k.z*dpr,0,TAU);g.fill();g.lineWidth=3/k.z*dpr;g.strokeStyle='#ff9f0a';g.stroke()}}
+  if(V.mode==='replay'&&typeof tunRl==='function')try{tunRl(g,V,k,cars,dpr,now)}catch(_){}
   /* Beschriftung */
   g.setTransform(1,0,0,1,0,0);const fs=11.5*dpr;g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='left';
   const lab=(x,y,txt,col,bg,tag,tagc,al)=>{const sx=W/2+(x-k.x)*k.z,sy=H/2+(y-k.y)*k.z-(near?32:15)*dpr;if(sx<-60||sy<-40||sx>W+60||sy>H+40)return;g.globalAlpha=al==null?1:al;const w1=g.measureText(txt).width,w2=tag?g.measureText(tag).width+8*dpr:0,tw=w1+12*dpr+w2;
@@ -12562,6 +12578,173 @@ rlPaint=function(){const el=$('rlP');if(!el||el.classList.contains('hide'))retur
   const c=$('rlNc');if(c&&RL.nt)rlDrawPreview(c,RL.nt);
   b.querySelectorAll('canvas[data-rlt]').forEach(cv=>{const t=C[cv.dataset.rlt];const g=cv.getContext('2d');if(t)rlDrawPreview(cv,t);else{g.fillStyle='#0d1522';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#3a4656';g.font='700 13px Barlow,sans-serif';g.textAlign='center';g.fillText('Strecke wird erstellt …',110,58)}});
   r3PodLoad(S)};
+/* =====================================================================
+   UNDER INVESTIGATION 57 – Bank und Kasino
+   - Direktüberweisungen an andere Spieler, ohne Gebühren (Firestore xfer/{id})
+   - Große Kredite nur, wenn mindestens 30 % des Betrags als Vermögen vorhanden sind
+   - All-in im Kasino mit deutlicher Warnung
+   - Kasino erst nach zwei Rennen in einer neuen Karriere (gegen Löschen und Neu-Anfangen)
+   - Fahrhilfe im Safety-Car-Rennen legt der Host für alle fest
+   ===================================================================== */
+/* ---------- Fahrhilfe: Standard „Wenig“, Host-Vorgabe im Mehrspieler ---------- */
+try{if(!localStorage.getItem('rc_as57')){if(SETS.scAssist==='strong'){SETS.scAssist='light';setSave()}localStorage.setItem('rc_as57','1')}}catch(_){}
+{const sg=scmGo;scmGo=function(d){const r=sg.apply(this,arguments);if(G&&d&&!d.solo&&NET.role)G.scAs=['none','light','strong'].includes(d.as)?d.as:'light';return r}}
+/* ---------- Vermögen ---------- */
+function nw57(){if(!K)return 0;const sh=(typeof KSTK!=='undefined'&&K.stk)?KSTK.reduce((a,s)=>a+(K.stk.h[s[0]]||0)*(K.stk.p[s[0]]||0),0):0,cv=(K.car&&K.car.own||[]).reduce((a,o)=>{try{return a+kVal6(o)}catch(_){return a+kCar0(o.id)[3]*.6}},0),hv=K.home?KHT[K.home.t][1]:0;return Math.max(0,K.money)+sh+cv+hv}
+/* ---------- Große Kredite ---------- */
+const LOANB=[[200000,40],[500000,52],[1000000,60]];
+{const lt=loanTake;loanTake=function(i){if(i<100)return lt.apply(this,arguments);const o=LOANB[i-100];if(!o)return;const L=K.loans=K.loans||[],am=o[0],need=Math.round(am*.3),nw=nw57();
+  if(nw<need){kToast(`Für ${kEur(am)} brauchst du mindestens ${kEur(need)} Vermögen (30 %). Du hast ${kEur(nw)}.`,'n');return}if(L.length>=3){kToast('Mehr als drei Kredite gleichzeitig gibt es nicht.','n');return}if(L.some(l=>l.p>=200000)){kToast('Es läuft schon ein Großkredit.','n');return}
+  const r=loanRate()+.002,l={id:Date.now().toString(36),p:am,r,w:o[1],left:am,wk:0,rate:0};l.rate=loanRate8(l);L.push(l);K.money+=am;K.st.loan=(K.st.loan||0)+1;
+  kMail('Bank','Großkredit',`Wir überweisen dir ${kEur(am)}. ${o[1]} Wochen lang werden jeden Montag ${kEur(l.rate)} abgebucht – auch wenn dein Konto nicht reicht. Dann rutschst du ins Minus, und Bank und Verband verlieren Vertrauen.`);kAch();kSave();kRender()}}
+{const lh=loanHTML;loanHTML=function(){let h=lh();const nw=nw57(),d=loanDebt(),L=K.loans||[],r=loanRate()+.002;
+  const big=`<div class="kCard ln57"><h4>GROSSKREDITE <span class="mut sm">nur mit mindestens 30 % Vermögen · dein Vermögen ${kEur(nw)}</span></h4><div class="lnO">${LOANB.map((o,j)=>{const i=100+j,need=Math.round(o[0]*.3),ok=nw>=need&&L.length<3&&!L.some(l=>l.p>=200000),rt=loanRate8({p:o[0],r,w:o[1]});
+    return `<div class="${ok?'':'off'}"><b>${kEur(o[0])}</b><span>${o[1]} Wochen · Rate ${kEur(rt)}</span><em>${nw>=need?'Vermögen reicht':'braucht '+kEur(need)+' Vermögen'}</em><button class="btn sm ${ok?'primary':''}" data-kln="take:${i}" ${ok?'':'disabled'}>Aufnehmen</button></div>`}).join('')}</div>
+   <p class="mut sm">Die Raten werden immer abgebucht. Reicht das Geld nicht, gehst du ins Minus und das Vertrauen sinkt.</p></div>`;
+  return h.replace(/(<div class="ln8">)/,'$1'+big)}}
+/* ---------- Kasino: Sperre in neuen Karrieren, All-in ---------- */
+{const kc=KH2.casino;KH2.casino=()=>{if(K&&!K.casOk){if((K.st.races||0)>=2)K.casOk=1;else return `<div class="cs57l"><div>${I5.casino}</div><h3>Das Kasino öffnet nach deinen ersten zwei Rennen</h3><p>In einer neuen Karriere musst du erst zwei Rennen leiten, bevor du spielen darfst. Bisher: <b>${K.st.races||0} von 2</b>.</p><p class="mut sm">So lohnt es sich nicht, die Karriere zu löschen, nur um wieder mit Startgeld zu spielen.</p></div>`}
+  let h=kc();const allin=K.money>0&&KCAS.bet===Math.floor(K.money)&&K.money>20000;return h.replace(/(<div class="bt8">[\s\S]*?)(<\/div>)/,`$1<button class="ch8 allin ${allin?'on':''}" data-k57="allin">ALL IN</button>$2`)}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-k57]');if(!q||!K)return;e.preventDefault();e.stopPropagation();const a=q.dataset.k57;
+  if(a==='allin'){if(K.money<=0){kToast('Dein Konto ist leer.','n');return}kPop('<span class="ai57t">⚠ ALLES SETZEN?</span>',`<div class="ai57"><b>${kEur(Math.floor(K.money))}</b><p>Du setzt dein <u>gesamtes Konto</u> auf ein einziges Spiel.</p><p>Verlierst du, ist alles weg. Gehälter, Personal und Kreditraten laufen trotzdem weiter.</p></div>`,'<button class="btn" data-kk="pop">Abbrechen</button><button class="btn danger" data-k57="allin2">Ja, alles setzen</button>');return}
+  if(a==='allin2'){KCAS.bet=Math.floor(K.money);const p=$('kPop');if(p)p.remove();kToast('All in: '+kEur(KCAS.bet),'n');kRender()}},true);
+/* ---------- Überweisungen ---------- */
+const XF={to:'',amt:'',n:'',err:'',busy:false,inc:{},out:{},un:null,warn:0};
+function xfMe(){const A=acc42();return A&&A.user&&A.user.uid}
+setInterval(()=>{const A=acc42(),me=xfMe();if(!A||!me){if(XF.un){XF.un.forEach(f=>f());XF.un=null}return}if(XF.un)return;
+  XF.un=[A.db.collection('xfer').where('to','==',me).onSnapshot(sn=>{XF.inc={};sn.docs.forEach(d=>XF.inc[d.id]=Object.assign({id:d.id},d.data()));xfApply()},()=>{}),
+    A.db.collection('xfer').where('from','==',me).onSnapshot(sn=>{XF.out={};sn.docs.forEach(d=>XF.out[d.id]=Object.assign({id:d.id},d.data()));xfPaint()},()=>{})];
+  if(K)xfApply()},3000);
+async function xfApply(){const A=acc42();if(!A)return;const L=Object.values(XF.inc);if(!L.length)return;if(!K)kLoad();if(!K){if(!XF.warn){XF.warn=1;try{soToast(`<b>Bank</b> · Eine Überweisung wartet auf dich. Starte eine Karriere, um sie zu erhalten.`,'')}catch(_){}}return}
+  K.xfIds=K.xfIds||[];K.xfL=K.xfL||[];let ch=false;
+  for(const x of L){if(K.xfIds.includes(x.id)){try{await A.db.collection('xfer').doc(x.id).delete()}catch(_){}continue}const amt=Math.floor(+x.amt||0);if(!(amt>0&&amt<=10000000))continue;
+    K.money+=amt;K.xfIds.push(x.id);K.xfIds=K.xfIds.slice(-80);K.xfL.unshift({t:'in',w:nm16(x.fn||'?'),amt,n:clean(x.n||'',60),at:Date.now()});K.xfL=K.xfL.slice(0,30);ch=true;kSave();
+    try{kMail('Bank','Überweisung erhalten',`${nm16(x.fn||'?')} hat dir ${kEur(amt)} überwiesen.${x.n?' Verwendungszweck: „'+clean(x.n,60)+'“':''} Gebühren: keine.`)}catch(_){}try{kToast(`+${kEur(amt)} von ${nm16(x.fn||'?')}`,'g')}catch(_){}
+    try{await A.db.collection('xfer').doc(x.id).delete()}catch(_){}}
+  if(ch){try{kRender()}catch(_){}}xfPaint()}
+async function xfSend(){const A=acc42(),me=xfMe();if(!A||!me||!K||XF.busy)return;const amt=Math.floor(+String(XF.amt).replace(/[^\d]/g,'')),n=clean(String(XF.n||'').trim(),60),to=String(XF.to||'').trim();XF.err='';
+  if(!to){XF.err='Bitte einen Empfänger wählen.';return xfPaint()}if(!(amt>0)){XF.err='Bitte einen Betrag eingeben.';return xfPaint()}if(amt>10000000){XF.err='Höchstens 10 Mio. € pro Überweisung.';return xfPaint()}if(amt>Math.floor(K.money)){XF.err='So viel Geld hast du nicht auf dem Konto.';return xfPaint()}
+  if(n&&typeof modCheck==='function'&&modCheck(n)){XF.err='Dieser Verwendungszweck ist nicht erlaubt.';return xfPaint()}
+  XF.busy=true;xfPaint();try{let uid=to,tn=soName(to);if(!SO.fr||!SO.fr[to]){const d=await A.db.collection('usernames').doc(to.toLowerCase()).get();if(!d.exists){XF.err='Diesen Spieler gibt es nicht.';return}uid=d.data().uid;tn=d.data().name||to}
+    if(uid===me){XF.err='Du kannst dir nicht selbst Geld überweisen.';return}
+    await A.db.collection('xfer').add({from:me,fn:nm16(K.name||A.name),to:uid,tn:nm16(tn),amt,n,at:fsTs()});K.money-=amt;K.xfL=K.xfL||[];K.xfL.unshift({t:'out',w:nm16(tn),amt,n,at:Date.now()});K.xfL=K.xfL.slice(0,30);kSave();
+    kMail('Bank','Überweisung ausgeführt',`Du hast ${nm16(tn)} ${kEur(amt)} überwiesen. Gebühren: keine.`);kToast(`${kEur(amt)} an ${nm16(tn)} überwiesen`,'g');XF.amt='';XF.n=''}
+  catch(e){XF.err=e&&e.code==='permission-denied'?'Überweisungen sind auf dem Server noch nicht freigeschaltet.':'Die Überweisung hat nicht geklappt.'}finally{XF.busy=false;try{kRender()}catch(_){}xfPaint()}}
+function xfHTML(){if(!acc42())return '<p class="mut" style="padding:20px">Überweisungen gibt es nur mit Konto und Internet.</p>';const fr=Object.keys(SO.fr||{}).filter(isFr),pend=Object.values(XF.out),L=(K.xfL||[]).slice(0,12);
+  return `<div class="xf57"><div class="kCard"><h4>ÜBERWEISEN <span class="mut sm">an andere Spieler · ohne Gebühren · sofort</span></h4>
+   ${fr.length?`<div class="xfF">${fr.map(u=>`<button class="${XF.to===u?'on':''}" data-xf="to:${esc(u)}">${avHTML(SO.prof[u]||{name:soName(u)})}<b>${esc(soName(u))}</b></button>`).join('')}</div>`:''}
+   <label class="xfL">Empfänger (Benutzername)<input id="xfTo" maxlength="16" placeholder="Benutzername" value="${esc(SO.fr&&SO.fr[XF.to]?soName(XF.to):XF.to)}"></label>
+   <label class="xfL">Betrag in €<input id="xfAmt" inputmode="numeric" maxlength="9" placeholder="z. B. 5000" value="${esc(XF.amt)}"></label>
+   <label class="xfL">Verwendungszweck (optional)<input id="xfN" maxlength="60" placeholder="z. B. Danke fürs Leihen" value="${esc(XF.n)}"></label>
+   <div class="xfS"><span>Kontostand <b>${kEur(K.money)}</b></span><span>Gebühr <b class="ok">0 €</b></span></div>${XF.err?`<p class="no sm">${esc(XF.err)}</p>`:''}
+   <button class="btn primary" data-xf="send" ${XF.busy?'disabled':''}>${XF.busy?'Wird überwiesen …':'Jetzt überweisen'}</button></div>
+   <div class="kCard"><h4>VERLAUF</h4>${pend.map(x=>`<div class="kRw"><span>→ ${esc(nm16(x.tn))} <i class="mut">unterwegs</i></span><b>−${kEur(x.amt)}</b></div>`).join('')}${L.map(x=>`<div class="kRw"><span>${x.t==='in'?'← von':'→ an'} ${esc(x.w)}${x.n?` <i class="mut">„${esc(x.n)}“</i>`:''}</span><b class="${x.t==='in'?'ok':'no'}">${x.t==='in'?'+':'−'}${kEur(x.amt)}</b></div>`).join('')||(pend.length?'':'<p class="mut">Noch keine Überweisungen.</p>')}
+   <p class="mut sm">Geld kommt an, sobald der Empfänger das Spiel öffnet und eine Karriere hat.</p></div></div>`}
+function xfPaint(){if(K&&KPL==='pc'&&OS5.w.some(w=>w.id==='bank'&&w.tab==='xfer'&&!w.min)&&!document.activeElement.closest('.xf57'))try{kOsPaint()}catch(_){}}
+A5.bank.t.push(['xfer','Überweisen',()=>xfHTML()]);
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='xfTo'){XF.to=t.value.trim()}else if(t.id==='xfAmt'){XF.amt=t.value.replace(/[^\d]/g,'')}else if(t.id==='xfN'){XF.n=t.value}},true);
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-xf]');if(!q||q.disabled)return;e.preventDefault();e.stopPropagation();const [a,v]=q.dataset.xf.split(':');if(a==='to'){XF.to=v;XF.err='';kOsPaint()}else if(a==='send')xfSend()},true);
+/* =====================================================================
+   UNDER INVESTIGATION 57 – Kasino-Tische mit Freunden: Poker und Würfelduell
+   Poker (fünf Karten): Einsatz zahlen, Karten ansehen, „Bleiben“ (doppelter Einsatz dazu)
+   oder „Aussteigen“. Beim Aufdecken gewinnt die beste Hand den Pott (95 %).
+   Würfelduell: Einsatz, zwei Würfel aus der Rundensaat, höchste Summe gewinnt (95 %).
+   Gespeichert im Tisch-Dokument je Spieler: b ('st' bleibt, 'fo' raus), c (aufgedeckte Karten)
+   ===================================================================== */
+CT6.hand=null;
+const PKN=['Höchste Karte','Paar','Zwei Paare','Drilling','Straße','Flush','Full House','Vierling','Straight Flush'];
+function pkDeal(){const d=[...Array(52).keys()],r=new Uint32Array(52);crypto.getRandomValues(r);for(let i=51;i>0;i--){const j=r[i]%(i+1);[d[i],d[j]]=[d[j],d[i]]}return d.slice(0,5)}
+function pkRank(cs){const R=cs.map(c=>c>>2).sort((a,b)=>b-a),S=cs.map(c=>c&3),cnt={};R.forEach(r=>cnt[r]=(cnt[r]||0)+1);const G=Object.entries(cnt).map(([r,n])=>[+n,+r]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]),fl=S.every(s=>s===S[0]);
+  let u=[...new Set(R)],st=u.length===5&&u[0]-u[4]===4?u[0]:0;if(!st&&u.join()==='12,3,2,1,0')st=3;const tb=G.map(g=>g[1]);
+  if(st&&fl)return [8,st];if(G[0][0]===4)return [7,...tb];if(G[0][0]===3&&G[1][0]===2)return [6,...tb];if(fl)return [5,...R];if(st)return [4,st];if(G[0][0]===3)return [3,...tb];if(G[0][0]===2&&G[1][0]===2)return [2,...tb];if(G[0][0]===2)return [1,...tb];return [0,...R]}
+const pkCmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
+const pkCard=c=>cardH([CR[c>>2],cSuit[c&3]],0,0);
+const pkParse=s=>{const a=String(s||'').split(',').map(Number);return a.length===5&&a.every(x=>Number.isInteger(x)&&x>=0&&x<52)&&new Set(a).size===5?a:null};
+const wfDie=(sd,u,k)=>{let h=sd+k*7919;for(const c of u)h=(h*31+c.charCodeAt(0))%2147483647;return h%6+1};
+/* Rohdaten: Spiel und Karten übernehmen */
+{const cl=ct6Clean;ct6Clean=function(d){const r=cl.apply(this,arguments),o=d.data()||{};if(o.g==='pk'||o.g==='wf')r.g=o.g;r.m.forEach(u=>{const x=(o.p||{})[u];if(x&&r.p[u])r.p[u].c=String(x.c||'').slice(0,20)});return r}}
+/* Host: alle haben entschieden? */
+function ct6Ready(D){if(D.g!=='pk')return true;return D.m.every(u=>{const p=D.p[u];return p&&p.rd===D.rd&&(p.b==='st'||p.b==='fo')})}
+/* Auswertung */
+{const cw=ct6Win;ct6Win=function(D){if(D.g!=='pk'&&D.g!=='wf')return cw.apply(this,arguments);const live=D.m.filter(u=>D.p[u]&&D.p[u].rd===D.rd&&D.p[u].s>0),pot=live.reduce((a,u)=>a+D.p[u].s,0);
+  if(D.g==='wf'){const dice=live.map(u=>({u,d:[wfDie(D.sd,u,1),wfDie(D.sd,u,2)]})),sum=x=>x.d[0]+x.d[1],mx=Math.max(...dice.map(sum)),w=dice.filter(x=>sum(x)===mx);
+    return {dice,res:live.map(u=>({u,b:D.p[u],x:live.length<2?1:w.some(x=>x.u===u)?pot*.95/w.length/D.p[u].s:0}))}}
+  const stay=live.filter(u=>D.p[u].b==='st'),hands=stay.map(u=>({u,c:pkParse(D.p[u].c)})),open=hands.filter(h=>!h.c).length,late=Date.now()>D.t-1500;
+  if(open&&!late)return {pending:true,hands:[],res:[]};const ok=hands.filter(h=>h.c).map(h=>Object.assign(h,{r:pkRank(h.c)}));let best=null;ok.forEach(h=>{if(!best||pkCmp(h.r,best)>0)best=h.r});const w=best?ok.filter(h=>pkCmp(h.r,best)===0):[];
+  return {hands:ok,res:live.map(u=>({u,b:D.p[u],x:!stay.length?1:live.length<2?1:w.some(h=>h.u===u)?pot*.95/w.length/D.p[u].s:0}))}}}
+{const se=ct6Settle;ct6Settle=function(){const D=CT6.D;if(D&&D.g==='pk'&&D.ph==='spin'){pkReveal(D);const W=ct6Win(D);if(W.pending)return}return se.apply(this,arguments)}}
+setInterval(()=>{const D=CT6.D;if(D&&D.g==='pk'&&D.ph==='spin'){try{ct6Settle();ct6Paint()}catch(_){}}},900);
+async function pkReveal(D){const me=ct6Me(),p=D.p[me],H=CT6.hand,R=ct6R();if(!p||p.rd!==D.rd||p.b!=='st'||p.c||!H||H.rd!==D.rd||H.id!==D.id||H.sent)return;H.sent=1;try{await R.update({['p.'+me+'.c']:H.c.join(',')})}catch(_){H.sent=0}}
+/* Einsätze */
+{const cb=ct6Bet;ct6Bet=async function(){const D=CT6.D,me=ct6Me(),R=ct6R();if(!D||(D.g!=='pk'&&D.g!=='wf'))return cb.apply(this,arguments);if(D.ph!=='bet'||!R||(D.p[me]&&D.p[me].rd===D.rd))return;if(!casTake(D.st))return;
+  if(D.g==='pk')CT6.hand={id:D.id,rd:D.rd,c:pkDeal()};const v={rd:D.rd,b:D.g==='wf'?'wf':'',z:0,s:D.st,e:(D.p[me]||{}).e||'',et:(D.p[me]||{}).et||0};
+  try{await R.update({['p.'+me]:v})}catch(e){K.money+=D.st;K.cas.net+=D.st;CT6.hand=null;kToast(onErr(e),'n')}kSave();try{kOsPaint()}catch(_){}}}
+async function pkDecide(st){const D=CT6.D,me=ct6Me(),R=ct6R(),p=D&&D.p[me];if(!D||!R||!p||p.rd!==D.rd||p.b||D.ph!=='bet')return;if(st&&!casTake(D.st*2))return;
+  try{await R.update({['p.'+me+'.b']:st?'st':'fo',['p.'+me+'.s']:st?D.st*3:D.st})}catch(e){if(st){K.money+=D.st*2;K.cas.net+=D.st*2}kToast(onErr(e),'n')}kSave();try{kOsPaint()}catch(_){}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-pk]');if(!q||q.disabled)return;e.preventDefault();e.stopPropagation();pkDecide(q.dataset.pk==='st')},true);
+/* Darstellung */
+{const ci=ct6Inner;ct6Inner=function(){const D=CT6.D;if(!CT6.cur||!D||(D.g!=='pk'&&D.g!=='wf'))return ci.apply(this,arguments);const me=ct6Me(),p=D.p[me]||{},myIn=p.rd===D.rd&&p.s>0,W=D.ph==='spin'&&(D.g==='pk'||D.sd)?ct6Win(D):null,host=D.host===me,H=CT6.hand&&CT6.hand.rd===D.rd&&CT6.hand.id===D.id?CT6.hand:null;
+  const seat=u=>{const q=D.p[u]||{},inr=q.rd===D.rd&&q.s>0,r=W&&!W.pending&&W.res.find(x=>x.u===u),emo=q.e&&Date.now()-q.et<8000?`<i class="ct6e">${esc(q.e)}</i>`:'';let extra='';
+    if(D.g==='wf'&&W&&W.dice){const x=W.dice.find(z=>z.u===u);if(x)extra=`<div class="pkD">${dieH(x.d[0])}${dieH(x.d[1])}</div>`}
+    if(D.g==='pk'&&W&&W.hands){const h=W.hands.find(z=>z.u===u);if(h)extra=`<div class="pkH">${h.c.map(pkCard).join('')}</div><em class="pkN">${PKN[h.r[0]]}</em>`}
+    const st=!inr?tl('setzt noch …'):D.g==='pk'?(q.b==='st'?tl('bleibt'):q.b==='fo'?tl('steigt aus'):tl('überlegt …'))+' · '+kEur(q.s):kEur(q.s);
+    return `<div class="ct6p ${u===me?'me':''} ${r?(r.x>1?'w':r.x===1?'':'l'):''}">${emo}${avHTML(SO.prof[u]||{name:D.nm[u]})}<b>${esc(u===me?tl('Du'):D.nm[u])}${u===D.host?' ★':''}</b><span>${st}</span>${extra}${r?(()=>{const n=Math.round(r.b.s*r.x-r.b.s);return `<em>${n>0?'+'+kEur(n):n===0?'±0':'−'+kEur(-n)}${r.x>0&&r.x<1?' ('+tl('geteilt')+')':''}</em>`})():''}</div>`};
+  const pot=D.m.reduce((a,u)=>a+(D.p[u]&&D.p[u].rd===D.rd?D.p[u].s:0),0);let mid=`<div class="ct6pot"><small>${tl('POTT')}</small><b>${kEur(pot)}</b><span>${tl('Einsatz pro Runde')}: ${kEur(D.st)}</span></div>`;
+  if(D.g==='pk'&&H)mid+=`<div class="pkMy"><small>${tl('DEINE KARTEN')}</small><div class="pkH big">${H.c.map(pkCard).join('')}</div><b>${PKN[pkRank(H.c)[0]]}</b></div>`;
+  let act='';if(D.ph==='bet'){if(!myIn)act=`<button class="btn primary big8" data-ct6="bet">${tl(D.g==='pk'?'Karten nehmen':'Würfeln')} · ${kEur(D.st)}</button>`;else if(D.g==='pk'&&!p.b)act=`<button class="btn primary big8" data-pk="st">${tl('Bleiben')} · +${kEur(D.st*2)}</button><button class="btn big8" data-pk="fo">${tl('Aussteigen')}</button>`;else act=`<em class="mut">${tl('Warte auf die anderen …')}</em>`}
+  else if(W&&W.pending)act=`<em class="mut">${tl('Die Karten werden aufgedeckt …')}</em>`;
+  return `<div class="ct6H"><button class="btn sm" data-ct6="list">◂ ${tl('Tische')}</button><b>${tl(ct6Nm(D.g)+' mit Freunden')}</b><span>${tl('Runde')} ${D.rd} · ${D.ph==='bet'?tl('Einsätze'):tl('Auflösung')} <u class="ct6t"></u></span><button class="btn sm danger" data-ct6="leave">${host?tl('Tisch schließen'):tl('Aufstehen')}</button></div>
+   <div class="ct6T"><div class="ct6S">${D.m.map(seat).join('')}</div><div>${mid}</div></div><div class="act8">${act}${['👏','😂','😱','🔥','🍀'].map(x=>`<button class="btn sm ct6em" data-ct6="emo:${x}">${x}</button>`).join('')}</div>`}}
+Object.assign(EN,{'Poker':'Poker','Würfelduell':'Dice duel','geteilt':'split','DEINE KARTEN':'YOUR CARDS','Karten nehmen':'Take cards','Würfeln':'Roll','Bleiben':'Stay','Aussteigen':'Fold','bleibt':'stays','steigt aus':'folds','überlegt …':'thinking …','Warte auf die anderen …':'Waiting for the others …','Die Karten werden aufgedeckt …':'Revealing cards …'});
+/* =====================================================================
+   UNDER INVESTIGATION 57 – Brücken und Tunnel bei sich kreuzenden Strecken
+   (z. B. Suzuka, eigene Strecken in Form einer Acht)
+   Der spätere Streckenteil fährt über eine Brücke, der frühere durch den Tunnel darunter.
+   Passiert im Tunnel etwas (verfolgtes Auto, Unfall, Rauch), wird der Rest unscharf und eine
+   Lupe zoomt mit Animation auf den unteren Teil.
+   ===================================================================== */
+const TUN={off:null,off2:null,fx:null};
+/* Kreuzungen einer geschlossenen Linie finden: Liste {iA (unten), iB (oben), x, y} */
+function tunFind(X,Y,n,skip){const R=[],st=2;const seg=(i)=>[X[i],Y[i],X[(i+st)%n],Y[(i+st)%n]];
+  for(let i=0;i<n;i+=st){const a=seg(i);const ax0=Math.min(a[0],a[2]),ax1=Math.max(a[0],a[2]),ay0=Math.min(a[1],a[3]),ay1=Math.max(a[1],a[3]);
+    for(let j=i+skip;j<n-skip+i&&j<n;j+=st){const b=seg(j);if(Math.max(b[0],b[2])<ax0||Math.min(b[0],b[2])>ax1||Math.max(b[1],b[3])<ay0||Math.min(b[1],b[3])>ay1)continue;
+      const d=(a[2]-a[0])*(b[3]-b[1])-(a[3]-a[1])*(b[2]-b[0]);if(!d)continue;const t=((b[0]-a[0])*(b[3]-b[1])-(b[1]-a[1])*(b[2]-b[0]))/d,u=((b[0]-a[0])*(a[3]-a[1])-(b[1]-a[1])*(a[2]-a[0]))/d;
+      if(t>=0&&t<=1&&u>=0&&u<=1){const x=a[0]+(a[2]-a[0])*t,y=a[1]+(a[3]-a[1])*t;if(!R.some(r=>Math.hypot(r.x-x,r.y-y)<40))R.push({iA:i,iB:j,x,y})}}}
+  return R}
+/* Lupe: unscharfer Rest, gezoomter Tunnel */
+function tunLens(c,pre,wx,wy,rel){const m=c.getTransform(),cv=c.canvas,W=cv.width,H=cv.height,sx=m.a*wx+m.c*wy+m.e,sy=m.b*wx+m.d*wy+m.f;
+  const f=TUN.fx,now=performance.now(),k=clamp((now-f.t0)/450,0,1),e=1-Math.pow(1-k,3),r=Math.min(W,H)*.2*e;if(r<4)return;
+  const o2=TUN.off2||(TUN.off2=document.createElement('canvas'));if(o2.width!==W||o2.height!==H){o2.width=W;o2.height=H}const g2=o2.getContext('2d');g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,W,H);g2.drawImage(cv,0,0);
+  c.save();c.setTransform(1,0,0,1,0,0);c.filter=`blur(${(5*e).toFixed(1)}px) brightness(${(1-.3*e).toFixed(2)})`;c.drawImage(o2,0,0);c.filter='none';
+  const cx=clamp(sx,r+8,W-r-8),cy=clamp(sy,r+8,H-r-8),zf=1+.9*e;c.beginPath();c.arc(cx,cy,r,0,TAU);c.save();c.clip();c.fillStyle='#111';c.fillRect(cx-r,cy-r,2*r,2*r);c.drawImage(pre,sx-r/zf,sy-r/zf,2*r/zf,2*r/zf,cx-r,cy-r,2*r,2*r);
+  const vg=c.createRadialGradient(cx,cy,r*.55,cx,cy,r);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=vg;c.fillRect(cx-r,cy-r,2*r,2*r);c.restore();
+  c.lineWidth=Math.max(3,r*.03);c.strokeStyle='#ffb340';c.beginPath();c.arc(cx,cy,r,0,TAU);c.stroke();const fs=Math.max(12,r*.11);c.font=`800 ${fs}px "Barlow Condensed",sans-serif`;c.textAlign='center';
+  const t='TUNNEL'+(f.txt?' · '+f.txt:''),tw=c.measureText(t).width+18;c.fillStyle='rgba(20,12,0,.9)';c.beginPath();c.roundRect(cx-tw/2,cy+r-fs*.7,tw,fs*1.4,fs*.4);c.fill();c.fillStyle='#ffb340';c.fillText(t,cx,cy+r+fs*.35);c.restore()}
+function tunPre(c){const cv=c.canvas,o=TUN.off||(TUN.off=document.createElement('canvas'));if(o.width!==cv.width||o.height!==cv.height){o.width=cv.width;o.height=cv.height}const g=o.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.width,o.height);g.drawImage(cv,0,0);return o}
+/* ---------- Spiel: Rennleitung, Safety Car, eigene Autos ---------- */
+function tunGame(){if(!T||!T.X)return [];if(T.xg)return T.xg;const sk=Math.ceil(TW*3/T.ds);T.xg=tunFind(T.X,T.Y,T.M,Math.max(20,sk)).map(x=>({x:x.x,y:x.y,sA:x.iA*T.ds,sB:x.iB*T.ds}));return T.xg}
+{const dw=drawGameWorld;drawGameWorld=function(z,t){const r=dw.apply(this,arguments);try{tunGameDraw(z,t)}catch(e){}return r}}
+function tunGameDraw(z,t){if(!G||G.replay&&G.modal&&!PIPDRAW||G.end&&G.end.stage==='hl')return;const X=tunGame();if(!X.length)return;const span=TW*1.5,near=(s,c)=>Math.abs(((s-c)%T.L+T.L*1.5)%T.L-T.L/2);
+  let fx=null;for(const x of X)for(const c of G.cars){if(c.gone)continue;if(near(c.s,x.sA)<span+30&&(c.id===G.sel||c.stopped||c.smoke||c.fire||c.out&&c.mode==='free')){fx={x:x.x,y:x.y,txt:c.drv?c.drv.c:''};break}}
+  if(fx){if(!TUN.fx||Math.hypot(TUN.fx.x-fx.x,TUN.fx.y-fx.y)>5)TUN.fx=Object.assign(fx,{t0:performance.now()});else TUN.fx.txt=fx.txt}else TUN.fx=null;
+  const pre=TUN.fx?tunPre(ctx):null;
+  for(const x of X){const pts=[];for(let s=x.sB-span;s<=x.sB+span;s+=T.ds*2){const p=posAt(s,0);pts.push(p)}const P=new Path2D();pts.forEach((p,i)=>i?P.lineTo(p.x,p.y):P.moveTo(p.x,p.y));
+    ctx.save();ctx.lineCap='butt';ctx.lineJoin='round';ctx.translate(8,10);ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=TW+34;ctx.stroke(P);ctx.restore();
+    ctx.save();ctx.lineCap='butt';ctx.lineJoin='round';ctx.strokeStyle='#4f565f';ctx.lineWidth=TW+26;ctx.stroke(P);ctx.strokeStyle='#e6e9ec';ctx.lineWidth=TW+4;ctx.stroke(P);ctx.strokeStyle='rgb(45,48,54)';ctx.lineWidth=TW;ctx.stroke(P);
+    ctx.setLineDash([10,8]);ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.stroke(P);ctx.setLineDash([]);ctx.restore()}
+  const csc=Math.max(1,.62/z);for(const x of X)for(const c of G.cars){if(c.gone||near(c.s,x.sB)>span+20)continue;drawCar(c.x,c.y,c.a,c.color,{id:c.id,alpha:c.blackT>0?.6:1,drs:c.drs,sc:csc});if(z<1.6)drawLabel(c.drv.c,c.x,c.y-17*csc-6/z,z,c.out?'#7b838d':c.id===G.sel?'#fff':'#d6dbe1')}
+  if(TUN.fx&&pre)tunLens(ctx,pre,TUN.fx.x,TUN.fx.y)}
+/* ---------- Echte Rennen ---------- */
+function tunRlFind(T){if(T.xg)return T.xg;const n=T.pts.length,X=T.pts.map(p=>p[0]),Y=T.pts.map(p=>p[1]);T.xg=tunFind(X,Y,n,30).map(x=>({x:x.x,y:x.y,sA:T.cum[x.iA],sB:T.cum[x.iB]}));return T.xg}
+function tunRl(g,V,k,cars,dpr,now){const T=V.t;if(!T||!T.pts)return;const X=tunRlFind(T);if(!X.length)return;const L=T.L,span=260,near=(s,c)=>Math.abs(rl2W(T,s-c));
+  let fx=null;for(const x of X)for(const c of cars){if(c.pit)continue;const s=c.D!=null?((c.D%L)+L)%L:null;if(s==null||near(s,x.sA)>span+40)continue;if(c.d===V.cam.f||c.stop){fx={x:x.x,y:x.y,txt:c.n};break}}
+  if(fx){if(!TUN.fx||Math.hypot(TUN.fx.x-fx.x,TUN.fx.y-fx.y)>5)TUN.fx=Object.assign(fx,{t0:performance.now()});else TUN.fx.txt=fx.txt}else TUN.fx=null;
+  const pre=TUN.fx?tunPre(g):null;
+  for(const x of X){const P=new Path2D();let f=true;for(let s=x.sB-span;s<=x.sB+span;s+=20){const p=rl2Pt(T,s);f?P.moveTo(p.x,p.y):P.lineTo(p.x,p.y);f=false}
+    g.save();g.lineCap='butt';g.lineJoin='round';g.translate(18,24);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=260;g.stroke(P);g.restore();
+    g.save();g.lineCap='butt';g.lineJoin='round';g.strokeStyle='#59606a';g.lineWidth=230;g.stroke(P);g.strokeStyle='#e9ecef';g.lineWidth=172;g.stroke(P);g.strokeStyle=argPat(g).asph;g.lineWidth=150;g.stroke(P);g.restore()}
+  for(const x of X)for(const c of cars){if(c.pit)continue;const s=c.D!=null?((c.D%L)+L)%L:null;if(s==null||near(s,x.sB)>span+20)continue;g.globalAlpha=c.a==null?1:c.a;rl2Car(g,Object.assign({},c,{h:c.h+(c.spin||0),stop:c.stop&&!c.crash}),c.d===V.cam.f,now);g.globalAlpha=1}
+  if(TUN.fx&&pre)tunLens(g,pre,TUN.fx.x,TUN.fx.y)}
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
