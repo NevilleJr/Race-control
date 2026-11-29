@@ -1,0 +1,40 @@
+name: F1-Archiv
+
+# Lädt beendete F1-Sessions von OpenF1 ins Archiv (Ordner f1/), damit das Spiel
+# Strecken und alte Rennen immer anzeigen kann – auch während Live-Sessions.
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # alle 3 Stunden
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Höchstens so viele neue Sessions'
+        default: '8'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: f1-archiv
+  cancel-in-progress: false
+
+jobs:
+  archiv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sessions laden
+        run: python tools/f1archiv.py --max "${{ github.event.inputs.max || '8' }}" --minuten 45
+      - name: Speichern
+        run: |
+          git config user.name "f1-archiv[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add f1
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git commit -m "F1-Archiv aktualisiert"
+          git pull --rebase --autostash
+          git push
