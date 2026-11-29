@@ -1350,6 +1350,21 @@ mark.rvIv{background:none;font-size:11px}
 .tstTag{margin-left:10px;font-size:12px;letter-spacing:.18em;padding:2px 7px;border-radius:5px;background:#b57bff;color:#160a26;vertical-align:middle;font-weight:800}
 .tstW{position:relative;display:inline-block;line-height:0}.tstB{position:absolute;right:-4px;bottom:-3px;font:800 8px/1 Barlow,sans-serif;letter-spacing:.06em;font-style:normal;padding:2px 3px;border-radius:4px;background:#b57bff;color:#160a26;pointer-events:none}
 .lled.off{color:#ff6b5f}.lled.off i{background:#ff6b5f;box-shadow:0 0 8px #ff6b5f}
+.agPrivT h4{margin:14px 0 6px;font:800 14px "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#7fd4ff}.agPrivT ul{margin:0 0 8px;padding-left:18px}.agPrivT li{margin:0 0 5px}
+.rlLive{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:rgba(225,6,0,.12);border:1px solid rgba(225,6,0,.45)}.rlLive b{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#ff6b5f}.rlLive span{font-size:13px;color:#e8d6d4;line-height:1.45}
+#scHud.hasT{min-width:0;padding:6px 10px 8px;text-align:center}#scHud.hasT .shV,#scHud.hasT .shBar{display:none}
+.tch{width:190px;margin:2px auto 0}.tchS{width:100%;display:block}.tch .tA{fill:none;stroke:rgba(255,255,255,.12);stroke-width:7}.tch .tB{fill:none;stroke:rgba(47,210,122,.55);stroke-width:7}.tch .tR{fill:none;stroke:rgba(255,59,48,.75);stroke-width:7}
+.tch .tV{fill:none;stroke:#14c0ff;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(20,192,255,.7))}.tch.ok .tV{stroke:#2fd27a;filter:drop-shadow(0 0 4px rgba(47,210,122,.7))}.tch.red .tV{stroke:#ff3b30}
+.tch .tK line{stroke:rgba(255,255,255,.45);stroke-width:1.2}.tch .tK line.mj{stroke:#fff;stroke-width:2.2}.tch .tK text{fill:#cfd8e3;font:700 10px Barlow,sans-serif;text-anchor:middle}
+.tch .tN{transform-origin:100px 100px;transform-box:view-box;transition:transform .22s linear}.tch .tN path{fill:#ff4d3d}.tch .tN circle{fill:#1b2230;stroke:#ff4d3d;stroke-width:2}
+.tch .tD{fill:#fff;font:800 30px "Barlow Condensed",sans-serif;text-anchor:middle}.tch .tU{fill:#9fb0c3;font:700 10px Barlow,sans-serif;text-anchor:middle;letter-spacing:.1em}.tch .tGb{fill:rgba(0,0,0,.5);stroke:rgba(255,255,255,.25)}.tch .tG{fill:#ffd34d;font:800 15px "Barlow Condensed",sans-serif;text-anchor:middle}
+body.mob .tch{width:140px}
+.hWk.wk2{cursor:default}.hWk .wkA{display:flex;flex-direction:column;gap:6px;margin-left:auto}.hWk .wkBy{color:#ffd34d}.hWk .wkBy u{text-decoration:none;font-weight:800}
+#devBox{position:fixed;left:8px;top:8px;z-index:9800;padding:6px 9px;border-radius:8px;background:rgba(0,0,0,.72);color:#9dffb0;font:600 11px ui-monospace,monospace;pointer-events:none;line-height:1.45}
+#devErr{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9801;display:flex;flex-direction:column;gap:6px;max-width:min(680px,92vw)}#devErr div{padding:8px 12px;border-radius:9px;background:#5a0d0d;border:1px solid #ff6b5f;color:#ffe3e0;font:600 12px ui-monospace,monospace}
+.sCard.devC{border-color:rgba(181,123,255,.5)}
+#gDisc{position:fixed;inset:0;z-index:9650;display:grid;place-items:center;padding:16px;background:rgba(2,5,10,.78);backdrop-filter:blur(6px)}#gDisc .gdC{max-width:560px;max-height:90vh;overflow:auto;background:#0d1420;border:1px solid rgba(255,179,64,.5);border-radius:16px;padding:22px 26px;color:#dde6f0;line-height:1.5}
+#gDisc small{color:#ffb340;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.16em}#gDisc h2{margin:4px 0 10px;font:800 28px "Barlow Condensed",sans-serif}#gDisc ul{padding-left:18px;margin:10px 0}#gDisc li{margin-bottom:6px}#gDisc .btn{margin-top:10px}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -5953,7 +5968,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='57.4';
+const GAMEVER='57.5';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -9606,7 +9621,7 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
 /* ---------- Karriere-Einstellungen ---------- */
 const kS=(k,d)=>SETS[k]==null?d:SETS[k];
 SET_TABS.splice(4,0,['karriere','Karriere']);Object.assign(SET_CAT,{'KARRIERE':'karriere','MEIN CHARAKTER':'karriere','KARRIERE-HILFE':'karriere'});
-{const sx=setExtra;setExtra=function(){const on=[['on','An'],['off','Aus']];return sx()+sCard('flag','KARRIERE',sRow('SCHWIERIGKEIT',setSegH('kDiff',[['easy','Leicht'],['mid','Normal'],['hard','Schwer']]))+sRow('ZEIT IN MINISPIELEN',setSegH('kTime',[['calm','Entspannt'],['mid','Normal'],['fast','Flott']]))+sRow('BESTECHUNG UND SKANDALE',setSegH('kBribe',on))+sRow('KASINO',setSegH('kCas',on))+sRow('INTRIGEN',setSegH('kPlots',on)))
+{const sx=setExtra;setExtra=function(){const on=[['on','An'],['off','Aus']];return sx()+sCard('flag','KARRIERE',sRow('ZEIT IN MINISPIELEN',setSegH('kTime',[['calm','Entspannt'],['mid','Normal'],['fast','Flott']]))+sRow('BESTECHUNG UND SKANDALE',setSegH('kBribe',on))+sRow('KASINO',setSegH('kCas',on))+sRow('INTRIGEN',setSegH('kPlots',on)))
   +sCard('user','MEIN CHARAKTER',`<div class="meSt">${K&&K.me?faceDraw(K.me,'se'):K?kFace(K.name):faceDraw(ME0,'se')}<div><b>${K?esc(K.name):tl('Noch keine Karriere')}</b>${K?`<button class="btn" data-me="open:">${tl('Charakter gestalten')}</button>`:''}</div></div>`)
   +sCard('chat','KARRIERE-HILFE',sRow('TIPPS VON DER MENTORIN',setSegH('kTips',on))+`<div class="fbrow"><button class="btn" data-ktut="start">${tl('Karriere-Tutorial starten')}</button>${K?`<button class="btn danger" data-kk="reset">${tl('Karriere neu beginnen')}</button>`:''}</div>`)}}
 for(const [k,v] of [['kDiff','mid'],['kTime','mid'],['kBribe','on'],['kCas','on'],['kPlots','on'],['kTips','on']])if(SETS[k]==null)SETS[k]=v;
@@ -12787,7 +12802,7 @@ rlPre=async function(sk){let S=null;try{S=await rlSchedule()}catch(_){S=RL.sched
   if(!V.t){if(now-(V.tu2||0)>250){V.tu2=now;rlUi()}g.setTransform(1,0,0,1,0,0);g.textAlign='center';g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,W,H);
     g.fillStyle='#fff';g.font=`800 ${Math.round(72*dpr)}px "Barlow Condensed",sans-serif`;g.fillText(left>0?rlCd(left):left>-2500?'LIGHTS OUT!':V.ready?'▶':'LIVE',W/2,H/2+20*dpr);
     g.font=`600 ${Math.round(15*dpr)}px "Barlow",sans-serif`;g.fillStyle='rgba(255,255,255,.75)';
-    g.fillText(V.off?tl('Streckendaten gerade nicht erreichbar')+` (${V.off}) · `+tl('neuer Versuch jede Minute'):tl('Lade Strecke …'),W/2,H/2+56*dpr);rlLights(g,W,H,dpr)}
+    g.fillText(V.off==='live'?tl('Eine F1-Session läuft – OpenF1 sperrt so lange den kostenlosen Zugang'):V.off?tl('Streckendaten gerade nicht erreichbar')+` (${V.off}) · `+tl('neuer Versuch jede Minute'):tl('Lade Strecke …'),W/2,H/2+56*dpr);rlLights(g,W,H,dpr)}
   /* Startmoment: Banner einmal zeigen */
   if(left<=0&&left>-3000&&!V.goShown){V.goShown=1;try{rlBanner('LIGHTS OUT!','go')}catch(_){}}}}
 {const ui=rlUi;rlUi=function(){ui.apply(this,arguments);const V=RL.V,tw=$('rvTw');if(V&&V.mode==='pre'&&tw&&!V.grid.length)tw.insertAdjacentHTML('beforeend',`<p class="mut sm" style="padding:8px">${V.off?tl('Startaufstellung gerade nicht erreichbar – neuer Versuch jede Minute.'):tl('Lade Startaufstellung …')}</p>`)}}
@@ -12826,8 +12841,9 @@ const tstMe=()=>{const a=window.RCACC;return !!(a&&a.user&&a.test)};
 const tstIs=p=>!!p&&(TST.u[p.uid||p.id||'']||TST.n[String(p.name||'').toLowerCase()]);
 async function tstLoad(){const a=window.RCACC;if(!a||!a.db||!a.user)return;try{const s=await a.db.collection('testers').get();TST.u={};TST.n={};s.docs.forEach(d=>{TST.u[d.id]=1;const n=String((d.data()||{}).name||'').toLowerCase();if(n)TST.n[n]=1})}catch(_){}TST.at=Date.now()}
 function tstTick(){const a=window.RCACC;if(a&&a.user&&Date.now()-TST.at>300000)tstLoad();const on=tstMe();
-  if(typeof K!=='undefined'&&K){if(on){if(!K.tst){K.tst={m:K.money,at:Date.now()};K.money=TST_M;try{kSave()}catch(_){}}else if(K.money<TST_M*.9){K.money=TST_M}}
-    else if(K.tst&&a&&a.ready&&a.user&&a.test===false){K.money=K.tst.m;delete K.tst;try{kSave();kToast('Testkonto beendet – dein alter Kontostand ist zurück.','n')}catch(_){}}}
+  const inf=on&&SETS.devMoney!=='off';
+  if(typeof K!=='undefined'&&K){if(inf){if(!K.tst){K.tst={m:K.money,at:Date.now()};K.money=TST_M;try{kSave()}catch(_){}}else if(K.money<TST_M*.9){K.money=TST_M}}
+    else if(K.tst&&(on||(a&&a.ready&&a.user&&a.test===false))){K.money=K.tst.m;delete K.tst;try{kSave();kToast(on?'Unendlich Geld aus – echter Kontostand ist zurück.':'Testkonto beendet – dein alter Kontostand ist zurück.','n')}catch(_){}}}
   /* Kennzeichnung im Startmenü */
   const l=document.querySelector('#menu .lhead .logo');if(l){const t=l.querySelector('.tstTag');if(on&&!t)l.insertAdjacentHTML('beforeend','<span class="tstTag">TESTKONTO</span>');else if(!on&&t)t.remove()}
   document.body.classList.toggle('tstOn',on);TST.me=on}
@@ -12849,6 +12865,144 @@ function netLed(){const l=document.querySelector('#menu .lhead .lled');if(!l)ret
   l.innerHTML=`<i></i>${tl(off?'KEINE VERBINDUNG':'SYSTEM BEREIT')}`;l.title=off?tl('Keine Internetverbindung – Online-Funktionen sind nicht verfügbar.'):''}
 addEventListener('online',netLed);addEventListener('offline',netLed);setInterval(netLed,2000);netLed();
 Object.assign(EN,{'KEINE VERBINDUNG':'NO CONNECTION','Keine Internetverbindung – Online-Funktionen sind nicht verfügbar.':'No internet connection – online features are unavailable.'});
+/* =====================================================================
+   UNDER INVESTIGATION 57.5
+   1) Eigene Strecken dürfen sich kreuzen (Brücke/Tunnel) – Editor, Vorschau, Spiel
+   2) Echte Rennen: OpenF1 sperrt während Live-Sessions (401) → klare Anzeige, Kalender über Jolpica
+   3) Tachometer im SC- und Autorennen
+   4) Schlichter Hintergrund im Startmenü
+   5) Strecke der Woche = bester Durchschnitt aller Bewertungen, mit Übernehmen und Ehrung
+   6) Karriere-Schwierigkeit fest, Entwickler-Schalter für Testkonten
+   7) Glücksspiel-Hinweis beim Karrierestart
+   ===================================================================== */
+
+/* ---------- 1) Kreuzende Strecken ---------- */
+const tunTrX=tr=>tr.xg0||(tr.xg0=tunFind(tr.X,tr.Y,tr.M,Math.max(20,Math.ceil(tr.tw*3/tr.ds))));
+const TEX={nX:0};
+{const tc=teCheck;teCheck=function(tr){const X=tr.X,Y=tr.Y,M=tr.M,need=tr.tw+12,win=Math.ceil(Math.max(need*3.2,260)/tr.ds);const Z=(typeof TE!=='undefined'&&TE)||{};Z.ckWhy='';Z.nX=0;
+  let xs;try{xs=tunTrX(tr)}catch(_){return tc.apply(this,arguments)}
+  const tang=i=>{const a=(i+2)%M,b=(i-2+M)%M,dx=X[a]-X[b],dy=Y[a]-Y[b],m=Math.hypot(dx,dy)||1;return [dx/m,dy/m]};
+  for(const x of xs){const ta=tang(x.iA),tb=tang(x.iB),sn=Math.abs(ta[0]*tb[1]-ta[1]*tb[0]);if(sn<.5){Z.ckWhy='flat';return {ok:false,bad:1,where:x.iA}}x.r=need/sn+need*1.3}
+  if(xs.length>3){Z.ckWhy='many';return {ok:false,bad:1,where:xs[3].iA}}
+  for(let a=0;a<xs.length;a++)for(let b=a+1;b<xs.length;b++)if(Math.hypot(xs[a].x-xs[b].x,xs[a].y-xs[b].y)<need*6){Z.ckWhy='close';return {ok:false,bad:1,where:xs[b].iA}}
+  for(const x of xs)if(Math.hypot(X[0]-x.x,Y[0]-x.y)<need*5){Z.ckWhy='start';return {ok:false,bad:1,where:0}}
+  let bad=0,where=-1;
+  for(let i=0;i<M;i+=2)for(let j=i+win;j<M;j+=2){const d=j-i;if(M-d<=win)continue;if(Math.hypot(X[i]-X[j],Y[i]-Y[j])<need){if(xs.some(x=>Math.hypot(X[i]-x.x,Y[i]-x.y)<x.r&&Math.hypot(X[j]-x.x,Y[j]-x.y)<x.r))continue;bad++;if(where<0)where=i;break}}
+  Z.nX=bad?0:xs.length;TEX.nX=Z.nX;return {ok:bad===0,bad,where}}}
+{const tb=teBuild;teBuild=function(){tb.apply(this,arguments);if(!TE||!TE.tr)return;
+  const W={flat:'✗ Die Strecke kreuzt sich zu flach. Kreuzungen brauchen einen deutlichen Winkel (wie bei einer Acht).',many:'✗ Höchstens drei Kreuzungen (Brücken) pro Strecke.',close:'✗ Zwei Kreuzungen liegen zu nah beieinander.',start:'✗ Start und Ziel dürfen nicht an einer Kreuzung liegen.'};
+  if(!TE.ok&&TE.ckWhy&&W[TE.ckWhy])teStatus(tl(W[TE.ckWhy]),'bad');
+  else if(TE.ok&&TE.nX){const e=$('teSt');if(e&&!/Brücke/.test(e.textContent))e.textContent+=' · '+TE.nX+' '+tl(TE.nX===1?'Brücke mit Tunnel':'Brücken mit Tunnel')}}}
+function tunBridge(c,X,Y,n,iB,k,w,lw){const P=new Path2D();for(let q=-k;q<=k;q++){const i=((iB+q)%n+n)%n;q===-k?P.moveTo(X[i],Y[i]):P.lineTo(X[i],Y[i])}
+  c.save();c.lineJoin='round';c.lineCap='butt';c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=w*2.2;c.stroke(P);c.strokeStyle='#9aa3ad';c.lineWidth=w*1.55;c.stroke(P);c.strokeStyle='#e6e9ec';c.lineWidth=w*1.15;c.stroke(P);c.strokeStyle='#2d3036';c.lineWidth=lw||w*.6;c.stroke(P);c.restore()}
+{const pd=previewDraw;previewDraw=function(c2,tr){pd.apply(this,arguments);try{const xs=tunTrX(tr);if(!xs.length)return;const w=c2.canvas.width,h=c2.canvas.height,sc=Math.min(w/(2*tr.hw+260),h/(2*tr.hh+260));
+  c2.save();c2.translate(w/2,h/2);c2.scale(sc,sc);const k=Math.ceil((tr.tw*2.4)/tr.ds),bw=Math.max(tr.tw+16,4.2/sc);for(const x of xs)tunBridge(c2,tr.X,tr.Y,tr.M,x.iB,k,bw,Math.max(tr.tw+4,2.4/sc));c2.restore()}catch(_){}}}
+{const td=teDraw;teDraw=function(){td.apply(this,arguments);try{if(TE.drawing)return;const cv=$('teCv'),P=teShape();if(!cv||!P||P.length<8)return;const c=cv.getContext('2d'),t=TE.view,n=P.length,X=P.map(p=>t.ox+p[0]*t.k),Y=P.map(p=>t.oy+p[1]*t.k);
+  const xs=tunFind(X,Y,n,Math.max(6,Math.round(n/12)));const k=Math.max(3,Math.round(n/40));for(const x of xs){tunBridge(c,X,Y,n,x.iB,k,7,4);c.fillStyle='#ffd76a';c.font='700 11px Barlow,sans-serif';c.textAlign='center';c.fillText(tl('BRÜCKE'),x.x,x.y-14);c.textAlign='left'}}catch(_){}}}
+
+/* ---------- 2) Echte Rennen bei Live-Sperre ---------- */
+RL.lockT=0;
+{const g=rlGet;rlGet=async function(path,keep){if(keep&&RL.mem&&RL.mem[path])return RL.mem[path];if(RL.lockT>Date.now())throw {code:'live'};
+  try{return await g.apply(this,arguments)}catch(e){if(e&&e.code===401){RL.lockT=Date.now()+180000;setTimeout(()=>{try{rlPaint()}catch(_){}},50);throw {code:'live'}}throw e}}}
+async function rlJolpica(){const r=await fetch(`https://api.jolpi.ca/ergast/f1/${RL.yr}/races/?format=json&limit=40`);if(!r.ok)throw {code:r.status};const j=await r.json(),L=((j.MRData||{}).RaceTable||{}).Races||[],races=[];
+  const ms=(d,t)=>Date.parse(d+'T'+(t||'12:00:00Z'));
+  L.forEach(x=>{const C=x.Circuit||{},Lo=C.Location||{},b={mk:null,ck:'j_'+C.circuitId,circ:Lo.locality||C.circuitName||'',country:Lo.country||'',name:x.raceName},n=+x.round||0;
+    races.push(Object.assign({sk:-(n*10),type:'Race',start:ms(x.date,x.time),end:ms(x.date,x.time)+2*3600e3},b));
+    if(x.Sprint)races.push(Object.assign({sk:-(n*10+1),type:'Sprint',start:ms(x.Sprint.date,x.Sprint.time),end:ms(x.Sprint.date,x.Sprint.time)+3600e3},b))});
+  races.sort((a,b)=>a.start-b.start);return {at:Date.now()-540000,races,all:[],M:{},off:true,src:'jolpica'}}
+{const sc=rlSchedule;rlSchedule=async function(){try{return await sc.apply(this,arguments)}catch(e){if(RL.sched)return RL.sched;try{const S=await rlJolpica();if(S.races.length){RL.sched=S;return S}}catch(_){}throw e}}}
+const RL_LIVE='Gerade läuft eine Formel-1-Session. So lange sperrt OpenF1 den kostenlosen Zugang komplett – auch für ältere Rennen. Danach geht alles wieder; die Wiederholung eines Rennens gibt es meist 30–60 Minuten nach dem Zieleinlauf.';
+{const rp=rlPaint;rlPaint=function(){rp.apply(this,arguments);const el=$('rlP'),b=el&&el.querySelector('.rlB');if(!b)return;const old=b.querySelector('.rlLive');if(old)old.remove();
+  if(RL.lockT>Date.now()||(RL.sched&&RL.sched.src==='jolpica'))b.insertAdjacentHTML('afterbegin',`<div class="rlLive"><b>${RL.lockT>Date.now()?'🔴 '+tl('F1-SESSION LÄUFT'):tl('KALENDER AUS ERSATZQUELLE')}</b><span>${tl(RL.lockT>Date.now()?RL_LIVE:'OpenF1 ist gerade nicht erreichbar. Der Kalender kommt von einer Ersatzquelle; Wiederholungen gibt es, sobald OpenF1 wieder antwortet.')}</span></div>`)}}
+{const ch=rlChrome;rlChrome=function(){const V=RL.V;if(V&&V.mode==='err'&&RL.lockT>Date.now())V.msg=tl(RL_LIVE);return ch.apply(this,arguments)}}
+{const op=rlOpen;rlOpen=async function(){const r=await op.apply(this,arguments);if(RL.err&&RL.lockT>Date.now()){RL.err=tl('Der Rennkalender kommt gerade nicht durch. Neuer Versuch in einer Minute …');const b=document.querySelector('#rlP .rlB .no');if(b)b.textContent=RL.err}try{rlPaint()}catch(_){}return r}}
+
+/* ---------- 3) Tachometer ---------- */
+const TCH={mx:0};
+function tchPt(a,r){const t=a*Math.PI/180;return [100+r*Math.cos(t),100+r*Math.sin(t)]}
+function tchArc(f0,f1,r){const a0=150+240*f0,a1=150+240*f1,p=tchPt(a0,r),q=tchPt(a1,r);return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
+function tchBuild(mx,band){let tk='';const step=mx<=160?20:40;for(let v=0;v<=mx;v+=step/2){const f=v/mx,a=150+240*f,maj=v%step===0,p=tchPt(a,maj?70:74),q=tchPt(a,80);tk+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="${maj?'mj':''}"/>`;if(maj){const l=tchPt(a,57);tk+=`<text x="${l[0].toFixed(1)}" y="${(l[1]+4).toFixed(1)}">${v}</text>`}}
+  return `<svg viewBox="0 0 200 172" class="tchS"><defs><linearGradient id="tchG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2433"/><stop offset="1" stop-color="#06090f"/></linearGradient></defs>
+   <circle cx="100" cy="100" r="92" fill="url(#tchG)" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+   <path d="${tchArc(0,1,84)}" class="tA"/>${band?`<path d="${tchArc(band[0],band[1],84)}" class="tB"/>`:''}<path d="${tchArc(.86,1,84)}" class="tR"/>
+   <path d="${tchArc(0,0,84)}" class="tV" id="tchV"/>
+   <g class="tK">${tk}</g>
+   <g id="tchN" class="tN"><path d="M100 96 L172 100 L100 104 Z"/><circle cx="100" cy="100" r="9"/></g>
+   <text x="100" y="140" class="tD" id="tchD">0</text><text x="100" y="156" class="tU" id="tchU">km/h</text>
+   <rect x="148" y="118" width="26" height="22" rx="5" class="tGb"/><text x="161" y="134" class="tG" id="tchG2">N</text></svg>`}
+{const sh=scHud;scHud=function(on){const r=sh.apply(this,arguments);try{tchUpd(on)}catch(_){}return r}}
+function tchUpd(on){const h=$('scHud');if(!h)return;if(!on||!G||!G.sc){TCH.mx=0;return}const imp=SETS.units==='imperial',v=kmh(G.sc.v),car=!!G.scCar;
+  let mx=Math.max(TCH.mx||0,car?(imp?160:240):(imp?120:180));if(v>mx*.96)mx=Math.ceil(v*1.15/20)*20;
+  const band=!car&&!G.scRace?[clamp(kmh(65/.82)/mx,0,1),clamp(kmh(95/.82)/mx,0,1)]:null;let t=h.querySelector('.tch');
+  if(!t||+t.dataset.mx!==mx||t.dataset.b!==String(!!band)){if(t)t.remove();t=document.createElement('div');t.className='tch';t.dataset.mx=mx;t.dataset.b=String(!!band);t.innerHTML=tchBuild(mx,band);const ti=h.querySelector('.shT');ti?ti.after(t):h.prepend(t);h.classList.add('hasT')}
+  TCH.mx=mx;const f=clamp(v/mx,0,1);t.querySelector('#tchN').style.transform=`rotate(${(150+240*f).toFixed(1)}deg)`;t.querySelector('#tchV').setAttribute('d',tchArc(0,Math.max(.001,f),84));
+  t.querySelector('#tchD').textContent=v;t.querySelector('#tchU').textContent=imp?'mph':'km/h';const gr=v<3?'N':String(Math.min(7,1+Math.floor(f*7.2)));t.querySelector('#tchG2').textContent=gr;
+  t.classList.toggle('red',f>.86);t.classList.toggle('ok',!!band&&f>=band[0]&&f<=band[1])}
+
+/* ---------- 4) Schlichter Startmenü-Hintergrund ---------- */
+{const rd=render;render=function(rdt){if(G)return rd.apply(this,arguments);const W=innerWidth,H=innerHeight;ctx.setTransform(DPR,0,0,DPR,0,0);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1220');g.addColorStop(1,'#05080e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const r=ctx.createRadialGradient(W*.5,H*.15,0,W*.5,H*.15,Math.max(W,H)*.7);r.addColorStop(0,'rgba(0,140,220,.10)');r.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=r;ctx.fillRect(0,0,W,H)}}
+
+/* ---------- 5) Strecke der Woche: bester Durchschnitt aller Bewertungen ---------- */
+wkPick=function(tracks,stars){let best=null;for(const o of tracks){if(!o)continue;const S=Object.entries(stars[o.id]||{}).filter(([u,v])=>v&&u!==o.uid&&+v.s>=1&&+v.s<=5);if(!S.length)continue;
+    const avg=S.reduce((a,x)=>a+ +x[1].s,0)/S.length;if(!best||avg>best.avg+1e-9||(Math.abs(avg-best.avg)<1e-9&&(S.length>best.n||(S.length===best.n&&o.at<best.o.at))))best={o,sc:avg,n:S.length,avg}}return best};
+wkPaint=function(){const el=$('hWk'),h=$('lHome');if(!h||!el)return;const o=WK.o;h.classList.add('wk');
+  if(!o){el.className='hm hWk off';el.innerHTML=`<div class="wkE"><b>${tl('STRECKE DER WOCHE')}</b><span>${tl(WK.done?'Noch keine Bewertungen. Vergib Sterne unter Online!':acc42()?'Wird geladen …':'Nur mit Konto und Internet')}</span></div>`;return}
+  const st=[1,2,3,4,5].map(i=>`<i class="${WK.avg>=i-.25?'on':WK.avg>=i-.75?'h':''}">★</i>`).join(''),avg=WK.avg.toFixed(1).replace('.',SETS.lang==='en'?'.':',');
+  el.className='hm hWk wk2';el.innerHTML=`<canvas width="150" height="92"></canvas><div class="wkT"><small>${tl('STRECKE DER WOCHE')} · ${tl('BESTBEWERTET')}</small><b>${esc(o.name)}</b>
+   <span class="wkBy">🏆 ${tl('Gebaut von')} <u>${esc(o.by)}</u> · ${o.km.toFixed(1)} km</span><em>${st} <u>${avg} ${tl('Ø aus')} ${WK.n} ${tl(WK.n===1?'Bewertung':'Bewertungen')}</u></em></div>
+   <div class="wkA"><button class="btn sm primary" data-wkx="play">${tl('FAHREN')} ▸</button><button class="btn sm" data-wkx="save">⬇ ${tl('Übernehmen')}</button></div>`;
+  try{previewDraw(el.querySelector('canvas').getContext('2d'),buildTrack(onlDef(o)))}catch(_){}};
+addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-wkx]');if(!q||G)return;e.preventDefault();e.stopPropagation();const o=WK.o;if(!o)return;
+  if(q.dataset.wkx==='play'){wkPlay();return}
+  const s=CUST.findIndex(c=>!c);if(s<0){alert(tl('Alle Plätze für eigene Strecken sind belegt. Lösche zuerst eine Strecke.'));return}
+  if(CUST.some(c=>c&&c.name===o.name&&JSON.stringify(c.pts)===JSON.stringify(o.pts))){q.textContent='✓ '+tl('Schon gespeichert');return}
+  CUST[s]={name:o.name,km:o.km,w:o.w,street:o.street,pts:o.pts,t:Date.now(),by:o.by};custSave();custApply();try{initMenuKeep()}catch(_){}q.textContent='✓ '+tl('Platz')+' '+(s+1);q.disabled=true},true);
+/* neu laden, damit die neue Auswahl greift */
+WK.done=false;WK.at=0;
+
+/* ---------- 6) Karriere-Schwierigkeit fest ---------- */
+SETS.kDiff='mid';setInterval(()=>{if(SETS.kDiff!=='mid')SETS.kDiff='mid'},3000);
+
+/* ---------- 6b) Entwickler-Schalter (nur Testkonten) ---------- */
+for(const [k,v] of [['devMoney','on'],['devCas','off'],['devFps','off'],['devErr','off'],['devInfo','off'],['devSpd','off']])if(SETS[k]==null)SETS[k]=v;
+{const sx=setExtra;setExtra=function(){const h=sx.apply(this,arguments);if(!tstMe())return h;const on=[['on','An'],['off','Aus']];
+  return h+sCard('flag',tl('ENTWICKLER · TESTKONTO'),`<p class="mut sm" style="margin:0 0 8px">${tl('Nur für Testkonten sichtbar. Zum Testen neuer Funktionen.')}</p>`+
+    sRow(tl('UNENDLICH GELD'),setSegH('devMoney',on),tl('Aus: echter Kontostand der Karriere'))+sRow(tl('KASINO-SPERRE AUFHEBEN'),setSegH('devCas',on),tl('Kasino sofort, ohne zwei gefahrene Rennen'))+
+    sRow(tl('FPS UND DEBUG-ANZEIGE'),setSegH('devFps',on))+sRow(tl('FEHLER ALS MELDUNG'),setSegH('devErr',on),tl('JavaScript-Fehler erscheinen sofort als Hinweis'))+
+    sRow(tl('VERSION UND KONTO EINBLENDEN'),setSegH('devInfo',on))+sRow(tl('ZEITRAFFER IMMER ERLAUBT'),setSegH('devSpd',on),tl('Tasten 1–4 auch in Karriere- und SC-Rennen, 4 = ×8')),'devC')}}
+const dev=k=>tstMe()&&SETS[k]==='on';
+{const sl=spdLock;spdLock=function(){if(dev('devSpd')&&!(G&&G.mp))return false;return sl.apply(this,arguments)}}
+addEventListener('keydown',e=>{if(e.key==='4'&&G&&dev('devSpd')&&!G.mp&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){G.speed=8;try{updateHud()}catch(_){}}});
+const DEVF={n:0,t:performance.now(),fps:0};
+(function devLoop(){DEVF.n++;const now=performance.now();if(now-DEVF.t>=1000){DEVF.fps=Math.round(DEVF.n*1000/(now-DEVF.t));DEVF.n=0;DEVF.t=now;devPaint()}requestAnimationFrame(devLoop)})();
+function devPaint(){let b=$('devBox');const f=dev('devFps'),i=dev('devInfo');if(!f&&!i){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='devBox';document.body.appendChild(b)}
+  const a=window.RCACC||{},L=[];if(f){L.push(`FPS ${DEVF.fps}`);if(G)L.push(`${G.cars?G.cars.length:0} Autos · ×${G.speed||1}${T?' · '+Math.round(T.L)+' m':''}${G.sc?' · SC '+kmh(G.sc.v):''}`);if(performance.memory)L.push(Math.round(performance.memory.usedJSHeapSize/1048576)+' MB')}
+  if(i){L.push(`v${typeof GAMEVER!=='undefined'?GAMEVER:'?'}${IS_BETA?' BETA':''}`);L.push(`${a.user?'uid '+String(a.user.uid).slice(0,8):'abgemeldet'}${a.offline?' · offline':''}${navigator.onLine?'':' · kein Netz'}`)}
+  b.innerHTML=L.map(x=>`<div>${esc(x)}</div>`).join('')}
+addEventListener('error',e=>{if(dev('devErr'))devErrT(e.message+(e.lineno?' (Zeile '+e.lineno+')':''))});
+addEventListener('unhandledrejection',e=>{if(dev('devErr'))devErrT('Promise: '+String(e.reason&&(e.reason.message||e.reason.code)||e.reason))});
+function devErrT(m){let w=$('devErr');if(!w){w=document.createElement('div');w.id='devErr';document.body.appendChild(w)}const d=document.createElement('div');d.textContent='⚠ '+String(m).slice(0,240);w.appendChild(d);setTimeout(()=>d.remove(),9000)}
+setInterval(()=>{if(dev('devCas')&&typeof K!=='undefined'&&K)K.casOk=1},1500);
+
+/* ---------- 7) Glücksspiel-Hinweis beim Karrierestart ---------- */
+function gdShow(){if($('gDisc'))return;const d=document.createElement('div');d.id='gDisc';d.innerHTML=`<div class="gdC"><small>${tl('WICHTIGER HINWEIS')}</small><h2>${tl('Glücksspiel in der Karriere')}</h2>
+  <p>${tl('Die Karriere enthält Glücksspiel-Elemente: ein Kasino (Blackjack, Roulette, Automaten, Poker, Würfel), Tische mit Freunden, Wetten und Kredite.')}</p>
+  <ul><li>${tl('Gespielt wird ausschließlich mit Spielgeld. Es gibt kein Echtgeld, nichts kann gekauft oder ausgezahlt werden.')}</li>
+  <li>${tl('Das Spiel bildet Glücksspiel bewusst realistisch ab: Auf lange Sicht gewinnt immer das Haus. Verluste in der Karriere sind echt und können sie ruinieren.')}</li>
+  <li>${tl('Glücksspiel um echtes Geld ist erst ab 18 Jahren erlaubt und kann süchtig machen.')}</li>
+  <li>${tl('Hilfe und Beratung (kostenlos, anonym): check-dein-spiel.de (Deutschland), spielsuchthilfe.at (Österreich), sos-spielsucht.ch (Schweiz).')}</li></ul>
+  <p class="mut sm">${tl('Das Kasino lässt sich in den Einstellungen unter „Karriere“ ganz ausschalten.')}</p>
+  <button class="btn primary" data-gd="ok">${tl('Verstanden')}</button></div>`;document.body.appendChild(d);
+  d.querySelector('[data-gd]').onclick=()=>{if(typeof K!=='undefined'&&K){K.gDisc=Date.now();try{kSave()}catch(_){}}d.remove()}}
+setInterval(()=>{if(typeof K==='undefined'||!K||K.gDisc||$('gDisc'))return;const k=$('kar');if(k&&!k.classList.contains('hide')&&getComputedStyle(k).display!=='none'&&!G)gdShow()},800);
+
+Object.assign(EN,{'Brücke mit Tunnel':'bridge with tunnel','Brücken mit Tunnel':'bridges with tunnel','BRÜCKE':'BRIDGE','F1-SESSION LÄUFT':'F1 SESSION LIVE','KALENDER AUS ERSATZQUELLE':'CALENDAR FROM BACKUP SOURCE',
+  'BESTBEWERTET':'TOP RATED','Gebaut von':'Built by','Ø aus':'avg of','Bewertung':'rating','Bewertungen':'ratings','Übernehmen':'Save','Schon gespeichert':'Already saved',
+  'ENTWICKLER · TESTKONTO':'DEVELOPER · TEST ACCOUNT','UNENDLICH GELD':'INFINITE MONEY','KASINO-SPERRE AUFHEBEN':'LIFT CASINO LOCK','FPS UND DEBUG-ANZEIGE':'FPS AND DEBUG OVERLAY','FEHLER ALS MELDUNG':'SHOW ERRORS','VERSION UND KONTO EINBLENDEN':'SHOW VERSION AND ACCOUNT','ZEITRAFFER IMMER ERLAUBT':'ALWAYS ALLOW FAST FORWARD',
+  'WICHTIGER HINWEIS':'IMPORTANT NOTICE','Glücksspiel in der Karriere':'Gambling in the career','Verstanden':'Got it'});
+setInterval(devPaint,1000);
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
@@ -13281,19 +13435,7 @@ ACC.download=async()=>{const d=(await ACC.db.collection('users').doc(ACC.user.ui
 /* ---------- Datenschutz ---------- */
 function privacy(){
   let el=document.getElementById('agPriv');if(!el){el=document.createElement('div');el.id='agPriv';document.body.appendChild(el)}
-  el.innerHTML=`<div class="agCard agPrivC"><div class="agSub">${t('DATENSCHUTZ')}</div><div class="agPrivT">
-   <p><b>Was gespeichert wird:</b> dein Benutzername, ein verschlüsseltes Passwort (nur beim Anmeldedienst, nie im Spiel sichtbar), optional deine E-Mail-Adresse, sowie dein Spielstand (Einstellungen, eigene Strecken, Karriere, Anzeigename, Verwarnungen).</p>
-   <p><b>Wo:</b> bei Google Firebase (Authentication und Cloud Firestore). Die verknüpfte E-Mail liegt zusätzlich verschlüsselt vor und ist nur mit deinem Passwort lesbar.</p>
-   <p><b>Wofür:</b> nur, damit du dich anmelden und deinen Spielstand auf jedem Gerät nutzen kannst. Keine Werbung, kein Verkauf von Daten.</p>
-   <p><b>Wer es sieht:</b> andere Spieler sehen nur, was unten unter „Online“ steht. Der Entwickler kann im Admin-Panel die Spielstände einsehen (Benutzername, Strecken, Karriere, letzte Aktivität), z. B. um Meldungen zu prüfen.</p>
-   <p><b>Profil, Freunde, Chat:</b> Benutzername, Ingame-Name und Profilbild sind für alle angemeldeten Spieler sichtbar. Freunde sehen zusätzlich, wann du online bist, und deine Strecken (beides in den Einstellungen abschaltbar). Chatnachrichten sehen nur du und dein Gegenüber; der Entwickler kann eine Nachricht nur einsehen, wenn sie gemeldet wurde. Der Chat ist nicht Ende-zu-Ende-verschlüsselt.</p>
-   <p><b>Moderation:</b> Vom Filter blockierte Namen, Strecken und Nachrichten werden mit deinem Benutzernamen protokolliert, ebenso Anfechtungen, Meldungen und verhängte Strafen. Der Entwickler kann Inhalte entfernen und Konten verwarnen, zeitweise oder dauerhaft sperren und löschen.</p>
-   <p><b>Online:</b> Hochgeladene Strecken (Name, Form, dein Benutzername) und Lobbies (Anzeigename, Rennen, Spielerzahl) sind für alle angemeldeten Spieler sichtbar. Das Lobby-Passwort wird nicht gespeichert und nicht im Klartext übertragen. Beim Löschen des Kontos werden deine Uploads entfernt. Im Mehrspieler verbinden sich die Spieler direkt miteinander (dabei wird die IP-Adresse ausgetauscht) oder über öffentliche Relay-Server.</p>
-   <p><b>Nutzungsstatistik (nur mit deiner Zustimmung):</b> Wenn du sie erlaubst, erfasst Google Analytics pseudonymisiert, wie das Spiel genutzt wird – z. B. gestartete Rennen, Spielmodi, Strecken, Flaggen-Entscheidungen, Gerätetyp und Sprache. Dafür werden Cookies von Google gesetzt und dein Konto wird über seine interne Konto-ID wiedererkannt (nicht über Name oder E-Mail). Du kannst die Zustimmung jederzeit in den Einstellungen unter „Statistik“ widerrufen.</p>
-   <p><b>Deine Rechte:</b> In den Einstellungen unter „Konto“ kannst du deine Daten herunterladen und dein Konto samt Spielstand jederzeit vollständig löschen.</p>
-   <p><b>Online-Rangliste (Safety-Car-Test):</b> Wenn du eine gültige Runde fährst, werden dein Benutzername und deine beste Rundenzeit je Strecke und Fahrhilfe gespeichert und sind für alle angemeldeten Spieler sichtbar. Beim Löschen des Kontos werden diese Einträge entfernt.</p>
-   <p><b>Feedback & Meldungen</b> gehen über ein Google-Formular an den Entwickler und enthalten den angegebenen Namen und deinen Benutzernamen. Text und angehängte Bilder werden zusätzlich in der Datenbank gespeichert, dort kann sie nur der Entwickler einsehen.</p>
-   <p><b>Kontakt:</b> über „Feedback“ im Startmenü.</p></div>
+  el.innerHTML=`<div class="agCard agPrivC"><div class="agSub">${t('DATENSCHUTZ')}</div><div class="agPrivT"><p><b>Stand:</b> 29.11.2026 · Diese Erklärung beschreibt, welche Daten „Under Investigation“ verarbeitet, wozu, wo sie liegen und welche Rechte du hast.</p><h4>1. Wer ist verantwortlich?</h4><p>„Under Investigation“ ist ein privates, nicht kommerzielles Hobbyprojekt. Verantwortlich ist der Entwickler des Spiels. Kontakt: über „Feedback“ im Startmenü (die Nachricht landet direkt beim Entwickler).</p><h4>2. Spielen ohne Konto</h4><p>Ohne Anmeldung bleibt alles auf deinem Gerät (im Speicher des Browsers bzw. der App): Einstellungen, Spielstand, eigene Strecken. Es wird nichts an uns übertragen. Beim Laden der Seite werden technisch notwendig Daten an die Anbieter aus Abschnitt 6 übertragen (z. B. deine IP-Adresse an GitHub und Google Fonts).</p><h4>3. Was mit einem Konto gespeichert wird</h4><ul><li><b>Konto:</b> Benutzername, Passwort (nur als Prüfwert beim Anmeldedienst, nie im Klartext), optional deine E-Mail-Adresse – zusätzlich verschlüsselt und nur mit deinem Passwort lesbar.</li><li><b>Spielstand:</b> Einstellungen, eigene Strecken, Karriere (inkl. Spielgeld, Kredite, Wohnung, Autos), Anzeigename, Zeitpunkt der letzten Aktivität.</li><li><b>Profil:</b> Benutzername, Ingame-Name, Profilbild, Einstellungen zu Freundschaftsanfragen und Chat – für alle angemeldeten Spieler sichtbar.</li><li><b>Freunde und Chat:</b> Freundschaften, Online-Status (für Freunde, abschaltbar), Chat- und Gruppennachrichten. Nachrichten sehen nur die Beteiligten; der Entwickler nur, wenn sie gemeldet wurden. Der Chat ist nicht Ende-zu-Ende-verschlüsselt.</li><li><b>Gemeinsam spielen:</b> gemeinsame Karrieren (Ergebnisse, Punkte, Aktionen, Wetten), Kasino-Tische mit Freunden (Einsätze, Karten, Ergebnisse), Lobbies (Anzeigename, Rennen, Spielerzahl; ein Lobby-Passwort wird nie gespeichert).</li><li><b>Überweisungen:</b> Absender, Empfänger, Betrag (Spielgeld) und Notiz – bis der Empfänger sie gutgeschrieben hat, danach wird der Eintrag gelöscht.</li><li><b>Online-Inhalte:</b> hochgeladene Strecken (Name, Form, Benutzername), Sternebewertungen, Ranglisten (Benutzername und beste Rundenzeit), Ligen.</li><li><b>Moderation und Sicherheit:</b> vom Filter blockierte Namen, Strecken und Nachrichten, Meldungen, Anfechtungen, Verwarnungen und Strafen – jeweils mit Benutzername und Zeitpunkt. Admin-Aktionen werden protokolliert.</li><li><b>Passwort-Anfragen:</b> Benutzername, deine Kontaktangabe und Nachricht – nur der Entwickler kann sie lesen; nach der Bearbeitung werden sie gelöscht.</li><li><b>Beta und Testkonten:</b> ob dein Konto für die Beta freigeschaltet oder als Testkonto markiert ist. Testkonten sind für andere Spieler als „TEST“ erkennbar.</li></ul><h4>4. Wozu und auf welcher Grundlage</h4><p>Damit du dich anmelden, deinen Spielstand auf jedem Gerät nutzen und mit anderen spielen kannst (Art. 6 Abs. 1 lit. b DSGVO – Bereitstellung des Spiels). Moderation, Missbrauchsschutz und Sicherheit beruhen auf unserem berechtigten Interesse an einem fairen, sicheren Spiel (Art. 6 Abs. 1 lit. f DSGVO). Die Nutzungsstatistik läuft nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Keine Werbung, kein Verkauf von Daten, kein Profiling für Werbezwecke.</p><h4>5. Wer die Daten sieht</h4><p>Andere angemeldete Spieler sehen nur, was in Abschnitt 3 als sichtbar beschrieben ist. Der Entwickler kann im Admin-Panel Spielstände, Profile und Moderationsdaten einsehen, z. B. um Meldungen zu prüfen, Passwörter auf Anfrage zurückzusetzen oder Fehler zu beheben. Zugang zum Admin-Panel ist mehrfach gesichert (Google-Konto, PIN, zweites Passwort).</p><h4>6. Dienste von Dritten</h4><ul><li><b>Google Firebase</b> (Authentication, Cloud Firestore; Google Ireland Ltd. / Google LLC): Speicherung von Konto und Spielständen. Eine Übertragung in die USA ist möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert und nutzt Standardvertragsklauseln.</li><li><b>GitHub Pages</b> (GitHub Inc.): stellt die Webseite bereit; dabei werden technisch IP-Adresse und Zeitpunkt in Server-Protokollen verarbeitet.</li><li><b>Google Fonts</b>: Schriftarten werden von Google-Servern geladen; dabei wird deine IP-Adresse an Google übertragen.</li><li><b>Google Analytics</b> (nur mit Einwilligung): pseudonyme Nutzungsstatistik (gestartete Rennen, Modi, Strecken, Entscheidungen, Gerätetyp, Sprache) mit Cookies; Wiedererkennung über eine interne Konto-ID, nie über Name oder E-Mail. Widerruf jederzeit unter Einstellungen → „Statistik“.</li><li><b>Google Forms</b>: Feedback und Meldungen (angegebener Name, Benutzername, Text, Bilder).</li><li><b>Mehrspieler-Verbindungen</b>: Spieler verbinden sich direkt miteinander (WebRTC, dabei wird die IP-Adresse ausgetauscht) oder über öffentliche Relay-Server.</li><li><b>Echte Rennen</b>: Rennkalender und Renndaten werden direkt von deinem Gerät bei OpenF1 (api.openf1.org) und ersatzweise bei Jolpica (api.jolpi.ca) abgefragt; diese Dienste sehen deine IP-Adresse. Team-Funk wird von den Servern der Formel 1 abgespielt. Es werden keine Kontodaten übermittelt.</li></ul><h4>7. Speicherung auf deinem Gerät</h4><p>Das Spiel speichert im Browser bzw. in der App (localStorage, Cache): Einstellungen, eine Kopie des Spielstands, eigene Strecken, Anmeldestatus, zwischengespeicherte Strecken und den F1-Kalender sowie – bei installierter App – die zuletzt geladene Spielversion für den Offline-Start. Diese Daten verlassen dein Gerät nicht von selbst. Du kannst sie über die Browser-Einstellungen oder durch Deinstallation der App löschen.</p><h4>8. Wie lange</h4><p>Kontodaten und Spielstand, bis du dein Konto löschst. Überweisungen bis zur Gutschrift, Passwort-Anfragen bis zur Bearbeitung. Moderationsdaten (Verstöße, Strafen, Meldungen) so lange, wie sie für Fairness und Sicherheit nötig sind, spätestens bis zur Löschung des Kontos. Beim Löschen des Kontos werden auch deine Uploads, Ranglisten-Einträge und Profildaten entfernt.</p><h4>9. Deine Rechte</h4><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Widerruf erteilter Einwilligungen. Vieles geht direkt im Spiel: Einstellungen → „Konto“ → Daten herunterladen oder Konto vollständig löschen. Für alles Weitere schreib über „Feedback“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (z. B. der Datenschutzbehörde deines Landes).</p><h4>10. Kinder und Jugendliche</h4><p>Das Spiel enthält simuliertes Glücksspiel mit reinem Spielgeld. Wenn du jünger als 16 bist, sprich bitte mit deinen Eltern, bevor du ein Konto anlegst oder der Nutzungsstatistik zustimmst.</p><h4>11. Sicherheit</h4><p>Verbindungen sind verschlüsselt (HTTPS). Zugriffsregeln in der Datenbank sorgen dafür, dass jeder nur seine eigenen Daten ändern kann. Passwörter werden nie im Klartext gespeichert. Einen vollständigen Schutz gibt es im Internet trotzdem nie.</p><h4>12. Änderungen</h4><p>Kommen neue Funktionen dazu, wird diese Erklärung angepasst. Es gilt jeweils die Fassung, die hier angezeigt wird.</p></div>
    <button class="btn primary agBtn" data-pv="close">${t('Schließen')}</button></div>`;
   el.classList.remove('hide');el.querySelector('[data-pv]').onclick=()=>el.classList.add('hide');
 }
