@@ -12399,7 +12399,7 @@ const R3={W:300000,KMH:360};
 RL.hist=[];
 rlGet=function(path,keep){if(keep&&RL.mem[path])return Promise.resolve(RL.mem[path]);
   const run=async()=>{for(let a=0;a<9;a++){const now=Date.now();RL.hist=RL.hist.filter(x=>now-x<60000);if(RL.hist.length>=26){await rlSl(60000-(now-RL.hist[0])+150);continue}const w=RL.last+480-Date.now();if(w>0)await rlSl(w);RL.last=Date.now();RL.hist.push(RL.last);let r;
-      try{r=await fetch(RL.api+path)}catch(e){if(a<8){await rlSl(2000);continue}throw {code:'net'}}
+      try{r=await fetch(RL.api+path)}catch(e){if(navigator.onLine&&a>=1)throw {code:'blk'};if(a<8){await rlSl(2000);continue}throw {code:'net'}}
       if(r.status===429){await rlSl(4000+a*3000);continue}if(r.status===404)return [];if(r.status===401||r.status===403)throw {code:401};if(!r.ok){if(r.status>=500&&a<8){await rlSl(2500);continue}throw {code:r.status}}const j=await r.json();if(keep)RL.mem[path]=j;return j}throw {code:429}};
   const p=RL.q.then(run,run);RL.q=p.catch(()=>{});return p};
 /* ---------- Hilfen ---------- */
@@ -12903,7 +12903,7 @@ function tunBridge(c,X,Y,n,iB,k,w,lw){const P=new Path2D();for(let q=-k;q<=k;q++
 /* ---------- 2) Echte Rennen bei Live-Sperre ---------- */
 RL.lockT=0;
 {const g=rlGet;rlGet=async function(path,keep){if(keep&&RL.mem&&RL.mem[path])return RL.mem[path];if(RL.lockT>Date.now())throw {code:'live'};
-  try{return await g.apply(this,arguments)}catch(e){if(e&&e.code===401){RL.lockT=Date.now()+180000;setTimeout(()=>{try{rlPaint()}catch(_){}},50);throw {code:'live'}}throw e}}}
+  try{return await g.apply(this,arguments)}catch(e){if(e&&(e.code===401||e.code==='blk')){RL.lockT=Date.now()+180000;setTimeout(()=>{try{rlPaint()}catch(_){}},50);throw {code:'live'}}throw e}}}
 async function rlJolpica(){const r=await fetch(`https://api.jolpi.ca/ergast/f1/${RL.yr}/races/?format=json&limit=40`);if(!r.ok)throw {code:r.status};const j=await r.json(),L=((j.MRData||{}).RaceTable||{}).Races||[],races=[];
   const ms=(d,t)=>Date.parse(d+'T'+(t||'12:00:00Z'));
   L.forEach(x=>{const C=x.Circuit||{},Lo=C.Location||{},b={mk:null,ck:'j_'+C.circuitId,circ:Lo.locality||C.circuitName||'',country:Lo.country||'',name:x.raceName},n=+x.round||0;
