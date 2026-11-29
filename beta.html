@@ -1411,6 +1411,44 @@ body.noTacho #scHud .tch{display:none}
 .hMini .hmr canvas.on{opacity:1}
 .hMini .hmrN{display:flex;gap:8px;align-items:baseline;max-width:100%;font-size:12px;color:#d6e0ea}.hMini .hmrN b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.hMini .hmrN i{font-style:normal;color:#7fe7dc;font-size:11px;flex:none}
 .hTrk.hasMini .hTx{right:auto;max-width:52%}.hTrk.hasMini .hT{font-size:clamp(20px,1.9vw,30px)}.hTrk .hMini{width:min(42%,220px)}
+/* 58.3 Tippspiel */
+.tp9{margin:14px 0 18px;border-radius:20px;background:linear-gradient(180deg,#111a29,#0b121d);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.tp9 header{display:flex;align-items:center;gap:18px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(90deg,rgba(225,6,0,.14),transparent 60%)}
+.tp9 header>div:first-child{flex:1;min-width:0}.tp9 header small{font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#ff5a4f}.tp9 header h3{margin:2px 0 0;font:800 26px "Barlow Condensed",sans-serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp9 header em{font-style:normal;font-size:13px;color:#cfd8e3}.tp9 .tpOpen u{text-decoration:none;font:800 16px "Barlow Condensed",sans-serif;color:#fff;letter-spacing:.04em}.tp9 .tpLock{color:#ffb340}
+.tp9 .tpSum{font:800 34px "Barlow Condensed",sans-serif;color:#2fd27a}.tp9 .tpSum small{font-size:14px;color:#8fa0b3}
+.tpSeason{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:baseline;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}.tpSeason b{font:800 28px "Barlow Condensed",sans-serif;color:#ffd34d;grid-row:span 2}.tpSeason span{font-size:12px;color:#cfd8e3}.tpSeason i{font-style:normal;font-size:11px;color:#7b8794}
+.tpBody{display:grid;grid-template-columns:1fr 1fr;gap:0}.tpCol{padding:14px 20px 16px}.tpCol+.tpCol{border-left:1px solid rgba(255,255,255,.06)}
+.tpCol h4{margin:0 0 8px;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#8fa0b3}
+.tpRow{display:grid;grid-template-columns:150px 1fr auto auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.06)}.tpRow:last-of-type{border-bottom:0}
+.tpRow label b{display:block;font-size:14px}.tpRow label small{font-size:11px;color:#7b8794}
+.tpPick{display:flex;align-items:center;min-height:40px;padding:4px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.tpPick:hover:not(:disabled){border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}.tpRow.open .tpPick{border-color:#ff5a4f;background:rgba(225,6,0,.1)}.tpPick:disabled{cursor:default;opacity:.85}
+.tpC{display:inline-flex;align-items:center;gap:8px;min-width:0}.tpC i{width:4px;height:22px;border-radius:2px;background:var(--c)}.tpC b{font:800 17px "Barlow Condensed",sans-serif;letter-spacing:.04em}.tpC small{font-size:12px;color:#9fb0c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpC.e b{font:600 13px Barlow,sans-serif;color:#7b8794}
+.tpSeg{display:flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}.tpSeg button{flex:1;padding:9px 6px;border:0;background:transparent;color:#cfd8e3;font:700 13px Barlow,sans-serif;cursor:pointer}.tpSeg button+button{border-left:1px solid rgba(255,255,255,.1)}
+.tpSeg button.on{background:#e10600;color:#fff}.tpSeg button:hover:not(.on):not(:disabled){background:rgba(255,255,255,.06)}.tpSeg button:disabled{cursor:default}
+.tpRes{font-size:12px;color:#9fb0c3}.tpRes.txt{font-weight:700;color:#cfd8e3}.tpPt{font:800 16px "Barlow Condensed",sans-serif;font-style:normal;min-width:34px;text-align:right}.tpPt.ok{color:#2fd27a}.tpPt.no{color:#5d6876}
+.tpHint{margin:6px 0 0;font-size:11px;color:#7b8794}
+.tpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0 4px;padding:10px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,90,79,.25)}
+.tpGrid button{padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:#121b29;color:inherit;font:inherit;cursor:pointer;text-align:left}.tpGrid button:hover:not(:disabled){border-color:rgba(255,255,255,.35)}.tpGrid button.used{opacity:.3;cursor:default}
+.tpGrid .tpClr{grid-column:1/-1;text-align:center;color:#9fb0c3;font-size:12px}
+.tp9 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}.tpSaved{color:#2fd27a;font-weight:700}
+@media (max-width:900px){.tpBody{grid-template-columns:1fr}.tpCol+.tpCol{border-left:0;border-top:1px solid rgba(255,255,255,.06)}.tpRow{grid-template-columns:110px 1fr auto}.tpRow .tpRes{grid-column:2}.tp9 header{flex-wrap:wrap}}
+/* Saison-Umschalter */
+.rlYr{display:flex;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.14);flex:none}.rlYr button{padding:5px 12px;border:0;background:transparent;color:#cfd8e3;font:800 14px "Barlow Condensed",sans-serif;letter-spacing:.06em;cursor:pointer}.rlYr button.on{background:#e10600;color:#fff}
+.rlTpS{margin-left:auto;color:#ffd34d}.rlTpS b{color:#fff}
+.rlPast{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.rlPast b{font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.06em}.rlPast span{flex:1;color:#b9c7d6;font-size:13px}
+.rlC .rlTpB{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:20px;background:rgba(47,210,122,.18);border:1px solid rgba(47,210,122,.5);color:#2fd27a;font:800 13px "Barlow Condensed",sans-serif}
+/* Startmenü: großer Countdown */
+.hRl.big{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px}.hRl.big>.hI{position:absolute;top:12px;right:12px;opacity:.9}.hRl.big #rlTile{display:none}
+.rlBig small{display:block;font-size:12px;color:#ffb3ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rlBd{display:flex;gap:10px;align-items:flex-end}
+.rlBd span{display:flex;flex-direction:column;align-items:center;min-width:0}.rlBd b{font:800 clamp(26px,2.6vw,40px)/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#fff;font-variant-numeric:tabular-nums}.rlBd i{font-style:normal;font-size:10px;letter-spacing:.14em;color:#ff8a80;text-transform:uppercase}
+.rlBd .live b{color:#ff5a4f}.rlBig em{font-style:normal;font-size:12px;font-weight:700;color:#2fd27a}.rlBig em.warn{color:#ffd34d}
+@media (min-width:901px) and (min-height:521px){#menu.lst #lHome.hgrid{grid-template-areas:"c c c c c c c c r r r r r r r o o o o o" "c c c c c c c c e e e e e e e o o o o o" "w w w w w w w w t t t t t l l l l l l l" "h h h h u u u u s s s s a a a a f f f f"}}
+.hRl.big>.hI{display:none}.hRl.big{padding:12px 18px}.hRl.big .hT{font-size:13px;letter-spacing:.16em;color:#ff8a80}.rlBd{gap:14px}.rlBd b{font-size:clamp(30px,3vw,46px)}
+.hRl.big>div:not(.rlBig){display:none}.hRl.big{gap:4px}.rlBig{display:flex;flex-direction:column;gap:4px}.rlBig small b{color:#ff5a4f;letter-spacing:.12em;font-weight:800}
+.tp9 header h3{color:#fff}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -6014,7 +6052,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.2';
+const GAMEVER='58.3';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -13331,6 +13369,95 @@ function dragDraw(){const D=DR,cv=$('dr7c');if(!D||!cv)return;const g=cv.getCont
       if(R.A&&R.A.vmax)g.fillText(`${tl('Endgeschwindigkeit')} ${Math.round(R.A.vmax)} km/h · ${tl('Schaltpunkte')} ${D.A.shifts.map(q=>Math.round(q*100)+'%').join(' · ')}`,W/2,246);
       if(D.prize)g.fillText(`${tl('Preisgeld')}: ${kEur(D.prize)}`,W/2,282);g.fillStyle='#9fb0c3';g.font='600 16px Barlow,sans-serif';g.fillText(tl('Leertaste oder Tippen zum Schließen'),W/2,330)}g.textAlign='left'}}
 Object.assign(EN,{'Freier Stellplatz':'Free bay','Stellplatz':'Bay','Dragrace starten':'Start drag race','GEGEN FREUNDE':'AGAINST FRIENDS','Lobby öffnen':'Open lobby','FRÜHSTART! Disqualifiziert.':'JUMP START! Disqualified.','GEWONNEN!':'YOU WIN!','VERLOREN':'YOU LOSE','DREHZAHL':'RPM','Reaktion':'Reaction','Gegner':'Opponent','Endgeschwindigkeit':'Top speed','Schaltpunkte':'Shift points','Preisgeld':'Prize money','Leertaste oder Tippen zum Schließen':'Space or tap to close'});
+/* =====================================================================
+   UNDER INVESTIGATION 58.3 – Echte Rennen: vergangene Saison, Tippspiel, großer Countdown
+   Tipps (localStorage rc_tips, mit dem Konto synchronisiert):
+   Podium P1–P3, schnellste Runde, schnellster Boxenstopp, Safety Car, Ausfälle
+   ===================================================================== */
+RL.yrNow=RL.yr;
+const TIPK='rc_tips',TIPPTS={p:[10,8,6],pod:3,fl:5,fp:5,sc:4,dnf:4};
+const tipAll=()=>{try{const o=JSON.parse(localStorage.getItem(TIPK)||'{}');return o&&o.r?o:{v:1,r:{}}}catch(_){return {v:1,r:{}}}};
+const tipSave=o=>{try{localStorage.setItem(TIPK,JSON.stringify(o));window.RCACC&&RCACC.push&&RCACC.push()}catch(_){}};
+const TIP={drv:null,drvAt:0,open:null,busy:{}};
+const tipMax=()=>TIPPTS.p[0]+TIPPTS.p[1]+TIPPTS.p[2]+TIPPTS.fl+TIPPTS.fp+TIPPTS.sc+TIPPTS.dnf;
+
+/* ---------- Saison umschalten ---------- */
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-rly]');if(!q)return;e.preventDefault();e.stopPropagation();const y=+q.dataset.rly;if(y===RL.yr)return;
+  RL.yr=y;RL.sched=null;RL.nt=null;rlOpen()},true);
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-rl="x"]');if(!q)return;if(RL.yr!==RL.yrNow){RL.yr=RL.yrNow;RL.sched=null;RL.nt=null;rlSchedule().catch(()=>{})}},true);
+
+/* ---------- Fahrer der aktuellen Saison ---------- */
+async function tipDrivers(){if(TIP.drv&&Date.now()-TIP.drvAt<3600e3)return TIP.drv;const S=await rlSchedule(),now=Date.now();
+  const L=(S.all||[]).filter(s=>s.date_end&&rlMs(s.date_end)+50*60e3<now).sort((a,b)=>rlMs(b.date_end)-rlMs(a.date_end));
+  for(const s of L.slice(0,4)){try{const d=await rlGet('drivers?session_key='+s.session_key,true);if(d&&d.length>=10){const m={};d.forEach(x=>m[x.driver_number]=x);TIP.drv=Object.values(m).sort((a,b)=>String(a.team_name).localeCompare(String(b.team_name))||a.driver_number-b.driver_number);TIP.drvAt=Date.now();return TIP.drv}}catch(_){}}
+  return TIP.drv||[]}
+const tipD=n=>(TIP.drv||[]).find(d=>d.driver_number===+n);
+const tipChip=n=>{const d=tipD(n);return d?`<span class="tpC" style="--c:#${d.team_colour||'888'}"><i></i><b>${esc(d.name_acronym||n)}</b><small>${esc(d.last_name||'')}</small></span>`:`<span class="tpC e"><b>#${esc(String(n))}</b></span>`};
+
+/* ---------- Auswertung nach dem Rennen ---------- */
+async function tipEval(r){const A=tipAll(),T=A.r[r.sk];if(!T||T.res||TIP.busy[r.sk])return;TIP.busy[r.sk]=1;
+  try{const res=(await rlGet('session_result?session_key='+r.sk,true))||[];const fin=res.filter(x=>x.position).sort((a,b)=>a.position-b.position);if(fin.length<3)return;
+    const laps=(await rlGet('laps?session_key='+r.sk,true))||[],pit=(await rlGet('pit?session_key='+r.sk,true).catch(()=>[]))||[],rc=(await rlGet('race_control?session_key='+r.sk,true).catch(()=>[]))||[];
+    let fl=null;laps.forEach(l=>{if(l.lap_duration&&(!fl||l.lap_duration<fl.t))fl={d:l.driver_number,t:l.lap_duration}});
+    let fp=null;pit.forEach(p=>{const v=p.stop_duration||p.pit_duration;if(v&&v>1&&(!fp||v<fp.t))fp={d:p.driver_number,t:v}});
+    const sc=rc.some(m=>/SAFETY CAR DEPLOYED/i.test(m.message||'')&&!/VIRTUAL/i.test(m.message||'')),dn=res.filter(x=>x.dnf).length,dnB=dn===0?'0':dn<=2?'12':'3';
+    const R={pod:fin.slice(0,3).map(x=>x.driver_number),fl:fl&&fl.d,flT:fl&&fl.t,fp:fp&&fp.d,fpT:fp&&fp.t,sc:sc?'y':'n',dnf:dnB,dnN:dn};
+    const pts={p:[0,0,0],fl:0,fp:0,sc:0,dnf:0};(T.p||[]).forEach((d,i)=>{if(d==null)return;if(R.pod[i]===d)pts.p[i]=TIPPTS.p[i];else if(R.pod.includes(d))pts.p[i]=TIPPTS.pod});
+    if(T.fl!=null&&T.fl===R.fl)pts.fl=TIPPTS.fl;if(T.fp!=null&&T.fp===R.fp)pts.fp=TIPPTS.fp;if(T.sc&&T.sc===R.sc)pts.sc=TIPPTS.sc;if(T.dnf&&T.dnf===R.dnf)pts.dnf=TIPPTS.dnf;
+    T.res=R;T.pts=pts;T.sum=pts.p[0]+pts.p[1]+pts.p[2]+pts.fl+pts.fp+pts.sc+pts.dnf;T.yr=new Date(r.start).getFullYear();tipSave(A);
+    try{rlToast(`${tl('Tippspiel')} · ${r.name}: +${T.sum} ${tl('Punkte')}`)}catch(_){}try{rlPaint()}catch(_){}}catch(_){}finally{delete TIP.busy[r.sk]}}
+function tipEvalAll(){const S=RL.sched;if(!S)return;const A=tipAll(),now=Date.now();S.races.forEach(r=>{const T=A.r[r.sk];if(T&&!T.res&&r.end+40*60e3<now)tipEval(r)})}
+setInterval(()=>{if(!G)tipEvalAll()},120000);
+const tipSeason=y=>{const A=tipAll(),L=Object.values(A.r).filter(t=>t.yr===y||(!t.yr&&y===RL.yrNow));return {n:L.length,done:L.filter(t=>t.res).length,sum:L.reduce((a,t)=>a+(t.sum||0),0),best:Math.max(0,...L.map(t=>t.sum||0))}};
+
+/* ---------- Tipp-Bereich beim nächsten Rennen ---------- */
+function tipHTML(r){const A=tipAll(),T=A.r[r.sk]||{p:[null,null,null]},now=Date.now(),lock=now>=r.start,R=T.res,P=T.pts,se=tipSeason(RL.yrNow);
+  const pt=v=>R?`<em class="tpPt ${v>0?'ok':'no'}">${v>0?'+'+v:'0'}</em>`:'';
+  const pick=(k,i,label,sub)=>{const v=i==null?T[k]:(T.p||[])[i],key=i==null?k:'p'+i,open=TIP.open===key&&!lock;
+    return `<div class="tpRow ${open?'open':''}"><label><b>${tl(label)}</b><small>${tl(sub)}</small></label><button class="tpPick ${v==null?'empty':''}" data-tp="open:${key}" ${lock?'disabled':''}>${v==null?`<span class="tpC e"><b>${tl(lock?'kein Tipp':'Wählen')}</b></span>`:tipChip(v)}</button>${R?`<span class="tpRes">${tipChip(i==null?R[k]:R.pod[i])}</span>`:''}${pt(i==null?P&&P[k]:P&&P.p[i])}</div>`};
+  const seg=(k,opts,label,sub)=>`<div class="tpRow"><label><b>${tl(label)}</b><small>${tl(sub)}</small></label><div class="tpSeg">${opts.map(o=>`<button class="${T[k]===o[0]?'on':''}" data-tp="set:${k}:${o[0]}" ${lock?'disabled':''}>${tl(o[1])}</button>`).join('')}</div>${R?`<span class="tpRes txt">${tl((opts.find(o=>o[0]===R[k])||['',''])[1])}${k==='dnf'?` (${R.dnN})`:''}</span>`:''}${pt(P&&P[k])}</div>`;
+  const grid=TIP.open&&!lock?`<div class="tpGrid">${(TIP.drv||[]).length?(TIP.drv||[]).map(d=>{const used=TIP.open[0]==='p'&&(T.p||[]).includes(d.driver_number)&&(T.p||[])[+TIP.open[1]]!==d.driver_number;return `<button class="${used?'used':''}" data-tp="pick:${d.driver_number}" ${used?'disabled':''}>${tipChip(d.driver_number)}</button>`}).join(''):`<p class="mut sm">${tl('Fahrer werden geladen …')}</p>`}<button class="tpClr" data-tp="clr">${tl('Auswahl leeren')}</button></div>`:'';
+  const head=R?`<em class="tpSum">+${T.sum} <small>/ ${tipMax()} ${tl('Punkte')}</small></em>`:lock?`<em class="tpLock">🔒 ${tl('Tipps geschlossen – Auswertung nach dem Rennen')}</em>`:`<em class="tpOpen">${tl('Abgabe bis zum Start')} · <u id="tpCd">${rlCd(r.start-now)}</u></em>`;
+  const pod=['p0','p1','p2'].includes(TIP.open)?grid:'',rest=['fl','fp'].includes(TIP.open)?grid:'';
+  return `<section class="tp9"><header><div><small>${tl('TIPPSPIEL')}</small><h3>${esc(r.name)}</h3></div>${head}<div class="tpSeason"><b>${se.sum}</b><span>${tl('Punkte')} ${RL.yrNow}</span><i>${se.done} ${tl(se.done===1?'Rennen':'Rennen')} ${tl('ausgewertet')}</i></div></header>
+    <div class="tpBody"><div class="tpCol"><h4>${tl('PODIUM')}</h4>${pick('p',0,'Sieger','10 Punkte')}${pick('p',1,'Platz 2','8 Punkte')}${pick('p',2,'Platz 3','6 Punkte')}<p class="tpHint">${tl('Richtiger Fahrer auf dem Podium, aber andere Position: 3 Punkte')}</p>${pod}</div>
+    <div class="tpCol"><h4>${tl('SPEZIALTIPPS')}</h4>${pick('fl',null,'Schnellste Runde','5 Punkte')}${pick('fp',null,'Schnellster Boxenstopp','5 Punkte')}${rest}${seg('sc',[['y','Ja'],['n','Nein']],'Safety Car','4 Punkte')}${seg('dnf',[['0','Keine'],['12','1–2'],['3','3+']],'Ausfälle','4 Punkte')}</div></div>
+    ${!lock&&!R?`<footer><span class="tpSaved">${T.at?'✓ '+tl('Tipp gespeichert')+' · '+new Date(T.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):tl('Noch kein Tipp abgegeben')}</span><span class="mut sm">${tl('Wird automatisch gespeichert und mit deinem Konto synchronisiert.')}</span></footer>`:''}</section>`}
+function tipSet(sk,fn){const A=tipAll(),T=A.r[sk]||(A.r[sk]={p:[null,null,null]});fn(T);T.at=Date.now();T.yr=RL.yrNow;tipSave(A)}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-tp]');if(!q||q.disabled)return;e.preventDefault();e.stopPropagation();const S=RL.sched,r=S&&rlNext(S);if(!r||Date.now()>=r.start)return;
+  const [a,b,c]=q.dataset.tp.split(':');
+  if(a==='open'){TIP.open=TIP.open===b?null:b;if(!TIP.drv)tipDrivers().then(()=>tipPaint());}
+  else if(a==='pick'){const k=TIP.open,d=+b;tipSet(r.sk,T=>{if(k[0]==='p')T.p[+k[1]]=d;else T[k]=d});TIP.open=null}
+  else if(a==='clr'){const k=TIP.open;tipSet(r.sk,T=>{if(k[0]==='p')T.p[+k[1]]=null;else T[k]=null});TIP.open=null}
+  else if(a==='set')tipSet(r.sk,T=>{T[b]=T[b]===c?null:c});
+  tipPaint()},true);
+function tipPaint(){const el=$('rlP'),b=el&&el.querySelector('.rlB'),S=RL.sched;if(!b||!S||RL.yr!==RL.yrNow)return;const r=rlNext(S),old=b.querySelector('.tp9');if(!r){if(old)old.remove();return}
+  const h=tipHTML(r);if(old){old.outerHTML=h}else{const hero=b.querySelector('.rlHero');(hero||b.firstElementChild).insertAdjacentHTML(hero?'afterend':'beforebegin',h)}}
+setInterval(()=>{const u=$('tpCd'),S=RL.sched;if(!u||!S)return;const r=rlNext(S);if(!r)return;const t=r.start-Date.now();if(t<=0){tipPaint();return}u.textContent=rlCd(t)},1000);
+
+/* ---------- Übersicht: Saison-Umschalter, Punkte, Tipp-Abzeichen ---------- */
+{const rp=rlPaint;rlPaint=function(){rp.apply(this,arguments);const el=$('rlP'),b=el&&el.querySelector('.rlB'),S=RL.sched;if(!b||!S)return;
+  const sea=b.querySelector('.rlSea');if(sea&&!sea.querySelector('.rlYr')){const ys=[RL.yrNow-1,RL.yrNow];sea.insertAdjacentHTML('afterbegin',`<span class="rlYr">${ys.map(y=>`<button class="${y===RL.yr?'on':''}" data-rly="${y}">${y}</button>`).join('')}</span>`);
+    const se=tipSeason(RL.yr);if(se.n)sea.insertAdjacentHTML('beforeend',`<span class="rlTpS">🏁 ${tl('Tippspiel')}: <b>${se.sum}</b> ${tl('Punkte')} · ${se.done} ${tl('ausgewertet')}</span>`)}
+  if(RL.yr!==RL.yrNow&&!b.querySelector('.rlPast'))b.insertAdjacentHTML('afterbegin',`<div class="rlPast"><b>${tl('SAISON')} ${RL.yr}</b><span>${tl('Alle Rennen der vergangenen Saison als Wiederholung.')}</span><button class="btn sm" data-rly="${RL.yrNow}">${tl('Zur aktuellen Saison')} ${RL.yrNow}</button></div>`);
+  const A=tipAll();b.querySelectorAll('.rlC[data-rl^="rp:"]').forEach(c=>{const sk=+c.dataset.rl.split(':')[1],T=A.r[sk];if(T&&T.res&&!c.querySelector('.rlTpB'))c.insertAdjacentHTML('beforeend',`<span class="rlTpB">+${T.sum} P</span>`)});
+  if(RL.yr===RL.yrNow){tipPaint();if(!TIP.drv)tipDrivers().then(()=>tipPaint()).catch(()=>{});tipEvalAll()}}}
+
+/* ---------- Startmenü: großer Countdown in der Kachel „Echte Rennen“ ---------- */
+function rlTileBig(){const t=document.querySelector('#lHome .hRl');if(!t)return;let w=t.querySelector('.rlBig');const S=RL.yr===RL.yrNow?RL.sched:null,r=S&&rlNext(S);
+  if(!r){if(w)w.remove();t.classList.remove('big');return}if(!w){t.insertAdjacentHTML('beforeend','<div class="rlBig"><small></small><div class="rlBd"></div><em></em></div>');w=t.querySelector('.rlBig')}t.classList.add('big');
+  const now=Date.now(),ms=r.start-now,s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=v=>String(v).padStart(2,'0');
+  w.querySelector('small').innerHTML=`<b>${tl('NÄCHSTES RENNEN')}</b> · ${esc(r.name.replace(/Grand Prix/i,'GP'))} · ${rlDate(r.start)}`;
+  w.querySelector('.rlBd').innerHTML=ms>0?`${d?`<span><b>${d}</b><i>${tl('Tage')}</i></span>`:''}<span><b>${p(h)}</b><i>${tl('Std')}</i></span><span><b>${p(m)}</b><i>${tl('Min')}</i></span><span><b>${p(x)}</b><i>${tl('Sek')}</i></span>`:`<span class="live"><b>${r.end>now?tl('LÄUFT'):tl('BEENDET')}</b></span>`;
+  const T=tipAll().r[r.sk],tip=ms>0&&!(T&&T.at);const em=w.querySelector('em');em.textContent=ms>0?(tip?tl('Tipp offen – jetzt tippen'):'✓ '+tl('Tipp abgegeben')):'';em.className=tip?'warn':''}
+setInterval(rlTileBig,1000);
+setTimeout(()=>{rlSchedule().then(rlTileBig).catch(()=>{})},2500);
+
+Object.assign(EN,{'Tippspiel':'Prediction game','TIPPSPIEL':'PREDICTIONS','Punkte':'points','PODIUM':'PODIUM','SPEZIALTIPPS':'SPECIAL PICKS','Sieger':'Winner','Platz 2':'2nd place','Platz 3':'3rd place','10 Punkte':'10 points','8 Punkte':'8 points','6 Punkte':'6 points','5 Punkte':'5 points','4 Punkte':'4 points',
+  'Schnellste Runde':'Fastest lap','Schnellster Boxenstopp':'Fastest pit stop','Safety Car':'Safety car','Ausfälle':'Retirements','Ja':'Yes','Nein':'No','Keine':'None','Wählen':'Pick','kein Tipp':'no pick','Fahrer werden geladen …':'Loading drivers …','Auswahl leeren':'Clear',
+  'Abgabe bis zum Start':'Open until the start','Tipps geschlossen – Auswertung nach dem Rennen':'Picks closed – scored after the race','Tipp gespeichert':'Pick saved','Noch kein Tipp abgegeben':'No picks yet','Wird automatisch gespeichert und mit deinem Konto synchronisiert.':'Saved automatically and synced with your account.',
+  'Richtiger Fahrer auf dem Podium, aber andere Position: 3 Punkte':'Right driver on the podium, wrong position: 3 points','ausgewertet':'scored','Rennen':'races','SAISON':'SEASON','Alle Rennen der vergangenen Saison als Wiederholung.':'All races of last season as replays.','Zur aktuellen Saison':'To current season',
+  'Tage':'days','Std':'hrs','Min':'min','Sek':'sec','LÄUFT':'LIVE','BEENDET':'FINISHED','Tipp offen – jetzt tippen':'Pick open – predict now','Tipp abgegeben':'Pick submitted','NÄCHSTES RENNEN':'NEXT RACE'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
@@ -13527,7 +13654,7 @@ Object.assign(LA,{'Karte':'Tabula','Tempo':'Celeritas','Ton':'Sonus','MOBILE ANS
    ===================================================================== */
 (function(){
 const FB_CFG=window.RC_FIREBASE||null;            // wird beim Bauen eingesetzt
-const FB_V='10.12.2',SYNC_KEYS=['rc_settings','rc_tracks','rc_career','rc_name','rc_fb_name','rc_warn','rc_lb','rc_car5','rc_car5x','rc_stat','rc_day','rc_ocp','rc_hall'];
+const FB_V='10.12.2',SYNC_KEYS=['rc_settings','rc_tracks','rc_career','rc_name','rc_fb_name','rc_warn','rc_lb','rc_car5','rc_car5x','rc_stat','rc_day','rc_ocp','rc_hall','rc_tips'];
 const PSEUDO=n=>n.toLowerCase()+'@player.race-control.invalid';
 const ACC={user:null,name:null,db:null,auth:null,last:'',ready:false};window.RCACC=ACC;
 const t=s=>(typeof tl==='function'?tl(s):s);

@@ -313,6 +313,8 @@ def main():
             c.sort(key=lambda s: s['date_start'])
             if c and not done(c[-1]):
                 todo.append(c[-1])
+        # vergangene Saison komplett (Rennen, Sprints, Qualifyings)
+        todo += [s for s in prev if s['session_name'] in FULL + QUAL and fertig(s) and not done(s) and s not in todo]
         todo.sort(key=lambda s: (0 if s['session_name'] in QUAL else 1, s['date_start']), reverse=False)
         # neueste Rennen zuerst, Qualifyings sind klein und kommen vorher
         todo.sort(key=lambda s: (s['session_name'] not in QUAL, -ms(s['date_start'])))
