@@ -1452,6 +1452,10 @@ body.noTacho #scHud .tch{display:none}
 .xlBox{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.xlBox b{font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#9fb0c3}
 .xlBox ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}.xlBox li{display:flex;gap:8px;align-items:center;font-size:13px}.xlBox li i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
 .xlBox li.ok i{background:rgba(47,210,122,.2);color:#2fd27a}.xlBox li.no i{background:rgba(255,90,79,.2);color:#ff5a4f}.xlBox li.no{color:#ffb3ad}.xlBox small{color:#7b8794;font-size:11px}
+/* Online: Autowahl */
+.mp7{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}.mp7H{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.mp7H b{font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#ffd34d}.mp7H span{font-size:12px;color:#9fb0c3}
+.mp7L{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.mp7C{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#111a28;color:inherit;font:inherit;cursor:pointer}
+.mp7C svg{width:100%;height:auto}.mp7C b{font-size:13px}.mp7C span{font-size:11px;color:#9fb0c3}.mp7C.on{border-color:#ffd34d;box-shadow:0 0 0 1px #ffd34d inset;background:#1a2230}.mp7C:hover{border-color:rgba(255,255,255,.3)}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -6055,7 +6059,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.6';
+const GAMEVER='58.7';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -7769,10 +7773,10 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
    ===================================================================== */
 const SCR_LVL={easy:{n:'Leicht',c:.8,v:.88},mid:{n:'Mittel',c:.91,v:.95},hard:{n:'Schwer',c:.98,v:.99},pro:{n:'Profi',c:1.02,v:1.01}};
 const SCR_CARS=[['Bernd','#e10600'],['Lotta','#14c0ff'],['Mick','#3ddc84'],['Greta','#ff5fa2'],['Kalle','#b388ff'],['Jonte','#ffd34d'],['Frieda','#ff8a00']];
-const SCM={track:0,laps:3,opp:3,lvl:'mid',as:'light',car:'sc',view:null};
+const SCM={track:0,laps:3,opp:3,lvl:'mid',as:'light',car:'sc',perf:'same',view:null};
 function scrDefaults(){SCM.opp=clamp(+SETS.scrOpp||0,0,7);SCM.lvl=SCR_LVL[SETS.scrLvl]?SETS.scrLvl:'mid';SCM.laps=+SETS.scrLaps||3}
 scrDefaults();
-function sclView(){return {name:(TRACKS[SCM.track]||{}).name||'',laps:SCM.laps,opp:SCM.opp,lvl:SCM.lvl,as:SCM.as,car:SCM.car}}
+function sclView(){return {name:(TRACKS[SCM.track]||{}).name||'',laps:SCM.laps,opp:SCM.opp,lvl:SCM.lvl,as:SCM.as,car:SCM.car,perf:SCM.perf}}
 function sclSend(){if(NET.role==='host'&&NET.kind==='sc')netAll({t:'scl',cfg:sclView()});lobPub(true)}
 function sclHide(){const p=$('lScl');if(p)p.classList.add('hide')}
 function sclOpen(){
@@ -7788,13 +7792,13 @@ function sclRender(){
   if(NET.role==='host'){
     h=`<div class="mrow"><div class="mpHd">${tl('DEINE LOBBY')}</div><div style="flex:1"></div><button class="btn" data-so="invite">${tl('Freunde einladen')}</button><button class="btn" data-scl="leave:">${tl('Lobby schließen')}</button></div>${lobPlayers()}
      <div class="setGrid scrOpts"><div><h4>STRECKE</h4><select id="sclTrack">${TRACKS.map((t,i)=>`<option value="${i}" ${i===SCM.track?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
-      <div><h4>RENNRUNDEN</h4>${seg('laps',[[2,'2'],[3,'3'],[5,'5'],[8,'8']])}</div><div><h4>KI-GEGNER</h4>${seg('opp',[[0,'Keine'],[1,'1'],[3,'3'],[5,'5'],[7,'7']])}</div><div><h4>STÄRKE DER KI</h4>${seg('lvl',[['easy','Leicht'],['mid','Mittel'],['hard','Schwer'],['pro','Profi']])}</div><div><h4>FAHRHILFE FÜR ALLE</h4>${seg('as',[['none','Keine'],['light','Wenig'],['strong','Stark']])}</div><div><h4>AUTOS</h4>${seg('car',[['sc','Safety Cars'],['own','Eigene Autos']])}</div></div>
+      <div><h4>RENNRUNDEN</h4>${seg('laps',[[2,'2'],[3,'3'],[5,'5'],[8,'8']])}</div><div><h4>KI-GEGNER</h4>${seg('opp',[[0,'Keine'],[1,'1'],[3,'3'],[5,'5'],[7,'7']])}</div><div><h4>STÄRKE DER KI</h4>${seg('lvl',[['easy','Leicht'],['mid','Mittel'],['hard','Schwer'],['pro','Profi']])}</div><div><h4>FAHRHILFE FÜR ALLE</h4>${seg('as',[['none','Keine'],['light','Wenig'],['strong','Stark']])}</div><div><h4>AUTOS</h4>${seg('car',[['sc','Safety Cars'],['own','Eigene Autos']])}</div>${SCM.car==='own'?`<div><h4>LEISTUNG</h4>${seg('perf',[['same','Alle gleich schnell'],['real','Echte Werte']])}</div>`:''}</div>
      <div class="mrow lobHost">${lobPwBox()}</div>
      <div class="fbrow"><button class="btn primary" data-scl="start:" ${NET.players.length+SCM.opp<2?'disabled':''}>${NET.players.length+SCM.opp<2?tl('Warte auf Mitspieler oder füge KI-Gegner hinzu'):tl('Rennen starten')} · ${NET.players.length} ${tl('Spieler')}</button></div>
      <p class="mut sm">${tl('Alle fahren auf ihrem eigenen Gerät. Lass dieses Fenster im Vordergrund, solange KI-Gegner mitfahren.')}</p>`;
   }else if(NET.role==='client'){const c=SCM.view;
     h=`<div class="mrow"><div class="mpHd">${tl('LOBBY BEIGETRETEN')}</div><div class="mpSt" style="flex:1">${tl('Warte auf den Start durch den Host …')}</div><button class="btn" data-scl="leave:">${tl('Verlassen')}</button></div>${lobPlayers()}
-     ${c?`<div class="sclInfo"><div><span>${tl('Strecke')}</span><b>${esc(c.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('KI-Gegner')}</span><b>${esc(c.opp)}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div><div><span>${tl('Fahrhilfe')}</span><b>${tl({none:'Keine',light:'Wenig',strong:'Stark'}[c.as]||'Wenig')}</b></div><div><span>${tl('Autos')}</span><b>${tl(c.car==='own'?'Eigene Autos':'Safety Cars')}</b></div></div>`:''}`;
+     ${c?`<div class="sclInfo"><div><span>${tl('Strecke')}</span><b>${esc(c.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('KI-Gegner')}</span><b>${esc(c.opp)}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div><div><span>${tl('Fahrhilfe')}</span><b>${tl({none:'Keine',light:'Wenig',strong:'Stark'}[c.as]||'Wenig')}</b></div><div><span>${tl('Autos')}</span><b>${tl(c.car==='own'?'Eigene Autos':'Safety Cars')}</b></div>${c.car==='own'?`<div><span>${tl('Leistung')}</span><b>${tl(c.perf==='real'?'Echte Werte':'Alle gleich schnell')}</b></div>`:''}</div>`:''}`;
   }else h=`${lobAskHTML()}<div class="lbE">${NET.joining?tl('Verbinde …'):''}</div><div class="fbrow"><button class="btn" data-scl="back:">${tl('Zurück')}</button></div>`;
   if(NET.st)h+=`<div class="mpSt" style="color:var(--warn);margin-top:6px">${esc(NET.st)}</div>`;
   p.innerHTML=`<div class="fb scl">${h}</div>`;if($('lobPwC'))$('lobPwC').value=pwc;
@@ -7810,7 +7814,7 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
   else if(a==='leave'){netLeave();SEL.net='solo';sclHide();homeAct('online')}
   else if(a==='back'){NET.kind='race';LOB.ask=null;NET.st='';sclHide();homeAct('online')}
   else if(a==='start')scmHostGo();
-  else if(NET.role==='host'){SCM[a]=a==='lvl'||a==='as'||a==='car'?v:+v;sclSend();sclRender()}
+  else if(NET.role==='host'){SCM[a]=a==='lvl'||a==='as'||a==='car'||a==='perf'?v:+v;sclSend();sclRender()}
 },true);
 {const hp=hostPicked;hostPicked=function(conn,pl){const r=hp(conn,pl);if(NET.kind==='sc'){try{conn.send({t:'scl',cfg:sclView()})}catch(_){}if(!G)sclRender()}return r}}
 /* im SC-Modus führt das Menü immer zur SC-Lobby */
@@ -7826,7 +7830,7 @@ function scmHostGo(){
   const L=SCR_LVL[SCM.lvl],ai=[];
   for(let i=0;i<SCM.opp;i++){const j=(Math.random()-.5)*.05;ai.push({name:SCR_CARS[i][0],col:SCR_CARS[i][1],c:L.c+j,vm:SC_VTOP*(L.v+j*.5),lane:(Math.random()-.5)*HALF*.5,react:.1+Math.random()*.35})}
   const grid=[...NET.players.map(p=>p.id),...ai.map((_,i)=>'ai'+i)];for(let i=grid.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[grid[i],grid[j]]=[grid[j],grid[i]]}
-  const t=TRACKS[SCM.track],d={t:'scgo',trk:SCM.track<TRK_BASE?SCM.track:-1,def:SCM.track>=TRK_BASE?{name:t.name,km:t.km,w:t.w,street:t.street,sm:1,sc:1.8,pts:t.pts}:null,laps:SCM.laps,as:SCM.as,ai,grid,pl:NET.players.map(p=>({id:p.id,name:p.name,col:p.col,car:SCM.car==='own'?(p.id===NET.myId||p.id==='host'?carLook7():p.car||null):null})),cars:SCM.car==='own'?'own':'sc'};
+  const t=TRACKS[SCM.track],d={t:'scgo',trk:SCM.track<TRK_BASE?SCM.track:-1,def:SCM.track>=TRK_BASE?{name:t.name,km:t.km,w:t.w,street:t.street,sm:1,sc:1.8,pts:t.pts}:null,laps:SCM.laps,as:SCM.as,ai,grid,pl:NET.players.map(p=>({id:p.id,name:p.name,col:p.col,car:SCM.car==='own'?(p.id===NET.myId||p.id==='host'?carLook7():p.car||null):null})),cars:SCM.car==='own'?'own':'sc',perf:SCM.car==='own'&&SCM.perf==='real'?'real':'same'};
   netAll(d);scmGo(d);lobPub(true);
 }
 function scmGo(d){
@@ -13644,6 +13648,39 @@ TOP7.f1={L:19,W:6.2,open:1};
    ${wheel(92,24)}${wheel(318,27)}</g>${liv===4||liv===5?`<text x="262" y="108" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="15" fill="#fff">${L.num==null?1:L.num}</text>`:''}
    </svg>`}}
 Object.assign(EN,{'Formel UI-01':'Formula UI-01'});
+/* =====================================================================
+   UNDER INVESTIGATION 58.7 – Online-Rennen mit eigenen Autos:
+   Schalter „Alle gleich schnell / Echte Werte“, jeder wählt in der Lobby eines seiner Autos
+   ===================================================================== */
+const MPCK='rc_mpcar';
+const mpSel=()=>{try{return localStorage.getItem(MPCK)||''}catch(_){return ''}};
+function mpOwn(){try{if(typeof K==='undefined'||!K)kLoad()}catch(_){}try{return K&&K.car?kGar6().own:[]}catch(_){return []}}
+function mpCar(){const L=mpOwn(),id=mpSel();return L.find(o=>o.id===id)||L[(K&&K.car&&kGar6().cur)||0]||null}
+/* Aussehen und Werte kommen vom gewählten Auto */
+{const f=carLook7;carLook7=function(){const L=mpOwn(),i=L.findIndex(o=>o.id===mpSel());if(i<0)return f.apply(this,arguments);const C=kGar6(),old=C.cur;C.cur=i;try{return f.apply(this,arguments)}finally{C.cur=old}}}
+const mpVmax=o=>Math.round(kmh(SC_VTOP*sp5(kCarStat(o)).v));
+/* Autowahl in der Lobby */
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl');if(!p||p.classList.contains('hide'))return r;
+  const own=NET.role==='host'?SCM.car==='own':!!(SCM.view&&SCM.view.car==='own'),real=NET.role==='host'?SCM.perf==='real':!!(SCM.view&&SCM.view.perf==='real');const old=p.querySelector('.mp7');if(old)old.remove();if(!own)return r;
+  const L=mpOwn(),cur=mpCar();
+  const body=L.length?`<div class="mp7L">${L.map(o=>`<button class="mp7C ${cur&&o.id===cur.id?'on':''}" data-mp7="${esc(o.id)}">${car6SVG(kSpec6(o.id).b,kLook6(o),o.up)}<b>${esc(kCar0(o.id)[1])}</b><span>${real?`${mpVmax(o)} km/h`:tl('gleich schnell')}</span></button>`).join('')}</div>`
+    :`<p class="mut sm">${tl('Du hast noch keine eigenen Autos in deiner Karriere-Garage. Du fährst mit dem Standardauto.')}</p>`;
+  p.insertAdjacentHTML('beforeend',`<div class="mp7"><div class="mp7H"><b>${tl('DEIN AUTO')}</b><span>${tl(real?'Echte Werte: Tempo, Beschleunigung, Grip und Bremsen kommen von deinem Auto inklusive Tuning.':'Alle gleich schnell: nur das Aussehen kommt aus deiner Garage.')}</span></div>${body}</div>`)}catch(e){console.error(e)}return r}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-mp7]');if(!q)return;e.preventDefault();e.stopPropagation();try{localStorage.setItem(MPCK,q.dataset.mp7)}catch(_){}
+  if(NET.role==='client')try{netSend({t:'look7',car:carLook7()})}catch(_){}sclRender()},true);
+{const hh=hostMsg;hostMsg=function(conn,d){if(d&&d.t==='look7'){const p=conn&&conn.pid&&NET.players.find(x=>x.id===conn.pid);if(p)p.car=car7San(d.car);return}return hh.apply(this,arguments)}}
+/* Rennstart: KI bekommt passende Autos, jeder fährt mit den Werten seines Autos */
+{const sg=scmGo;scmGo=function(d){const real=d&&d.cars==='own'&&d.perf==='real',host=NET.role==='host'||(d&&d.solo);
+  if(real&&host&&Array.isArray(d.ai)){const me=mpCar(),i0=me?KCARS.findIndex(c=>c[0]===me.id):2,Lv=SCR_LVL[SCM.lvl]||SCR_LVL.mid;
+    d.ai.forEach((a,i)=>{const m=KCARS[clamp(i0+[-1,0,1,-2,2,0,1][i%7],0,KCARS.length-1)],sm=sp5(m[4]);a.vm=SC_VTOP*sm.v*Lv.v;a.am=sm.a;a.c=Lv.c*Math.sqrt(sm.g);a.mdl=m[0]})}
+  const r=sg.apply(this,arguments);
+  try{if(real&&G&&G.scRace&&G.scCar){const o=mpCar();G.scCar.s=o?sp5(kCarStat(o)):{a:1,v:1,b:1,g:1};G.scCar.mdl=o&&o.id;
+    (d.ai||[]).forEach((a,i)=>{const op=G.scRace.opp.find(x=>x.id==='ai'+i);if(op&&a.mdl){op.body=kSpec6(a.mdl).b;op.S=null}});
+    addLog('RENNEN',tl('Echte Werte: Jedes Auto fährt so schnell, wie es in der Garage eingestellt ist.'),'good')}}catch(e){console.error(e)}return r}}
+Object.assign(EN,{'LEISTUNG':'PERFORMANCE','Alle gleich schnell':'All equally fast','Echte Werte':'Real stats','Leistung':'Performance','DEIN AUTO':'YOUR CAR','gleich schnell':'equal speed',
+  'Du hast noch keine eigenen Autos in deiner Karriere-Garage. Du fährst mit dem Standardauto.':'You have no cars in your career garage yet. You will drive the standard car.',
+  'Echte Werte: Tempo, Beschleunigung, Grip und Bremsen kommen von deinem Auto inklusive Tuning.':'Real stats: speed, acceleration, grip and brakes come from your car including tuning.',
+  'Alle gleich schnell: nur das Aussehen kommt aus deiner Garage.':'All equally fast: only the look comes from your garage.','Echte Werte: Jedes Auto fährt so schnell, wie es in der Garage eingestellt ist.':'Real stats: every car is as fast as it is set up in the garage.'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
