@@ -6055,7 +6055,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.5';
+const GAMEVER='58.6';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -9840,10 +9840,10 @@ const AR5=[['duel','Duell','Einer gegen einen',1,2],['sprint','Sprint','Fünf Ge
 const CLUB5=['Parkplatz','Vorstadt','Landstraße','Hafen','Bergpass','Innenstadt','Nordring','Legenden'];
 const sp5=s=>({a:s.a*1.22,v:s.v*1.2,b:s.b*1.15,g:s.g*1.12});
 function kDrive(o,tr,mode){const c=kCar0(o.id),s=kCarStat(o),M=AR5.find(x=>x[0]===mode),club=mode==='club',n=club?5:M[3],laps=club?3:M[4],rk=kGar().rk||0,as={strong:.95,light:.985,none:1.01}[SETS.scAssist||'light']||.985,sk=as+(club?rk*.011-.02:0);
-  if(NET.role)netLeave();const me=sp5(s),models=KCARS.map((k,i)=>[i,Math.abs(k[3]-c[3])]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>KCARS[x[0]]),ai=[];
-  for(let i=0;i<n;i++){const f=.985+Math.random()*.03,k=sk+(Math.random()-.5)*.05;ai.push({name:kName().split(' ')[0],col:kPick(KCOL8),c:k*Math.sqrt(me.g),vm:SC_VTOP*me.v*f*(.975+k*.04),am:me.a*f*1.03,lane:(Math.random()-.5)*30,react:.06+Math.random()*.16,b5:kPick(models)[5]})}
+  if(NET.role)netLeave();const me=sp5(s),models=club?KCARS.slice(clamp(rk*2,0,KCARS.length-3),clamp(rk*2,0,KCARS.length-3)+3):KCARS.map((k,i)=>[i,Math.abs(k[3]-c[3])]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>KCARS[x[0]]),ai=[];
+  for(let i=0;i<n;i++){const f=.985+Math.random()*.03,k=sk+(Math.random()-.5)*.05;const m=models[i%models.length],sm=sp5(m[4]);ai.push({name:kName().split(' ')[0],col:kPick(KCOL8),c:k*Math.sqrt(sm.g),vm:SC_VTOP*sm.v*f*(.975+k*.04),am:sm.a*f*1.03,lane:(Math.random()-.5)*30,react:.06+Math.random()*.16,b5:m[5],body:(m[6]||{}).b,car:m[1]})}
   NET.myId='host';kHide();scmGo({t:'scgo',solo:true,trk:tr,def:null,laps,ai,grid:kShuf(['host',...ai.map((_,i)=>'ai'+i)]),pl:[{id:'host',name:K.name,col:o.col}]});if(!G)return;
-  G.scCar={s:me,col:o.col,id:o.id,b5:c[5]};G.kSim={n,lvl:'mid',mode,car:o.id,tr};G.scRace.opp.forEach((x,i)=>{const a=ai.find(q=>q.name===x.name);x.b5=a?a.b5:'g'});document.body.classList.add('car5');
+  G.scCar={s:me,col:o.col,id:o.id,b5:c[5]};G.kSim={n,lvl:'mid',mode,car:o.id,tr};G.scRace.opp.forEach((x,i)=>{const a=ai.find(q=>q.name===x.name);x.b5=a?a.b5:'g';x.body=a&&a.body;x.carN=a&&a.car});document.body.classList.add('car5');
   addLog('RENNEN',`${tl(club?'Clubrennen':M[1])} · ${c[1]}`,'good')}
 /* Auto von oben, je nach Bauform */
 function top5(x,y,a,col,b){const L={s:13,u:16,c:17,g:16,e:16,r:17}[b]||16,W={s:6,u:7.400,c:6.600,g:6.600,e:6.800,r:7}[b]||6.600;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.roundRect(-L+2,-W+2,L*2,W*2,5);ctx.fill();ctx.fillStyle='#0b0b0c';for(const wx of [-L*.62,L*.62])for(const wy of [-W-.6,W-1.800]){ctx.beginPath();ctx.roundRect(wx-3.200,wy,6.400,2.600,1);ctx.fill()}
@@ -13578,7 +13578,7 @@ top5=function(x,y,a,col,b,lv,S){const s=S||Object.assign({body:TOP7[b]?b:(TOP7B[
 /* Eigenes Auto im Rennen: komplettes Garagen-Aussehen */
 {const dr=drawRoadCar;drawRoadCar=function(x,y,a){const c=G&&G.scCar;if(c&&!c.S){try{if(c.id&&K&&K.car){const o=kGar6().own.find(q=>q.id===c.id);if(o)c.S=car7FromOwn(o)}}catch(_){}if(!c.S&&c.look)c.S=c.look}
   if(!c)return dr.apply(this,arguments);const z=G.cam.z||1;
-  for(const o of G.scRace?G.scRace.opp:[]){const p=posAt(o.dist,o.d);if(!o.S)o.S=o.look||{body:TOP7B[o.b5]||o.b5||'coupe',col:o.col,c2:o.lv&&o.lv.c2,liv:o.lv?o.lv.liv:[0,1,2,3][(o.name||'').length%4],num:o.lv&&o.lv.num,fin:o.lv?o.lv.fin:[0,1,3][(o.name||'').length%3],wing:o.lv&&o.lv.wing,tint:1};
+  for(const o of G.scRace?G.scRace.opp:[]){const p=posAt(o.dist,o.d);if(!o.S)o.S=o.look||{body:(o.body&&TOP7[o.body]?o.body:TOP7B[o.b5])||'coupe',col:o.col,c2:o.lv&&o.lv.c2,liv:o.lv?o.lv.liv:[0,1,2,3][(o.name||'').length%4],num:o.lv&&o.lv.num,fin:o.lv?o.lv.fin:[0,1,3][(o.name||'').length%3],wing:o.lv&&o.lv.wing,tint:1};
     o.S.brk=o.v!=null&&o.pv!=null&&o.v<o.pv-.5;o.pv=o.v;car7Top(ctx,p.x,p.y,p.a+(o.yaw||0),o.S);drawLabel(o.name,p.x,p.y-20,z,o.col,true)}
   const S=c.S||{body:TOP7B[c.b5]||'coupe',col:c.col};S.brk=!!(G.sc&&G.sc.pv!=null&&G.sc.v<G.sc.pv-.4);if(G.sc)G.sc.pv=G.sc.v;
   ctx.save();ctx.strokeStyle='rgba(255,211,77,.9)';ctx.lineWidth=Math.max(2,2.4/z);ctx.beginPath();ctx.arc(x,y,24,0,TAU);ctx.stroke();ctx.restore();
@@ -13589,6 +13589,61 @@ top5=function(x,y,a,col,b,lv,S){const s=S||Object.assign({body:TOP7[b]?b:(TOP7B[
   r.full={body:TOP7[f.body]?f.body:'coupe',col:col.test(f.col)?f.col:r.col,c2:col.test(f.c2)?f.c2:'#ffffff',fin:clamp(f.fin|0,0,4),liv:clamp(f.liv|0,0,5),num:clamp(f.num|0,0,99),rim:col.test(f.rim)?f.rim:'#c9d1da',tint:clamp(f.tint|0,0,3),wing:!!f.wing}}return r}}
 {const sg=scmGo;scmGo=function(d){const r=sg.apply(this,arguments);try{if(G&&G.scRace&&d&&d.cars==='own'){const me=carLook7();if(G.scCar&&me&&me.full)G.scCar.S=me.full;
   G.scRace.opp.forEach(o=>{const p=(d.pl||[]).find(x=>x.id===o.id),c=p&&car7San(p.car);if(c&&c.full){o.S=Object.assign({},c.full);if(o.S.col.toLowerCase()===String(G.scCar&&G.scCar.S&&G.scCar.S.col).toLowerCase())o.S.col=o.col}})}}catch(_){}return r}}
+/* =====================================================================
+   UNDER INVESTIGATION 58.6 – Deutlichere Unterschiede zwischen den Autos, stärkeres Tuning,
+   eigenes F1-Auto als Spitzenmodell
+   ===================================================================== */
+/* Werte spreizen: kleine Autos klar langsamer */
+{const S={wiesel:{a:.58,v:.64,b:.7,g:.78},nomade:{a:.7,v:.74,b:.76,g:.82},kobold:{a:.86,v:.84,b:.9,g:.96},klas:{a:.9,v:.9,b:.74,g:.82}};
+  KCARS.forEach(c=>{if(S[c[0]])c[4]=S[c[0]]})}
+/* eigenes F1-Auto */
+if(!KCARS.some(c=>c[0]==='formel'))KCARS.push(['formel','Formel UI-01','Dein eigener Formel-1-Bolide. Nichts auf dieser Liste kommt auch nur in die Nähe.',2500000,{a:2.05,v:1.95,b:1.95,g:1.9},'f',{b:'f1',hp:1050,kg:800,vm:360,t:2.1}]);
+/* Tuning wirkt stärker auf Tempo und Beschleunigung */
+Object.assign(KUPG.m[2],{a:.065,v:.05});Object.assign(KUPG.g[2],{a:.045,v:.022});Object.assign(KUPG.l[2],{a:.04,g:.015,b:.025});Object.assign(KUPG.a[2],{g:.04,v:.006});
+TOP7B.f='f1';
+/* ---------- F1-Auto von oben ---------- */
+TOP7.f1={L:19,W:6.2,open:1};
+{const ct=car7Top;car7Top=function(g,x,y,a,S){if(S.body!=='f1')return ct.apply(this,arguments);const col=S.col||'#e10600',c2=S.c2||'#ffffff',liv=S.liv|0,sh=top7Shade;
+  g.save();g.translate(x,y);g.rotate(a);
+  g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(.8,1,16.5,4.2,0,0,TAU);g.fill();
+  /* Räder frei stehend */
+  for(const [wx,wy,ww] of [[11,6.6,5.2],[-11,6.9,6.4]])for(const sy of [-1,1]){g.fillStyle='#0b0b0c';g.beginPath();g.roundRect(wx-ww/2,sy*wy-1.9,ww,3.8,1.2);g.fill();g.fillStyle=S.rim||'#c9d1da';g.fillRect(wx-ww*.3,sy*wy+(sy>0?.5:-1.3),ww*.6,.8)}
+  /* Radaufhängung */
+  g.strokeStyle='#1b1f26';g.lineWidth=.6;for(const [wx,wy] of [[11,6.6],[-11,6.9]])for(const sy of [-1,1]){g.beginPath();g.moveTo(wx-1.5,sy*1.6);g.lineTo(wx,sy*(wy-1.8));g.moveTo(wx+1.5,sy*1.4);g.lineTo(wx,sy*(wy-1.8));g.stroke()}
+  /* Frontflügel */
+  g.fillStyle=liv?c2:'#14181f';g.beginPath();g.roundRect(17,-6.8,2.4,13.6,.8);g.fill();g.fillStyle=col;g.fillRect(16.4,-6.9,.9,1.6);g.fillRect(16.4,5.3,.9,1.6);
+  /* Chassis: Nase, Seitenkästen, Motorabdeckung */
+  const gr=g.createLinearGradient(0,-5,0,5);gr.addColorStop(0,sh(col,-.3));gr.addColorStop(.5,sh(col,.25));gr.addColorStop(1,sh(col,-.3));g.fillStyle=gr;
+  g.beginPath();g.moveTo(18,-.9);g.quadraticCurveTo(19,0,18,.9);g.lineTo(6,1.6);g.lineTo(3,4.6);g.quadraticCurveTo(-4,5.2,-9,3.2);g.lineTo(-15,1.6);g.lineTo(-15,-1.6);g.lineTo(-9,-3.2);g.quadraticCurveTo(-4,-5.2,3,-4.6);g.lineTo(6,-1.6);g.closePath();g.fill();
+  g.lineWidth=.4;g.strokeStyle='rgba(0,0,0,.6)';g.stroke();
+  /* Design */
+  g.fillStyle=c2;if(liv===1||liv===5){g.beginPath();g.moveTo(5,-1.4);g.lineTo(-8,-3);g.lineTo(-8,-2.2);g.lineTo(5,-.8);g.closePath();g.moveTo(5,1.4);g.lineTo(-8,3);g.lineTo(-8,2.2);g.lineTo(5,.8);g.closePath();g.fill()}
+  if(liv===2){g.fillRect(-14,-.45,32,.9)}if(liv===3){g.fillStyle=c2;g.beginPath();g.moveTo(3,-4.6);g.quadraticCurveTo(-4,-5.2,-9,-3.2);g.lineTo(-9,3.2);g.quadraticCurveTo(-4,5.2,3,4.6);g.lineTo(1,0);g.closePath();g.globalAlpha=.85;g.fill();g.globalAlpha=1}
+  /* Cockpit mit Halo und Helm */
+  g.fillStyle='#0d1118';g.beginPath();g.ellipse(1.2,0,3,1.5,0,0,TAU);g.fill();g.fillStyle=liv?c2:'#f2f4f7';g.beginPath();g.arc(.6,0,1,0,TAU);g.fill();
+  g.strokeStyle='#22272f';g.lineWidth=.55;g.beginPath();g.moveTo(3.6,0);g.lineTo(2.6,0);g.moveTo(2.6,0);g.quadraticCurveTo(1,-2,-1.2,-1.6);g.moveTo(2.6,0);g.quadraticCurveTo(1,2,-1.2,1.6);g.stroke();
+  /* Airbox und Finne */
+  g.fillStyle=sh(col,-.4);g.fillRect(-4.5,-.6,3.2,1.2);g.fillRect(-13,-.25,8,.5);
+  /* Startnummer auf der Nase */
+  if(liv===4||liv===5){g.fillStyle='#fff';g.font='900 2.4px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(S.num==null?1:S.num),11,0)}
+  /* Heckflügel und Regenlicht */
+  g.fillStyle=liv===3||liv===5?c2:'#14181f';g.beginPath();g.roundRect(-18.6,-5.6,3.2,11.2,.6);g.fill();g.fillStyle='#0b0d11';g.fillRect(-18.8,-5.9,3.6,.9);g.fillRect(-18.8,5,3.6,.9);
+  g.fillStyle=S.brk?'#ff2a1f':'#7a1410';g.fillRect(-16.2,-.5,.9,1);
+  g.restore()}}
+/* ---------- F1-Auto von der Seite (Garage) ---------- */
+{const cs=car6SVG;car6SVG=function(b,L,up,o){if(b!=='f1')return cs.apply(this,arguments);L=L||{};o=o||{};const col=L.col||'#e10600',c2=L.c2||'#ffffff',liv=L.liv|0,rim=L.rim||'#c9d1da',id='f1'+Math.random().toString(36).slice(2,7);
+  const wheel=(x,r)=>`<g><circle cx="${x}" cy="${120-r+18}" r="${r}" fill="#0b0b0c"/><circle cx="${x}" cy="${120-r+18}" r="${r*.58}" fill="#1b1f26"/><circle cx="${x}" cy="${120-r+18}" r="${r*.5}" fill="none" stroke="${rim}" stroke-width="${r*.16}"/><circle cx="${x}" cy="${120-r+18}" r="${r*.12}" fill="${rim}"/></g>`;
+  return `<svg viewBox="0 0 400 150" class="car6 ${o.cls||''}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+   <ellipse cx="200" cy="139" rx="170" ry="7" fill="#000" opacity=".28"/><g transform="translate(400,0) scale(-1,1)">
+   <path d="M18 118 L52 116 L60 108 L62 118 Z" fill="${liv?c2:'#14181f'}"/>
+   <path d="M44 112 Q70 104 120 100 L170 92 Q190 72 215 70 L238 70 Q250 60 262 62 L270 82 L330 86 L352 92 L352 112 L300 118 L60 118 Q46 118 44 112 Z" fill="${col}"/>
+   <path d="M44 112 Q70 104 120 100 L170 92 Q190 72 215 70 L238 70 Q250 60 262 62 L270 82 L330 86 L352 92 L352 112 L300 118 L60 118 Q46 118 44 112 Z" fill="url(#g${id})"/>
+   ${liv===1||liv===5?`<path d="M120 104 L300 96 L300 102 L120 110 Z" fill="${c2}"/>`:''}${liv===2?`<path d="M60 112 L350 104 L350 108 L60 116 Z" fill="${c2}"/>`:''}${liv===3?`<path d="M215 70 L238 70 Q250 60 262 62 L270 82 L330 86 L352 92 L352 112 L250 112 Z" fill="${c2}" opacity=".9"/>`:''}
+   <path d="M186 84 Q200 64 228 66" fill="none" stroke="#1b1f26" stroke-width="5" stroke-linecap="round"/><circle cx="206" cy="76" r="9" fill="${liv?c2:'#f2f4f7'}"/><rect x="198" y="74" width="12" height="4" rx="2" fill="#0d1622"/>
+   <path d="M330 52 L372 50 L374 60 L332 62 Z" fill="${liv===3||liv===5?c2:'#14181f'}"/><path d="M350 60 L352 92" stroke="#14181f" stroke-width="5"/>
+   ${wheel(92,24)}${wheel(318,27)}</g>${liv===4||liv===5?`<text x="262" y="108" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="15" fill="#fff">${L.num==null?1:L.num}</text>`:''}
+   </svg>`}}
+Object.assign(EN,{'Formel UI-01':'Formula UI-01'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
