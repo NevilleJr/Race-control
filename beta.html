@@ -1449,6 +1449,9 @@ body.noTacho #scHud .tch{display:none}
 .hRl.big>.hI{display:none}.hRl.big{padding:12px 18px}.hRl.big .hT{font-size:13px;letter-spacing:.16em;color:#ff8a80}.rlBd{gap:14px}.rlBd b{font-size:clamp(30px,3vw,46px)}
 .hRl.big>div:not(.rlBig){display:none}.hRl.big{gap:4px}.rlBig{display:flex;flex-direction:column;gap:4px}.rlBig small b{color:#ff5a4f;letter-spacing:.12em;font-weight:800}
 .tp9 header h3{color:#fff}
+.xlBox{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.xlBox b{font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#9fb0c3}
+.xlBox ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}.xlBox li{display:flex;gap:8px;align-items:center;font-size:13px}.xlBox li i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+.xlBox li.ok i{background:rgba(47,210,122,.2);color:#2fd27a}.xlBox li.no i{background:rgba(255,90,79,.2);color:#ff5a4f}.xlBox li.no{color:#ffb3ad}.xlBox small{color:#7b8794;font-size:11px}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -6052,7 +6055,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.3';
+const GAMEVER='58.4';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -13458,6 +13461,43 @@ Object.assign(EN,{'Tippspiel':'Prediction game','TIPPSPIEL':'PREDICTIONS','Punkt
   'Abgabe bis zum Start':'Open until the start','Tipps geschlossen – Auswertung nach dem Rennen':'Picks closed – scored after the race','Tipp gespeichert':'Pick saved','Noch kein Tipp abgegeben':'No picks yet','Wird automatisch gespeichert und mit deinem Konto synchronisiert.':'Saved automatically and synced with your account.',
   'Richtiger Fahrer auf dem Podium, aber andere Position: 3 Punkte':'Right driver on the podium, wrong position: 3 points','ausgewertet':'scored','Rennen':'races','SAISON':'SEASON','Alle Rennen der vergangenen Saison als Wiederholung.':'All races of last season as replays.','Zur aktuellen Saison':'To current season',
   'Tage':'days','Std':'hrs','Min':'min','Sek':'sec','LÄUFT':'LIVE','BEENDET':'FINISHED','Tipp offen – jetzt tippen':'Pick open – predict now','Tipp abgegeben':'Pick submitted','NÄCHSTES RENNEN':'NEXT RACE'});
+/* =====================================================================
+   UNDER INVESTIGATION 58.4 – Schutz gegen Geld-Farmen mit Zweitkonten
+   Server (Firestore xlim/{uid}): Senden erst 3 Tage nach der ersten Anmeldung, höchstens
+   20.000 € pro Woche und Konto. Spiel: zusätzlich mind. 5 gefahrene Rennen in der Karriere.
+   ===================================================================== */
+const XL={d:null,at:0,busy:false},XL_CAP=20000,XL_AGE=3*864e5,XL_RACES=5;
+const xlWk=()=>Math.floor(Date.now()/604800000);
+const xlMs=v=>v&&typeof v.toMillis==='function'?v.toMillis():+v||0;
+async function xlLoad(force){const A=acc42(),me=xfMe&&xfMe();if(!A||!me||XL.busy)return XL.d;if(XL.d&&!force&&Date.now()-XL.at<60000)return XL.d;XL.busy=true;
+  try{const R=A.db.collection('xlim').doc(me),d=await R.get();if(d.exists)XL.d=d.data();else{await R.set({c:fsTs(),w:xlWk(),s:0});const e=await R.get();XL.d=e.exists?e.data():null}XL.at=Date.now()}catch(_){}finally{XL.busy=false}return XL.d}
+setInterval(()=>{const a=window.RCACC;if(a&&a.ready&&a.user&&!XL.d)xlLoad()},5000);
+function xlState(){const D=XL.d,now=Date.now(),races=(typeof K!=='undefined'&&K&&K.st&&K.st.races)||0;
+  const age=D?xlMs(D.c):0,ready=D?age+XL_AGE:0,used=D&&D.w===xlWk()?(+D.s||0):0;
+  return {ok:!!D&&now>=ready&&races>=XL_RACES,ageOk:!!D&&now>=ready,ready,races,left:Math.max(0,XL_CAP-used),used}}
+xfSend=async function(){const A=acc42(),me=xfMe();if(!A||!me||!K||XF.busy)return;const amt=Math.floor(+String(XF.amt).replace(/[^\d]/g,'')),n=clean(String(XF.n||'').trim(),60),to=String(XF.to||'').trim();XF.err='';
+  const tst=tstMe(),toT=!!TST.n[to.toLowerCase()];
+  if(!to){XF.err='Bitte einen Empfänger wählen.';return xfPaint()}if(!(amt>0)){XF.err='Bitte einen Betrag eingeben.';return xfPaint()}if(amt>Math.floor(K.money)){XF.err='So viel Geld hast du nicht auf dem Konto.';return xfPaint()}
+  if(tst&&!toT){XF.err='Testkonten können kein Geld an andere Spieler senden.';return xfPaint()}
+  if(!tst){await xlLoad(true);const S=xlState();
+    if(!XL.d){XF.err='Das Überweisungskonto konnte nicht geladen werden. Versuch es gleich noch einmal.';return xfPaint()}
+    if(S.races<XL_RACES){XF.err=`Überweisungen gibt es erst ab ${XL_RACES} gefahrenen Rennen in dieser Karriere (bisher ${S.races}).`;return xfPaint()}
+    if(!S.ageOk){XF.err=`Neue Konten können erst nach 3 Tagen Geld senden – ab ${new Date(S.ready).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.`;return xfPaint()}
+    if(amt>S.left){XF.err=S.left?`Diese Woche kannst du noch höchstens ${kEur(S.left)} überweisen (Limit ${kEur(XL_CAP)} pro Woche).`:`Dein Wochenlimit von ${kEur(XL_CAP)} ist ausgeschöpft.`;return xfPaint()}}
+  if(n&&typeof modCheck==='function'&&modCheck(n)){XF.err='Dieser Verwendungszweck ist nicht erlaubt.';return xfPaint()}
+  XF.busy=true;xfPaint();try{let uid=to,tn=soName(to);if(!SO.fr||!SO.fr[to]){const d=await A.db.collection('usernames').doc(to.toLowerCase()).get();if(!d.exists){XF.err='Diesen Spieler gibt es nicht.';return}uid=d.data().uid;tn=d.data().name||to}
+    if(uid===me){XF.err='Du kannst dir nicht selbst Geld überweisen.';return}
+    const b=A.db.batch(),X=A.db.collection('xfer').doc();b.set(X,{from:me,fn:nm16(K.name||A.name),to:uid,tn:nm16(tn),amt,n,at:fsTs()});
+    if(!tst){const D=XL.d,w=xlWk(),s=(D.w===w?(+D.s||0):0)+amt;b.update(A.db.collection('xlim').doc(me),{w,s});await b.commit();XL.d=Object.assign({},D,{w,s});XL.at=Date.now()}else await b.commit();
+    K.money-=amt;K.xfL=K.xfL||[];K.xfL.unshift({t:'out',w:nm16(tn),amt,n,at:Date.now()});K.xfL=K.xfL.slice(0,30);kSave();
+    kMail('Bank','Überweisung ausgeführt',`Du hast ${nm16(tn)} ${kEur(amt)} überwiesen. Gebühren: keine.`);kToast(`${kEur(amt)} an ${nm16(tn)} überwiesen`,'g');XF.amt='';XF.n=''}
+  catch(e){XF.err=e&&e.code==='permission-denied'?'Der Server hat die Überweisung abgelehnt (Limit oder Kontoalter).':'Die Überweisung hat nicht geklappt.'}finally{XF.busy=false;try{kRender()}catch(_){}xfPaint()}};
+/* Hinweis im Überweisen-Reiter */
+{const xh=xfHTML;xfHTML=function(){const h=xh.apply(this,arguments);if(!acc42()||tstMe())return h;if(!XL.d&&!XL.tried){XL.tried=1;xlLoad().then(d=>{if(d)try{kRender()}catch(_){}})}const S=xlState();
+  const row=(ok,t)=>`<li class="${ok?'ok':'no'}"><i>${ok?'✓':'✕'}</i>${t}</li>`;
+  const box=`<div class="xlBox"><b>${tl('Regeln für Überweisungen')}</b><ul>${row(S.races>=XL_RACES,`${XL_RACES} ${tl('gefahrene Rennen in dieser Karriere')} (${Math.min(S.races,XL_RACES)}/${XL_RACES})`)}${row(S.ageOk,S.ageOk?tl('Konto ist mindestens 3 Tage alt'):`${tl('Konto ist mindestens 3 Tage alt')} – ${tl('ab')} ${S.ready?new Date(S.ready).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}):'…'}`)}${row(S.left>0,`${tl('Noch')} ${kEur(S.left)} ${tl('von')} ${kEur(XL_CAP)} ${tl('diese Woche')}`)}</ul><small>${tl('Schutz gegen Geld-Farmen mit Zweitkonten. Das Limit wird auf dem Server geprüft.')}</small></div>`;
+  return h+box}}
+Object.assign(EN,{'Regeln für Überweisungen':'Transfer rules','gefahrene Rennen in dieser Karriere':'races driven in this career','Konto ist mindestens 3 Tage alt':'Account is at least 3 days old','ab':'from','Noch':'Still','von':'of','diese Woche':'this week','Schutz gegen Geld-Farmen mit Zweitkonten. Das Limit wird auf dem Server geprüft.':'Protection against money farming with second accounts. The limit is checked on the server.'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
