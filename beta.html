@@ -1456,6 +1456,18 @@ body.noTacho #scHud .tch{display:none}
 .mp7{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}.mp7H{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.mp7H b{font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#ffd34d}.mp7H span{font-size:12px;color:#9fb0c3}
 .mp7L{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.mp7C{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#111a28;color:inherit;font:inherit;cursor:pointer}
 .mp7C svg{width:100%;height:auto}.mp7C b{font-size:13px}.mp7C span{font-size:11px;color:#9fb0c3}.mp7C.on{border-color:#ffd34d;box-shadow:0 0 0 1px #ffd34d inset;background:#1a2230}.mp7C:hover{border-color:rgba(255,255,255,.3)}
+/* Abstimmung nächstes Update */
+.pv9{margin:0 0 18px;padding:18px 20px;border-radius:20px;background:linear-gradient(180deg,#111a29,#0b121d);border:1px solid rgba(255,255,255,.08)}
+.pv9 header small{font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#ffd34d}.pv9 header h3{margin:2px 0 4px;font:800 26px "Barlow Condensed",sans-serif;color:#fff}.pv9 header span{font-size:13px;color:#9fb0c3}
+.pvG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 10px}
+.pvC{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#0e1520;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:transform .2s,border-color .2s,opacity .2s}
+.pvC:hover{transform:translateY(-2px);border-color:var(--c)}.pvC.me{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 8px 30px color-mix(in srgb,var(--c) 25%,transparent)}.pvC.dim{opacity:.72}
+.pvI{position:relative;aspect-ratio:200/140;background:#0b1018}.pvI svg{display:block;width:100%;height:100%}.pvLead{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:20px;background:var(--c);color:#06101a;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.12em;font-style:normal}
+.pvT{padding:12px 14px 6px;flex:1}.pvT b{display:block;font:800 19px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#fff}.pvT p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#b9c7d6}
+.pvR{padding:6px 14px 10px}.pvBar{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.pvBar u{display:block;height:100%;background:var(--c);transition:width .6s}.pvR span{display:block;margin-top:5px;font-size:12px;color:#9fb0c3}.pvR span b{color:#fff}
+.pvBtn{margin:0 14px 14px}.pvMine{margin:0 14px 14px;padding:8px;border-radius:10px;text-align:center;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.pv9 footer{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#7b8794}.pvErr{color:#ff8a80}
+@media (max-width:760px){.pvG{grid-template-columns:1fr}.pvI{aspect-ratio:200/90}}
 /* =====================================================================
    UNDER INVESTIGATION – MOBILE (Hochkant) · Version 2
    Strecke bildschirmfüllend, alles Wichtige als schlanke Einblendung darüber.
@@ -6059,7 +6071,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='58.7';
+const GAMEVER='58.8';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -13681,6 +13693,57 @@ Object.assign(EN,{'LEISTUNG':'PERFORMANCE','Alle gleich schnell':'All equally fa
   'Du hast noch keine eigenen Autos in deiner Karriere-Garage. Du fährst mit dem Standardauto.':'You have no cars in your career garage yet. You will drive the standard car.',
   'Echte Werte: Tempo, Beschleunigung, Grip und Bremsen kommen von deinem Auto inklusive Tuning.':'Real stats: speed, acceleration, grip and brakes come from your car including tuning.',
   'Alle gleich schnell: nur das Aussehen kommt aus deiner Garage.':'All equally fast: only the look comes from your garage.','Echte Werte: Jedes Auto fährt so schnell, wie es in der Garage eingestellt ist.':'Real stats: every car is as fast as it is set up in the garage.'});
+/* =====================================================================
+   UNDER INVESTIGATION 58.8 – Abstimmung über das nächste Update (Feedback-Seite)
+   Wiederverwendbar: für die nächste Runde nur POLL (neue id, neue Optionen) ändern.
+   Firestore: polls/{id} {c0,c1,c2} öffentlich lesbar (nur Zahlen),
+              votes/{id}_{uid} {p,o,at} nur für den Spieler selbst lesbar → keine Namen sichtbar
+   ===================================================================== */
+const PIMG={
+  ego:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="peS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a4a"/><stop offset="1" stop-color="#1d5f8f"/></linearGradient></defs>
+    <rect width="200" height="140" fill="url(#peS)"/><path d="M0 78 L200 78 L200 140 L0 140Z" fill="#253041"/><path d="M84 78 L116 78 L170 140 L30 140Z" fill="#3a4352"/>
+    <path d="M100 80 L100 88 M100 96 L100 106 M100 116 L100 132" stroke="#f4f6f8" stroke-width="2.4"/><path d="M84 78 L30 140 M116 78 L170 140" stroke="#e10600" stroke-width="3" stroke-dasharray="8 6"/>
+    <circle cx="156" cy="40" r="12" fill="#ffd34d" opacity=".9"/><path d="M0 112 Q100 92 200 112 L200 140 L0 140Z" fill="#0d1118"/>
+    <circle cx="100" cy="132" r="30" fill="none" stroke="#1b2230" stroke-width="9"/><path d="M72 126 L128 126" stroke="#1b2230" stroke-width="8"/><circle cx="100" cy="128" r="6" fill="#14c0ff"/>
+    <rect x="22" y="116" width="26" height="10" rx="2" fill="#14c0ff" opacity=".8"/><rect x="152" y="116" width="26" height="10" rx="2" fill="#2fd27a" opacity=".8"/></svg>`,
+  gfx:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1150"/><stop offset=".6" stop-color="#c2410c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+    <rect width="200" height="140" fill="url(#pgS)"/><circle cx="100" cy="82" r="26" fill="#ffd34d"/><path d="M0 86 L40 60 L70 80 L110 50 L150 78 L200 58 L200 140 L0 140Z" fill="#3b1d5c"/>
+    <path d="M0 104 Q60 88 120 100 T200 96 L200 140 L0 140Z" fill="#1c0f33"/><path d="M-10 132 Q70 104 210 118" stroke="#e9edf2" stroke-width="9" fill="none"/><path d="M-10 132 Q70 104 210 118" stroke="#2d3036" stroke-width="6" fill="none"/>
+    <g fill="#fff"><path d="M40 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M160 20 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M128 40 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z"/></g></svg>`,
+  phys:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#14191f"/><path d="M0 0 L200 0 L200 140 L0 140Z" fill="#232a33"/>
+    <path d="M20 128 Q70 120 96 92" stroke="#0b0d10" stroke-width="7" fill="none" opacity=".75"/><path d="M38 136 Q88 126 112 100" stroke="#0b0d10" stroke-width="7" fill="none" opacity=".75"/>
+    <g transform="translate(118 74) rotate(-38)"><rect x="-30" y="-14" width="60" height="28" rx="9" fill="#ff8a3d"/><rect x="-8" y="-11" width="20" height="22" rx="4" fill="#14202e"/><rect x="-26" y="-18" width="12" height="6" rx="2" fill="#0b0b0c"/><rect x="14" y="-18" width="12" height="6" rx="2" fill="#0b0b0c"/><rect x="-26" y="12" width="12" height="6" rx="2" fill="#0b0b0c"/><rect x="14" y="12" width="12" height="6" rx="2" fill="#0b0b0c"/></g>
+    <g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"><path d="M150 46 L178 26"/><path d="M178 26 L168 26 M178 26 L176 36"/><path d="M96 60 L74 40"/><path d="M74 40 L84 41 M74 40 L76 50"/></g>
+    <g fill="#d6dbe1" opacity=".35"><circle cx="70" cy="114" r="10"/><circle cx="56" cy="122" r="7"/><circle cx="84" cy="108" r="6"/></g></svg>`};
+const POLL={id:'u59',q:'Was soll das nächste große Update werden?',end:'Die Abstimmung läuft bis zum nächsten Update. Danach startet eine neue Runde.',o:[
+  {k:'ego',n:'Egoperspektive',d:'Fahr aus dem Cockpit: Lenkrad, Armaturen und die Strecke direkt vor dir.',c:'#14c0ff'},
+  {k:'gfx',n:'Komplettes Grafik-Redesign',d:'Neue Strecken, Licht, Schatten und Effekte – alles von Grund auf schöner.',c:'#b57bff'},
+  {k:'phys',n:'Neue Physik',d:'Gewicht, Reifen und Grip: Autos rutschen, driften und fahren sich realistischer.',c:'#ff8a3d'}]};
+const PV={c:null,mine:null,at:0,busy:false,err:''};
+async function pvLoad(){const A=acc42();if(!A||!A.user)return;try{const d=await A.db.collection('polls').doc(POLL.id).get();PV.c=d.exists?d.data():{c0:0,c1:0,c2:0}}catch(_){}
+  try{const v=await A.db.collection('votes').doc(POLL.id+'_'+A.user.uid).get();PV.mine=v.exists?+v.data().o:null}catch(_){}PV.at=Date.now();pvPaint()}
+async function pvVote(o){const A=acc42();if(!A||!A.user||PV.busy||PV.mine!=null)return;PV.busy=true;PV.err='';pvPaint();
+  try{const P=A.db.collection('polls').doc(POLL.id),V=A.db.collection('votes').doc(POLL.id+'_'+A.user.uid),d=await P.get(),b=A.db.batch();
+    b.set(V,{p:POLL.id,o,at:fsTs()});if(d.exists)b.update(P,{['c'+o]:firebase.firestore.FieldValue.increment(1)});else{const z={c0:0,c1:0,c2:0};z['c'+o]=1;b.set(P,z)}
+    await b.commit();PV.mine=o;try{kToast&&0}catch(_){}}
+  catch(e){PV.err=e&&e.code==='permission-denied'?tl('Die Abstimmung ist auf dem Server noch nicht freigeschaltet oder du hast schon abgestimmt.'):tl('Die Stimme konnte nicht gespeichert werden. Versuch es gleich noch einmal.')}
+  finally{PV.busy=false;await pvLoad()}}
+function pvHTML(){const A=acc42(),c=PV.c||{c0:0,c1:0,c2:0},n=POLL.o.map((_,i)=>+c['c'+i]||0),tot=n.reduce((a,b)=>a+b,0),mx=Math.max(...n),voted=PV.mine!=null;
+  return `<section class="pv9"><header><small>${tl('ABSTIMMUNG')}</small><h3>${tl(POLL.q)}</h3><span>${tl(voted?'Danke! Deine Stimme ist gezählt – hier siehst du den aktuellen Stand.':'Wähle eine von drei Ideen. Das Ergebnis ist für alle sichtbar, Namen nicht.')}</span></header>
+   <div class="pvG">${POLL.o.map((o,i)=>{const p=tot?Math.round(n[i]/tot*100):0,me=PV.mine===i,lead=tot&&n[i]===mx;return `<div class="pvC ${me?'me':''} ${voted&&!me?'dim':''}" style="--c:${o.c}">
+     <div class="pvI">${PIMG[o.k]||''}${lead&&tot?`<em class="pvLead">${tl('VORNE')}</em>`:''}</div><div class="pvT"><b>${tl(o.n)}</b><p>${tl(o.d)}</p></div>
+     <div class="pvR"><div class="pvBar"><u style="width:${p}%"></u></div><span><b>${n[i]}</b> ${tl(n[i]===1?'Stimme':'Stimmen')} · ${p} %</span></div>
+     ${voted?(me?`<div class="pvMine">✓ ${tl('Deine Wahl')}</div>`:''):`<button class="btn primary pvBtn" data-pv="${i}" ${!A||!A.user||PV.busy?'disabled':''}>${tl(A&&A.user?'Dafür stimmen':'Nur mit Konto')}</button>`}</div>`}).join('')}</div>
+   <footer><span>${tot} ${tl(tot===1?'Stimme':'Stimmen')} ${tl('insgesamt')}</span><span>${tl(POLL.end)}</span>${PV.err?`<span class="pvErr">${esc(PV.err)}</span>`:''}</footer></section>`}
+function pvPaint(){const f=$('lFb');if(!f||f.classList.contains('hide'))return;const old=f.querySelector('.pv9'),h=pvHTML();if(old)old.outerHTML=h;else f.insertAdjacentHTML('afterbegin',h)}
+{const fo=fbOpen;fbOpen=function(){const r=fo.apply(this,arguments);pvPaint();pvLoad();return r}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-pv]');if(!q||q.disabled)return;e.preventDefault();e.stopPropagation();pvVote(+q.dataset.pv)},true);
+setInterval(()=>{const f=$('lFb');if(f&&!f.classList.contains('hide')&&Date.now()-PV.at>20000)pvLoad()},5000);
+Object.assign(EN,{'ABSTIMMUNG':'VOTE','Was soll das nächste große Update werden?':'What should the next big update be?','Wähle eine von drei Ideen. Das Ergebnis ist für alle sichtbar, Namen nicht.':'Pick one of three ideas. Results are public, names are not.',
+  'Danke! Deine Stimme ist gezählt – hier siehst du den aktuellen Stand.':'Thanks! Your vote is counted – here is the current standing.','Egoperspektive':'First-person view','Komplettes Grafik-Redesign':'Complete graphics redesign','Neue Physik':'New physics',
+  'Fahr aus dem Cockpit: Lenkrad, Armaturen und die Strecke direkt vor dir.':'Drive from the cockpit: steering wheel, dashboard and the track right in front of you.','Neue Strecken, Licht, Schatten und Effekte – alles von Grund auf schöner.':'New tracks, light, shadows and effects – everything more beautiful from the ground up.',
+  'Gewicht, Reifen und Grip: Autos rutschen, driften und fahren sich realistischer.':'Weight, tyres and grip: cars slide, drift and drive more realistically.','VORNE':'LEADING','Stimme':'vote','Stimmen':'votes','insgesamt':'in total','Deine Wahl':'Your pick','Dafür stimmen':'Vote for this','Nur mit Konto':'Account required',
+  'Die Abstimmung läuft bis zum nächsten Update. Danach startet eine neue Runde.':'Voting runs until the next update. Then a new round starts.'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
