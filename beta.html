@@ -6320,7 +6320,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='63.0';
+const GAMEVER='63.1';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -15724,13 +15724,14 @@ function gpNetCfg(){return Object.assign({laps:10,wx:'random',lvl:'mid',chaos:'n
 function gpNetHost(){const c=gpCfg();sclHost();SCM.gp=true;SCM.opp=7;GPN.cfg={laps:c.laps>25?25:c.laps,wx:c.wx,lvl:c.lvl,chaos:c.chaos,as:c.as,view:c.view};SCM.track=clamp(+c.track||0,0,TRACKS.length-1);SCM.cam=c.view;sclSend();sclRender()}
 {const nr=netReset;netReset=function(){SCM.gp=false;return nr.apply(this,arguments)}}
 {const sv=sclView;sclView=function(){const v=sv.apply(this,arguments);if(SCM.gp)v.gp=gpNetCfg();return v}}
-{const ld=lobDoc;lobDoc=function(){const d=ld.apply(this,arguments);if(SCM.gp&&NET.role==='host'){const c=gpNetCfg();d.k='gp';d.txt=`${(TRACKS[SCM.track]||{}).name||''} · ${c.laps} ${tl('Runden')} · 20 ${tl('Autos')}`.slice(0,120);d.max=Math.min(d.max||5,MAXP)}return d}}
+{const ld=lobDoc;lobDoc=function(){const d=ld.apply(this,arguments);if(SCM.gp&&NET.role==='host'){const c=gpNetCfg();d.k='sc';d.txt=`GRAND PRIX · ${(TRACKS[SCM.track]||{}).name||''} · ${c.laps} ${tl('Runden')} · 20 ${tl('Autos')}`.slice(0,120);d.max=Math.min(d.max||5,MAXP)}return d}}
+const gpIsLob=l=>!!l&&(l.k==='gp'||(l.k==='sc'&&/^GRAND PRIX · /.test(String(l.txt||''))));
 {const lg=lobGo;lobGo=function(l,pw,tok){if(l&&l.k==='gp')l=Object.assign({},l,{k:'sc'});return lg.call(this,l,pw,tok)}}
-function gpLobRow(l){const full=l.pl>=l.max,old=l.v!==String(GAMEVER),nm=modName(String(l.n||'?').slice(0,16),'Spieler'),tx=modCheck(l.txt)?'':String(l.txt||'').slice(0,120);
+function gpLobRow(l){const full=l.pl>=l.max,old=l.v!==String(GAMEVER),nm=modName(String(l.n||'?').slice(0,16),'Spieler'),tx=modCheck(l.txt)?'':String(l.txt||'').replace(/^GRAND PRIX · /,'').slice(0,120);
   return `<div class="lobR gpLob"><span class="gpLobB">GRAND PRIX</span><div class="lobI"><b>${esc(nm)}</b><span>${esc(tx)}</span></div>${l.pw?`<span class="lobT">${tl('Passwort')}</span>`:''}<span class="lobT ${l.st==='race'?'run':''}">${l.st==='race'?tl('Rennen läuft'):tl('In der Lobby')}</span><span class="lobN">${+l.pl||1}/${+l.max||5}</span>
     ${LOB.askOpen===l.id?`<input class="lobPw" type="password" maxlength="24" placeholder="${tl('Passwort')}" autocomplete="off"><button class="btn primary sm" data-lob="pw:${esc(l.id)}">${tl('Beitreten')}</button>`:`<button class="btn primary sm" data-lob="join:${esc(l.id)}" ${full||old||NET.joining?'disabled':''}>${old?tl('Andere Version'):full?tl('Voll'):tl('Beitreten')}</button>`}</div>`}
-{const lr=lobRows;lobRows=function(kind){const A=acc42();if(!A||LOB.err||kind)return lr.apply(this,arguments);const all=LOB.list;let rest;LOB.list=all.filter(l=>l.k!=='gp');try{rest=lr.apply(this,arguments)}finally{LOB.list=all}
-  const gp=all.filter(l=>l.k==='gp'&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
+{const lr=lobRows;lobRows=function(kind){const A=acc42();if(!A||LOB.err||kind)return lr.apply(this,arguments);const all=LOB.list;let rest;LOB.list=all.filter(l=>!gpIsLob(l));try{rest=lr.apply(this,arguments)}finally{LOB.list=all}
+  const gp=all.filter(l=>gpIsLob(l)&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
   return gp.length?`<div class="gpLobs">${gp.map(gpLobRow).join('')}</div>`+rest:rest}}
 {const oo=onlOpen;onlOpen=function(){const r=oo.apply(this,arguments);try{const n=document.querySelector('#lOnl .onNew');if(n&&!n.querySelector('.onGp'))n.insertAdjacentHTML('afterbegin',`<div class="onN onGp" data-gpn="host"><i class="onGpF"></i><span class="onGpL">F1</span><div><b>${tl('GRAND PRIX ONLINE')}</b><i>${tl('20 Autos, Boxenstopps, Wetter – gegen Freunde und KI')}</i></div><em>${tl('GP-Lobby eröffnen')}</em></div>`)}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-gpn],[data-gpno]');if(!q)return;e.preventDefault();e.stopPropagation();
