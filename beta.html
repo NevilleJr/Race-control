@@ -1883,6 +1883,76 @@ a{color:var(--acc)}
 .gpIntro{border-radius:0 10px 0 0!important;border-color:rgba(var(--accR),.4)!important}
 #lHome .hGp .gpArt{top:5%!important;bottom:auto!important;transform:none!important;height:90%!important;width:auto!important;max-width:50%!important;right:16%!important}
 .pv9 h3{letter-spacing:.02em!important;font-style:italic;font-weight:900!important}.pv9 small{color:var(--acc)!important}.pv9,.pvC{border-radius:0 14px 0 0!important}
+/* =========== 62.2 – Startbildschirm passt auf einen Bildschirm =========== */
+@media (min-width:901px) and (min-height:521px){
+ #menu.lst #lHome.hgrid{height:calc(100vh / var(--uz,1) - 86px)!important;min-height:0!important;margin:12px auto!important;gap:10px!important;
+  grid-template-columns:repeat(20,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.18fr) minmax(0,1fr) minmax(0,.6fr) clamp(52px,7.4vh,66px)!important;
+  grid-template-areas:"c c c c c c g g g g g g g g g g o o o o" "c c c c c c r r r r r r e e e e o o o o" "w w w w w w w t t t t t t l l l l l l l" "h h h h u u u u s s s s a a a a f f f f"!important}
+ #hNews~#lHome.hgrid{height:calc(100vh / var(--uz,1) - 162px)!important}
+ #lHome .hm{min-height:0!important}
+ /* Schriftgrößen an Breite UND Höhe gekoppelt, damit nichts abgeschnitten wird */
+ #lHome .hT{font-size:clamp(20px,min(2.3vw,3.6vh),36px)!important;line-height:1.02!important}
+ #lHome .hS{font-size:clamp(11px,min(.95vw,1.7vh),14px)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+ #lHome .hTx{left:18px!important;right:16px!important;bottom:14px!important}
+ #lHome .hTx:before{margin-bottom:6px!important;height:3px!important}
+ /* Karriere */
+ #lHome .hCareer .hT{font-size:clamp(38px,min(4.4vw,7.6vh),78px)!important}
+ #lHome .hCareer .hTx{bottom:clamp(54px,9vh,70px)!important;right:18px!important}
+ #lHome .hCareer .hArt{width:auto!important;height:46%!important;right:5%!important;top:5%!important}
+ #lHome .hSub{font-size:clamp(12px,1.7vh,14.5px)!important;margin-top:4px!important}
+ #lHome .hSub .big{font-size:clamp(18px,2.8vh,26px)!important}
+ #lHome .hSub .mut{max-height:2.6em}
+ #lHome .hGo{left:18px!important;right:16px!important;bottom:14px!important}
+ #lHome .hGo b{font-size:clamp(13px,1.9vh,16px)!important;padding:clamp(6px,1vh,9px) 18px!important}
+ /* Grand Prix */
+ #lHome .hGp{padding:0!important}
+ #lHome .hGp .hTx{position:absolute!important;left:20px!important;top:auto!important;bottom:14px!important;right:auto!important;max-width:48%}
+ #lHome .hGp .hT{font-size:clamp(28px,min(3.4vw,5.6vh),54px)!important}
+ #lHome .hGp .hGpL{margin-top:6px!important;gap:5px!important}
+ #lHome .hGp .hGpL span{font-size:clamp(10px,1.4vh,11.5px)!important;padding:2px 7px!important}
+ #lHome .hGp .gpArt{top:8%!important;height:62%!important;width:auto!important;max-width:54%!important;right:3%!important;transform:none!important}
+ #lHome .hGp .hGo{right:16px!important;bottom:14px!important;left:auto!important;width:auto!important}
+ /* Rennen / Saison */
+ #lHome .hHalf{padding:0 14px 12px!important}
+ #lHome .hHalf .hArt{width:auto!important;height:52%!important;max-width:80%;left:50%!important;transform:translateX(-50%);top:6%!important}
+ #lHome .hHalf:hover .hArt{transform:translateX(-50%) translateY(-4px)!important}
+ /* Selbst fahren */
+ #lHome .hEve .hTx{top:14px!important;bottom:auto!important;right:14px!important}
+ #lHome .hEve .hArt{width:auto!important;height:40%!important;right:8%!important;bottom:8%!important;left:auto!important}
+ /* Online */
+ #lHome .hOnl .hArt{width:auto!important;height:46%!important;left:50%!important;transform:translateX(-50%);top:5%!important}
+ #lHome .hOnl:hover .hArt{transform:translateX(-50%) scale(1.04)!important}
+ #lHome .hOnl .hT{font-size:clamp(22px,min(2.4vw,4.2vh),40px)!important}
+ #lHome .hDay{margin-top:6px!important;font-size:clamp(10.5px,1.5vh,12.5px)!important;padding:2px 9px!important}
+ /* Untere Reihe */
+ #lHome .hTrk .hArt{width:auto!important;height:70%!important;top:15%!important;right:3%!important}
+ #lHome .hTrk .hTx{right:36%!important}
+ #lHome .hMini{right:30%!important}
+ #lHome .hMini canvas{width:clamp(40px,4vw,64px)!important}
+ #lHome .hWk{padding:8px 14px!important;gap:12px!important}
+ #lHome .hWk canvas{height:min(100%,clamp(50px,9vh,90px))!important}
+ #lHome .hWk .wkT b,#lHome .hWk.off .wkE b{font-size:clamp(16px,min(1.6vw,2.8vh),24px)!important}
+ #lHome .hWk .wkT span,#lHome .hWk .wkE span{font-size:clamp(11px,1.6vh,13px)!important}
+ #lHome .hRl{padding:8px 16px!important}
+ #lHome .hRl .rlBd b{font-size:clamp(22px,min(2.4vw,4.4vh),40px)!important}
+ /* Dock */
+ #lHome .hDock{gap:10px!important;padding:0 12px!important}
+ #lHome .hDock .hT{font-size:clamp(14px,min(1.3vw,2.4vh),19px)!important}
+ #lHome .hDock .hS{font-size:clamp(10.5px,1.5vh,12.5px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #lHome .hDock>div{min-width:0}
+ #lHome .hI{width:clamp(32px,5vh,42px)!important;height:clamp(32px,5vh,42px)!important}
+ #lHome .hI svg{width:60%!important;height:60%!important}
+}
+@media (min-width:901px) and (min-height:521px){
+ #menu.lst #lHome.hgrid:not(:has(.hRl)){grid-template-areas:"c c c c c c g g g g g g g g g g o o o o" "c c c c c c r r r r r r e e e e o o o o" "w w w w w w w w w w t t t t t t t t t t" "h h h h u u u u s s s s a a a a f f f f"!important}
+ #lHome .hRl{padding:8px 16px!important;justify-content:center}
+ #lHome .hRl .rlBig small{font-size:clamp(10.5px,1.5vh,12.5px)!important;white-space:normal!important}
+}
+#lHome .rlBig small{color:#c9c9d4!important;letter-spacing:.02em!important;font-weight:600}
+#lHome .rlBig small b{color:var(--acc)!important;letter-spacing:.08em!important;font-weight:900!important;font-style:italic}
+#lHome .rlBd b{font-weight:900!important;font-style:italic}
+#lHome .rlBd i{color:var(--acc)!important;letter-spacing:.1em!important;font-weight:700}
+#lHome .rlBig em{letter-spacing:.01em!important;font-weight:800!important}
 </style>
 </head>
 <body>
@@ -6250,7 +6320,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='62.1';
+const GAMEVER='62.2';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -15262,7 +15332,7 @@ const GP_ART62=`<svg viewBox="0 0 520 200" class="hArt gpArt h62"><g opacity=".1
  <g ${L62} stroke-width="3" opacity=".6"><circle cx="118" cy="154" r="11"/><circle cx="414" cy="156" r="10"/></g>
  <path d="M40 190h460" stroke="#fff" stroke-width="2" opacity=".2" stroke-dasharray="26 14"/></svg>`;
 {const gt=gpTile;gpTile=function(){return gt.apply(this,arguments).replace(GP_ART,GP_ART62)}}
-function home62(){const h=$('lHome');if(!h||!h.classList.contains('hgrid'))return;h.innerHTML=homeHTML();try{homePaint()}catch(_){}try{lMonitors()}catch(_){}}
+function home62(){const h=$('lHome');if(!h||!h.classList.contains('hgrid'))return;const keep=[...h.querySelectorAll('.hRl')];h.innerHTML=homeHTML();keep.forEach(k=>h.appendChild(k));try{homePaint()}catch(_){}try{lMonitors()}catch(_){}}
 home62();
 /* Logo: F1-Wortmarke mit Akzentbalken */
 {const l=document.querySelector('#menu .lhead .logo');if(l&&!l.querySelector('.lg62'))l.insertAdjacentHTML('afterbegin','<i class="lg62"></i>')}
