@@ -1882,6 +1882,7 @@ a{color:var(--acc)}
 .gpTm.on{border-color:var(--acc)!important;box-shadow:inset 0 0 0 1px var(--acc)!important}
 .gpIntro{border-radius:0 10px 0 0!important;border-color:rgba(var(--accR),.4)!important}
 #lHome .hGp .gpArt{top:5%!important;bottom:auto!important;transform:none!important;height:90%!important;width:auto!important;max-width:50%!important;right:16%!important}
+.pv9 h3{letter-spacing:.02em!important;font-style:italic;font-weight:900!important}.pv9 small{color:var(--acc)!important}.pv9,.pvC{border-radius:0 14px 0 0!important}
 </style>
 </head>
 <body>
@@ -6249,7 +6250,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='62.0';
+const GAMEVER='62.1';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -13905,6 +13906,11 @@ const PIMG={
     <circle cx="156" cy="40" r="12" fill="#ffd34d" opacity=".9"/><path d="M0 112 Q100 92 200 112 L200 140 L0 140Z" fill="#0d1118"/>
     <circle cx="100" cy="132" r="30" fill="none" stroke="#1b2230" stroke-width="9"/><path d="M72 126 L128 126" stroke="#1b2230" stroke-width="8"/><circle cx="100" cy="128" r="6" fill="#14c0ff"/>
     <rect x="22" y="116" width="26" height="10" rx="2" fill="#14c0ff" opacity=".8"/><rect x="152" y="116" width="26" height="10" rx="2" fill="#2fd27a" opacity=".8"/></svg>`,
+  mgp:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#101018"/><path d="M0 92 L200 72 L200 140 L0 140Z" fill="#23232e"/><path d="M0 104 L200 84" stroke="#f4f6f8" stroke-width="2" stroke-dasharray="12 9" opacity=".6"/>
+    <g transform="translate(48 106) rotate(-6)"><path d="M-30 4h60l8-4v-4h-14l-10-8h-18l-6 6h-20z" fill="#e10600"/><circle cx="-20" cy="6" r="6" fill="#0b0b10"/><circle cx="20" cy="6" r="6" fill="#0b0b10"/><rect x="-36" y="-12" width="10" height="4" fill="#e10600"/></g>
+    <g transform="translate(132 96) rotate(-6)"><path d="M-30 4h60l8-4v-4h-14l-10-8h-18l-6 6h-20z" fill="#00d2be"/><circle cx="-20" cy="6" r="6" fill="#0b0b10"/><circle cx="20" cy="6" r="6" fill="#0b0b10"/><rect x="-36" y="-12" width="10" height="4" fill="#00d2be"/></g>
+    <g fill="none" stroke="#ffd34d" stroke-width="4" stroke-linecap="round"><path d="M76 40a34 34 0 0 1 48 0"/><path d="M86 50a20 20 0 0 1 28 0"/></g><circle cx="100" cy="60" r="5" fill="#ffd34d"/>
+    <g fill="#fff">${[0,1,2,3,4].map(i=>`<circle cx="${30+i*9}" cy="22" r="3" opacity="${i<3?1:.3}"/>`).join('')}</g></svg>`,
   gfx:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1150"/><stop offset=".6" stop-color="#c2410c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
     <rect width="200" height="140" fill="url(#pgS)"/><circle cx="100" cy="82" r="26" fill="#ffd34d"/><path d="M0 86 L40 60 L70 80 L110 50 L150 78 L200 58 L200 140 L0 140Z" fill="#3b1d5c"/>
     <path d="M0 104 Q60 88 120 100 T200 96 L200 140 L0 140Z" fill="#1c0f33"/><path d="M-10 132 Q70 104 210 118" stroke="#e9edf2" stroke-width="9" fill="none"/><path d="M-10 132 Q70 104 210 118" stroke="#2d3036" stroke-width="6" fill="none"/>
@@ -13914,9 +13920,9 @@ const PIMG={
     <g transform="translate(118 74) rotate(-38)"><rect x="-30" y="-14" width="60" height="28" rx="9" fill="#ff8a3d"/><rect x="-8" y="-11" width="20" height="22" rx="4" fill="#14202e"/><rect x="-26" y="-18" width="12" height="6" rx="2" fill="#0b0b0c"/><rect x="14" y="-18" width="12" height="6" rx="2" fill="#0b0b0c"/><rect x="-26" y="12" width="12" height="6" rx="2" fill="#0b0b0c"/><rect x="14" y="12" width="12" height="6" rx="2" fill="#0b0b0c"/></g>
     <g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"><path d="M150 46 L178 26"/><path d="M178 26 L168 26 M178 26 L176 36"/><path d="M96 60 L74 40"/><path d="M74 40 L84 41 M74 40 L76 50"/></g>
     <g fill="#d6dbe1" opacity=".35"><circle cx="70" cy="114" r="10"/><circle cx="56" cy="122" r="7"/><circle cx="84" cy="108" r="6"/></g></svg>`};
-const POLL={id:'u61',q:'Was soll das nächste große Update werden?',end:'Die Abstimmung läuft bis zum nächsten Update. Danach startet eine neue Runde.',o:[
+const POLL={id:'u62',q:'Was soll das nächste große Update werden?',end:'Die Abstimmung läuft bis zum nächsten Update. Danach startet eine neue Runde.',o:[
   {k:'wk',n:'Rennwochenende & eigenes F1-Team',d:'Training, Qualifying und Rennen – und du bist Teamchef: Fahrer, Budget, Entwicklung und Strategie.',c:'#14c0ff'},
-  {k:'gfx',n:'Komplettes Grafik-Redesign',d:'Neue Strecken, Licht, Schatten und Effekte – alles von Grund auf schöner.',c:'#b57bff'},
+  {k:'mgp',n:'Grand Prix online',d:'Ganze F1-Rennen mit Freunden in einer Lobby – mit Boxenstopps, Wetter, Safety Car und Rennleitung.',c:'#ffd34d'},
   {k:'phys',n:'Neue Physik',d:'Gewicht, Reifen und Grip: Autos rutschen, driften und fahren sich realistischer.',c:'#ff8a3d'}]};
 const PV={c:null,mine:null,at:0,busy:false,err:''};
 async function pvLoad(){const A=acc42();if(!A||!A.user)return;try{const d=await A.db.collection('polls').doc(POLL.id).get();PV.c=d.exists?d.data():{c0:0,c1:0,c2:0}}catch(_){}
@@ -13943,6 +13949,7 @@ Object.assign(EN,{'ABSTIMMUNG':'VOTE','Was soll das nächste große Update werde
   'Fahr aus dem Cockpit: Lenkrad, Armaturen und die Strecke direkt vor dir.':'Drive from the cockpit: steering wheel, dashboard and the track right in front of you.','Neue Strecken, Licht, Schatten und Effekte – alles von Grund auf schöner.':'New tracks, light, shadows and effects – everything more beautiful from the ground up.',
   'Gewicht, Reifen und Grip: Autos rutschen, driften und fahren sich realistischer.':'Weight, tyres and grip: cars slide, drift and drive more realistically.','VORNE':'LEADING','Stimme':'vote','Stimmen':'votes','insgesamt':'in total','Deine Wahl':'Your pick','Dafür stimmen':'Vote for this','Nur mit Konto':'Account required',
   'Die Abstimmung läuft bis zum nächsten Update. Danach startet eine neue Runde.':'Voting runs until the next update. Then a new round starts.'});
+Object.assign(EN,{'Grand Prix online':'Grand Prix online','Ganze F1-Rennen mit Freunden in einer Lobby – mit Boxenstopps, Wetter, Safety Car und Rennleitung.':'Full F1 races with friends in a lobby – with pit stops, weather, safety car and race control.'});
 /* =====================================================================
    UNDER INVESTIGATION 59.0 – Egoperspektive in 3D (WebGL, three.js)
    Nur für das Auto, das man selbst fährt (Safety Car, eigene Autos).
