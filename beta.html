@@ -6320,7 +6320,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='63.2';
+const GAMEVER='64.0';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -14736,7 +14736,7 @@ const GP_TY={S:{n:'Soft',c:'#e10600',life:.30,g:1},M:{n:'Medium',c:'#ffd34d',lif
   I:{n:'Intermediate',c:'#3ddc84',life:.72,g:1},W:{n:'Regen',c:'#1e8bff',life:.9,g:1}};
 const GP_PTS=[25,18,15,12,10,8,6,4,2,1];
 const GP_VIEWS=[['free','Wechseln'],['ego','Nur Cockpit'],['chase','Nur 3rd Person'],['top','Nur Draufsicht']];
-const GP_RATE={calm:{crash:.5,spin:1.5,mech:.3,punct:.25,cont:.8},normal:{crash:1.2,spin:3,mech:.55,punct:.45,cont:1.8},wild:{crash:2.6,spin:6,mech:.9,punct:.8,cont:3.5}};
+const GP_RATE={calm:{crash:.25,spin:1.5,mech:.12,punct:.2,cont:.8},normal:{crash:.6,spin:3,mech:.25,punct:.35,cont:1.8},wild:{crash:1.5,spin:6,mech:.5,punct:.7,cont:3.5}};
 const GPSM=sp5({a:2.05,v:1.95,b:1.95,g:1.9});
 const GP_LIM=98;                                     // Boxengasse: 80 km/h
 const gpDry=t=>t==='S'||t==='M'||t==='H';
@@ -14883,7 +14883,7 @@ function gpContacts(all){const g=G.gp,S=G.sc,me=g.me,R=G.scRace;if(!R.on||me.pit
   for(const o of all){if(o===S||!o.gp)continue;const gx=o.dist-S.dist,gy=(o.d||0)-(S.d||0);if(Math.abs(gx)>=29||Math.abs(gy)>=13)continue;
     const e=o.gp,t=R.t;if((me.cd[o.id]||-9)>t-3||t-(me.invT||-99)<10)continue;me.cd[o.id]=t;
     if(Math.abs(gx)>18){const rear=gx>0?S:o,fr=gx>0?o:S,rv=rear.v-fr.v;if(rv<28)continue;
-      if(rear===S){me.dmg=Math.min(.9,me.dmg+clamp(rv/320,.06,.3));if(rv>45)gpSpin(e,1.4);if(rv>120&&Math.random()<.5)gpOut(e,'Unfall nach Kollision');
+      if(rear===S){me.dmg=Math.min(.9,me.dmg+clamp(rv/320,.06,.3));if(rv>45)gpSpin(e,1.4);if(rv>150&&Math.random()<.3)gpOut(e,'Unfall nach Kollision');
         gpInvestigate(me,rv>70?2:1,'Auffahrunfall',e);banner(tl('KONTAKT!'),'red')}
       else{me.dmg=Math.min(.9,me.dmg+.05);S.v*=.75;S.yaw=(S.yaw||0)+(Math.random()<.5?-1:1)*.35;gpInvestigate(e,rv>70?2:1,'Auffahrunfall',me)}}
     else{const vS=((S.d||0)-me.pdPrev)/Math.max(1e-3,g.dt||1/60)*Math.sign(gy),vO=-(o.latV||0)*Math.sign(gy);
@@ -14935,7 +14935,7 @@ function gpIncStep(){const g=G.gp,R=G.scRace;if(g.chk||g.done)return;
   if(Math.random()<I.cont*lap1/dur){
     for(const a of cand){const b=cand.find(b=>b!==a&&b.o.dist-a.o.dist>0&&b.o.dist-a.o.dist<45&&Math.abs((b.o.d||0)-(a.o.d||0))<26);if(!b)continue;
       const agg=Math.random()<.7?a:b,vic=agg===a?b:a;gpSpin(vic,rnd(1.3,2));agg.dmg=Math.min(.6,agg.dmg+rnd(.08,.25));if(agg.dmg>.15&&Math.random()<.6){agg.box=true;agg.next=gpRec(agg)}
-      if(Math.random()<.18){gpOut(vic,'Unfall nach Kollision');if(Math.random()<.5)gpDeploySC();else gpVSC()}
+      if(Math.random()<.07){gpOut(vic,'Unfall nach Kollision');if(Math.random()<.5)gpDeploySC();else gpVSC()}
       gpInvestigate(agg,Math.random()<.3?2:1,'Kollision',vic);break}}
   /* Untersuchungen entscheiden */
   for(let i=g.inv.length-1;i>=0;i--){const v=g.inv[i];if(v.t>R.t)continue;g.inv.splice(i,1);const e=v.e;if(e.out&&!e.me)continue;
@@ -14976,7 +14976,7 @@ function gpRules(dt){const g=G.gp,S=G.sc,me=g.me,R=G.scRace;if(me.out||me.fin!=n
   if(g.flag==='vsc'&&!me.pit){if(S.v>g.vscCap*1.06){me.vscOver=(me.vscOver||0)+dt;if(me.vscOver>2.5&&!me.vscPen){me.vscPen=true;gpPen(me,5,'Zu schnell unter VSC')}}}
   /* Überholen unter Gelb / VSC / Safety Car */
   const strict=g.flag==='vsc'||g.flag==='sc'||g.flag==='scend',yel=gpInYellow(S.dist);
-  if(g.scar&&!g.scar.inPit&&S.dist>g.scar.dist+5&&!me.scPass){me.scPass=true;gpPen(me,10,'Safety Car überholt')}
+  if(g.scar&&!g.scar.inPit&&(g.flag==='sc'||g.flag==='scend')&&!me.pit){if(S.dist>g.scar.dist+5){me.scAh=(me.scAh||0)+dt;if(!me.scW){me.scW=1;banner(tl('SAFETY CAR VORBEILASSEN!'),'red');gpRadio(tl('Du bist vor dem Safety Car! Sofort zurückfallen lassen, sonst Disqualifikation!'),{urgent:1})}if(me.scAh>5){gpDsq(me,'Safety Car überholt');return}}else{me.scAh=0;me.scW=0}}
   for(const e of g.ents){if(e.me)continue;const o=e.o,gx=S.dist-o.dist,sg=Math.sign(gx),k=o.id;
     if(Math.abs(gx)>260){g.rel[k]=sg;continue}
     const was=g.rel[k];g.rel[k]=sg;
@@ -15020,7 +15020,7 @@ function gpLaps(){const g=G.gp,R=G.scRace;
   return r}}
 /* Mauer: Schaden statt Neustart an der Linie */
 {const rc=scRaceCrash;scRaceCrash=function(){const g=G&&G.gp;if(!g)return rc.apply(this,arguments);
-  const me=g.me,S=G.sc,R=G.scRace;G.scCrash=false;G.eveCrash=(G.eveCrash||0)+1;me.dmg=Math.min(1.2,me.dmg+.36);gpYellow(S.dist,16);
+  const me=g.me,S=G.sc,R=G.scRace;G.scCrash=false;G.eveCrash=(G.eveCrash||0)+1;me.dmg=Math.min(1.2,me.dmg+.24);gpYellow(S.dist,16);
   S.v=0;S.yaw=0;S.d=clamp(S.d||0,-HALF+8,HALF-8);R.hold=3.2;
   if(me.dmg>=1){gpOut(me,'Unfall');return}
   banner(tl('EINSCHLAG – FRONTFLÜGEL BESCHÄDIGT'),'red');gpRadio(tl('Bist du okay? Der Flügel ist kaputt – komm an die Box, P drücken.'));gpRc(`${tl('UNFALL')} · ${esc(me.code)} ${tl('schlägt in')} ${tl(gpCorner(S.dist))} ${tl('ein')}`,'bad')}}
@@ -15052,7 +15052,7 @@ function gpHud(force){const g=G&&G.gp,on=!!(g&&!G.ended);document.body.classList
   gpSetH(tw,`<div class="gpH"><b>${tl('RUNDE')} ${g.chk?g.laps:lapN}/${g.laps}</b><span>${esc(T.name)}</span></div>`+O.map((e,i)=>{
     let gap='';if(i===0)gap=e.fin!=null?tl('ZIEL'):tl('Führung');
     else if(e.dsq)gap='DSQ';else if(e.out)gap=tl('AUS');
-    else{const ld=lead.o.dist-e.o.dist;if(ld>=T.L&&lead.fin==null)gap='+'+Math.floor(ld/T.L)+' '+tl('Rd.');else gap='+'+Math.max(0,e.gap-(lead.gap||0)).toFixed(1).replace('.',',')}
+    else if(e.fin!=null&&lead.fin!=null){const dl=lead.finP-e.finP;gap=dl>0?'+'+dl+' '+tl('Rd.'):'+'+Math.max(0,e.fin-lead.fin).toFixed(1).replace('.',',')}else{const ld=(lead.fin!=null?lead.finP*T.L:lead.o.dist)-e.o.dist;if(ld>=T.L)gap='+'+Math.floor(ld/T.L)+' '+tl('Rd.');else gap='+'+Math.max(0,e.gap-(lead.fin!=null?0:lead.gap||0)).toFixed(1).replace('.',',')}
     const st=e.out?'out':e.pit?'pit':'';
     return `<div class="gpR ${e.me?'me':''} ${st}"><i>${i+1}</i><s style="background:${GP_T[e.tid].c}"></s><b>${esc(e.code)}</b><em>${e.pit?'BOX':gap}</em>${gpTy(e.tyre)}${e.pen?`<u>+${e.pen}s</u>`:''}${g.fl&&g.fl.e===e?'<q>⏱</q>':''}</div>`}).join(''));
   /* Fahrer-Anzeige */
@@ -15109,16 +15109,15 @@ function gpResults(){const g=G&&G.gp;if(!g||g.resShown)return;g.resShown=true;g.
   const lead=gpOrder()[0],vA=e=>Math.max(30,(e.o.dist-(T.L-60))/Math.max(1,R.t)),F=T.L*(1+g.laps);
   const TL=lead.fin!=null?lead.fin:R.t+Math.max(0,F-lead.o.dist)/vA(lead);
   const rows=g.ents.map(e=>{let laps=e.lapsDone,time=null;
-    if(e.out)return {e,laps,time:null,st:'dnf'};
+    if(e.dsq)return {e,laps,time:null,st:'dsq'};if(e.out)return {e,laps,time:null,st:'dnf'};
     if(e.fin!=null){laps=e.finP-1;time=e.fin}
-    else{const v=vA(e),pAt=e.o.dist+v*Math.max(0,TL-R.t);
-      if(pAt>=F){laps=g.laps;time=R.t+(F-e.o.dist)/v}else{const nl=Math.floor(pAt/T.L)+1;laps=nl-1;time=R.t+(nl*T.L-e.o.dist)/v}}
+    else{const ref=lead.fin!=null?lead.finP*T.L:Math.max(F,lead.o.dist),ld=Math.max(0,ref-e.o.dist),dn=Math.floor(ld/T.L);laps=Math.max(0,g.laps-dn);time=TL+Math.max(0,e.gap||0)+(dn?0:.001)}
     const dryRace=!e.used.some(x=>!gpDry(x));
     if(g.laps>=10&&dryRace&&new Set(e.used).size<2&&laps>=g.laps-1)return {e,laps,time:time+e.pen,st:'dsq'};
     return {e,laps,time:time+e.pen,st:'ok'}});
   const ok=rows.filter(r=>r.st==='ok').sort((a,b)=>b.laps-a.laps||a.time-b.time),dnf=rows.filter(r=>r.st==='dnf').sort((a,b)=>b.laps-a.laps),dsq=rows.filter(r=>r.st==='dsq');
   const all=[...ok,...dnf,...dsq],w=ok[0],mine=all.find(r=>r.e.me),pos=all.indexOf(mine)+1;
-  const fmtG=(r,i)=>r.st==='dnf'?tl('Ausfall')+' · '+tl(r.e.out):r.st==='dsq'?tl('Disqualifiziert (nur eine Reifenmischung)'):i===0?(r.time<3600?gpFmt(r.time):gpFmt(r.time).replace(/^(\d+):/,(m,a)=>Math.floor(a/60)+':'+String(a%60).padStart(2,'0')+':')):r.laps<w.laps?'+'+(w.laps-r.laps)+' '+tl(w.laps-r.laps===1?'Runde':'Runden'):'+'+(r.time-w.time).toFixed(3).replace('.',',');
+  const fmtG=(r,i)=>r.st==='dnf'?tl('Ausfall')+' · '+tl(r.e.out):r.st==='dsq'?(r.e.dsqWhy?tl('Disqualifiziert')+' · '+tl(r.e.dsqWhy):tl('Disqualifiziert (nur eine Reifenmischung)')):i===0?(r.time<3600?gpFmt(r.time):gpFmt(r.time).replace(/^(\d+):/,(m,a)=>Math.floor(a/60)+':'+String(a%60).padStart(2,'0')+':')):r.laps<w.laps?'+'+(w.laps-r.laps)+' '+tl(w.laps-r.laps===1?'Runde':'Runden'):'+'+(r.time-w.time).toFixed(3).replace('.',',');
   const pts=(r,i)=>r.st==='ok'&&i<10?GP_PTS[i]:0;
   const el=gpEl('gpRes');el.classList.remove('hide');
   const title=mine.st==='dnf'?tl('AUSFALL'):mine.st==='dsq'?tl('DISQUALIFIZIERT'):pos===1?tl('SIEG!'):'P'+pos;
@@ -15851,7 +15850,7 @@ function phLoss(o){const d=o.dz;if(!d)return {g:1,a:1,v:1,pull:0};const z=d.z,fw
   return {g:Math.max(.5,1-.22*fw-.16*rw-.12*Math.max(0,su-.7)),a:Math.max(.1,1-.6*d.eng-(d.fail?.75:0)),v:Math.max(.3,1-.12*d.eng-.05*rw-(d.fail?.5:0)),pull:(z.fr-z.fl)*.5+(z.rr-z.rl)*.2}}
 /* Treffer: lx nach vorn, ly zur +d-Seite (Spieleinheiten, autobezogen) */
 function phHit(o,lx,ly,amt){if(!(amt>.01))return;const d=phD(o),z=d.z,[hl,hw]=phDim(o),R=ly>=0,add=(k,v)=>{z[k]=Math.min(1,z[k]+v)};
-  if(lx>hl*.42)add(R?'fr':'fl',amt);else if(lx<-hl*.42){add(R?'rr':'rl',amt);d.eng=Math.min(1,d.eng+amt*.45)}else{add(R?'r':'l',amt);d.eng=Math.min(1,d.eng+amt*.15)}
+  if(lx>hl*.42)add(R?'fr':'fl',amt);else if(lx<-hl*.42){add(R?'rr':'rl',amt);d.eng=Math.min(1,d.eng+amt*.3)}else{add(R?'r':'l',amt);d.eng=Math.min(1,d.eng+amt*.15)}
   if(amt>.035&&d.dents.length<26)d.dents.push({x:clamp(lx,-hl,hl),y:clamp(ly,-hw,hw),s:Math.min(1,amt*2.2)});
   d.ver++;
   const e=o===G.sc?G.gp&&G.gp.me:o.gp;if(e)e.dmg=Math.max(e.dmg||0,Math.max(z.fl,z.fr)*.7);phEng(o)}
@@ -15859,7 +15858,7 @@ function phEng(o){const d=o.dz;if(!d||d.fail||d.eng<.92)return;d.fail=true;d.fir
   if(o===G.sc){try{banner(tl('MOTORSCHADEN!'),'red')}catch(_){}if(G.gp){const me=G.gp.me;gpRadio(tl('Motorschaden! Rauch und Feuer am Heck – stell das Auto sicher ab.'),{urgent:1});const g0=G;setTimeout(()=>{if(G===g0&&!me.out&&me.fin==null)gpOut(me,'Motorschaden')},7000)}}
   else if(o.gp&&!o.gp.out){try{gpOut(o.gp,'Motorschaden');o.v*=.4;gpYellow(o.dist,22);gpRc(`${tl('MOTORSCHADEN')} · ${esc(o.gp.code)} – ${tl('Feuer am Heck')}`,'bad')}catch(_){}}}
 function phTick(o,dt,thr){const d=o.dz;if(!d)return;const side=Math.max(d.z.l,d.z.r);
-  if(d.eng>.45||side>.3)d.eng=Math.min(1,d.eng+(Math.max(0,d.eng-.45)*.012+side*.003)*dt*(thr?1:.4));if(d.fire>0)d.fire-=dt;phEng(o)}
+  if(d.eng>.6||side>.55)d.eng=Math.min(1,d.eng+(Math.max(0,d.eng-.6)*.005+Math.max(0,side-.55)*.002)*dt*(thr?1:.4));if(d.fire>0)d.fire-=dt;phEng(o)}
 /* ---------- Hitboxen (OBB, Trennachsen) ---------- */
 function phBox(o,x){const h=(o.yaw||0)+(o===G.sc?(o.sy||0):0),[hl,hw]=phDim(o);return {x,y:o.d||0,c:Math.cos(h),s:Math.sin(h),hl,hw}}
 function phSAT(A,B){const dx=B.x-A.x,dy=B.y-A.y;let best=1e9,bn=null;
@@ -16020,6 +16019,36 @@ setInterval(()=>{try{phHud()}catch(_){}},100);
 document.head.insertAdjacentHTML('beforeend',`<style id="ph63css">#phx63{position:fixed;right:186px;bottom:calc(var(--sab,0px) + 18px);z-index:44;width:140px;height:82px;pointer-events:none;background:rgba(14,14,20,.82);border-top:3px solid var(--acc);border-radius:0 10px 0 0;padding:0}
 #phx63 canvas{position:static!important;inset:auto!important;width:140px!important;height:82px!important;display:block}body.hl62on #phx63{display:none}@media (max-width:900px){#phx63{display:none}}</style>`);
 Object.assign(EN,{'MOTORSCHADEN!':'ENGINE FAILURE!','MOTORSCHADEN':'ENGINE FAILURE','Feuer am Heck':'fire at the rear','MOTOR DEFEKT':'ENGINE DEAD','SCHADEN':'DAMAGE','Motorschaden! Rauch und Feuer am Heck – stell das Auto sicher ab.':'Engine failure! Smoke and fire at the rear – park the car safely.'});
+
+/* =====================================================================
+   64 – Grand Prix: genaue Abstände, Disqualifikation fürs Überholen des
+        Safety Cars
+   ===================================================================== */
+/* Abstand = Zeit, seit der Führende an genau dieser Stelle war.
+   Die Spur des Führenden wird alle 20 Einheiten mit Zeitstempel gemerkt. */
+const GP64_ST=20;
+function gpTrace(){const g=G.gp,R=G.scRace;if(!g||!g.start)return;
+  let lead=null;for(const e of g.ents){if(e.out||e.dsq||!e.o)continue;if(!lead||e.o.dist>lead.o.dist)lead=e}if(!lead)return;
+  if(!g.tr){g.tr=[];g.trI=-1}
+  const D=lead.o.dist,v=Math.max(5,lead.o.v||0),top=Math.floor(D/GP64_ST);
+  if(g.trI<0){g.trI=top;g.tr[top]=R.t}
+  for(let i=g.trI+1;i<=top;i++)g.tr[i]=R.t-(D-i*GP64_ST)/v;
+  if(top>g.trI)g.trI=top;
+  for(const e of g.ents){if(e.out||!e.o||e.fin!=null)continue;const x=e.o.dist/GP64_ST,i=Math.floor(x),a=g.tr[i],b=g.tr[i+1];if(a==null)continue;
+    const t=b==null?a:a+(b-a)*(x-i);e.gap=Math.max(0,R.t-t)}}
+{const gl=gpLaps;gpLaps=function(){const r=gl.apply(this,arguments);try{gpTrace()}catch(e){console.error(e)}return r}}
+/* Disqualifikation (schwarze Flagge) */
+function gpDsq(e,why){if(!e||e.dsq||e.out)return;e.dsq=true;e.dsqWhy=why;e.out=why;e.outT=G.scRace.t;e.box=false;
+  gpRc(`${tl('SCHWARZE FLAGGE')} · ${esc(e.code)} ${tl('disqualifiziert')} – ${tl(why)}`,'bad');
+  if(e.me){banner(tl('DISQUALIFIZIERT – SCHWARZE FLAGGE'),'red');gpRadio(tl('Schwarze Flagge. Wir sind disqualifiziert – komm an die Box.'),{urgent:1});
+    const g0=G;setTimeout(()=>{if(G===g0&&G.gp&&!G.gp.resShown)gpResults()},3500)}
+  else{const o=e.o;o.fin=null;e.outD=Math.sign(o.d||1)*(HALF+34)}}
+/* Safety Car nicht direkt vor dir aussetzen, wenn du führst */
+{const ds=gpDeploySC;gpDeploySC=function(){const g=G&&G.gp,was=g&&g.scar;const r=ds.apply(this,arguments);
+  try{if(g&&g.scar&&g.scar!==was){const L=gpOrder().find(e=>gpOnTrack(e));if(L&&L.me)g.scar.dist=Math.max(g.scar.dist,L.o.dist+520);g.me.scAh=0;g.me.scW=0}}catch(e){console.error(e)}return r}}
+Object.assign(EN,{'SCHWARZE FLAGGE':'BLACK FLAG','disqualifiziert':'disqualified','Disqualifiziert':'Disqualified','DISQUALIFIZIERT – SCHWARZE FLAGGE':'DISQUALIFIED – BLACK FLAG',
+ 'Schwarze Flagge. Wir sind disqualifiziert – komm an die Box.':'Black flag. We are disqualified – box, box.','SAFETY CAR VORBEILASSEN!':'LET THE SAFETY CAR BY!',
+ 'Du bist vor dem Safety Car! Sofort zurückfallen lassen, sonst Disqualifikation!':'You are ahead of the safety car! Drop back now or you will be disqualified!'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
