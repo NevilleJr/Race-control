@@ -1985,6 +1985,83 @@ a{color:var(--acc)}
 #lHome .hMini .hmr{height:calc(100% - 20px)!important;width:auto!important;max-width:100%;aspect-ratio:240/150;flex:none;border-radius:10px!important;border-color:rgba(255,255,255,.14)!important;background:#0e0e14!important}
 #lHome .hMini .hmr canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:none!important}
 #lHome .hMini .hmrN{font-size:11.5px;max-width:100%}
+/* =====================================================================
+   65 – Grand Prix: Menü mit Einzel/Online-Wahl, Regler, Schalter,
+        Strategie-Briefing, neue Schadens- und G-Anzeige
+   ===================================================================== */
+.gp65{max-width:980px;margin:0 auto}
+.gp65 h4{font:italic 900 12px 'Titillium Web',sans-serif;letter-spacing:.14em;color:#a9adba;margin:18px 0 8px}
+.g65Modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.g65M{position:relative;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.1);cursor:pointer;color:#fff;text-align:left;overflow:hidden;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%) 130% 0/260% 100% no-repeat,linear-gradient(160deg,#1f1f2b,#121219);transition:transform .3s cubic-bezier(.2,.8,.2,1),background-position .8s,border-color .3s,box-shadow .3s}
+.g65M:hover{transform:translateY(-2px);background-position:-60% 0,0 0}
+.g65M i{flex:none;width:64px;height:40px;color:#a9adba}.g65M i svg{width:100%;height:100%}
+.g65M b{display:block;font:italic 900 22px 'Titillium Web',sans-serif;letter-spacing:.04em}
+.g65M em{display:block;font:600 13px 'Titillium Web',sans-serif;font-style:normal;color:#a9adba}
+.g65M.on{border-color:rgba(var(--accR),.9);box-shadow:0 0 0 1px rgba(var(--accR),.6),0 10px 30px rgba(var(--accR),.22);background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%) 130% 0/260% 100% no-repeat,linear-gradient(160deg,rgba(var(--accR),.28),#15151d 70%)}
+.g65M.on i{color:var(--acc)}
+/* Streckenkarten */
+.g65Trk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.g65T{position:relative;padding:8px 8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#15151d;color:#fff;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}
+.g65T:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.g65T img{display:block;width:100%;aspect-ratio:220/130;border-radius:9px;background:#0e0e14}
+.g65T b{display:block;margin-top:6px;font:700 13px 'Titillium Web',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g65T span{font:600 11px 'Titillium Web',sans-serif;color:#8a8e9b}
+.g65T.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 6px 20px rgba(var(--accR),.25)}
+/* Einstellungen */
+.g65Grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.g65C{padding:4px 14px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.g65Laps{grid-column:1/-1}
+.g65LapV{display:flex;align-items:baseline;gap:12px}.g65LapV b{font:italic 900 40px/1 'Titillium Web',sans-serif;color:#fff}.g65LapV span{color:#a9adba;font-weight:600}
+/* Regler */
+.g65R{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;margin:12px 0 4px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--acc) 0 var(--p),rgba(255,255,255,.12) var(--p) 100%)}
+.g65R::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8dae2 60%,#9ea2ae);border:3px solid var(--acc);box-shadow:0 2px 10px rgba(0,0,0,.5),0 0 14px rgba(var(--accR),.5)}
+.g65R::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.g65Tk{display:flex;justify-content:space-between;font:600 11px 'Titillium Web',sans-serif;color:#6f7380}
+/* Schalter */
+.gp65 .g65seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#0d0d13;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.gp65 .g65seg span{flex:1 1 auto;text-align:center;padding:7px 12px;border-radius:999px;font:700 12.5px 'Titillium Web',sans-serif;color:#a9adba;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.gp65 .g65seg span:hover{color:#fff;background:rgba(255,255,255,.05)}
+.gp65 .g65seg span.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),var(--acc);box-shadow:0 2px 10px rgba(var(--accR),.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.g65Foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.g65Go{padding:14px 26px;border-radius:14px;border:0;cursor:pointer;color:#fff;font:italic 900 16px 'Titillium Web',sans-serif;letter-spacing:.06em;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),var(--acc);box-shadow:0 8px 24px rgba(var(--accR),.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.g65Go:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--accR),.55)}
+/* Online */
+.g65On{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:14px}
+.g65Host,.g65Join{padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:10px}
+.g65Host b,.g65Join>b{font:italic 900 18px 'Titillium Web',sans-serif}.g65Host span{color:#a9adba}.g65Host .g65Go{align-self:flex-start;margin-top:auto}
+.g65nL{display:flex;align-items:center;gap:12px}.g65nL b{font:italic 900 26px 'Titillium Web',sans-serif;min-width:36px}
+/* Briefing */
+.g65BH{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 35%,#15151d),#15151d 70%);border:1px solid rgba(255,255,255,.08)}
+.g65BH i{width:6px;align-self:stretch;border-radius:4px;background:var(--tc)}
+.g65BH small{display:block;font:800 11px 'Titillium Web',sans-serif;letter-spacing:.14em;color:#c9ccd6}.g65BH b{display:block;font:italic 900 24px 'Titillium Web',sans-serif}.g65BH span{color:#a9adba}
+.g65Eng{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:14px;background:#0f1622;border:1px solid rgba(143,180,255,.25)}
+.g65Eng>i{flex:none;display:flex;gap:3px;align-items:center;height:26px}.g65Eng>i s{display:block;width:4px;border-radius:2px;background:#8fb4ff;animation:g65w 1s ease-in-out infinite}
+.g65Eng>i s:nth-child(1){height:8px}.g65Eng>i s:nth-child(2){height:18px;animation-delay:-.2s}.g65Eng>i s:nth-child(3){height:26px;animation-delay:-.4s}.g65Eng>i s:nth-child(4){height:14px;animation-delay:-.6s}.g65Eng>i s:nth-child(5){height:9px;animation-delay:-.8s}
+@keyframes g65w{50%{transform:scaleY(.45)}}
+.g65Eng b{color:#8fb4ff;font:800 12px 'Titillium Web',sans-serif;letter-spacing:.1em;text-transform:uppercase}.g65Eng p{margin:4px 0 0;color:#e8ebf2}
+.g65Str{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.g65S{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#15151d;color:#fff;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.g65S:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.g65S.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 8px 24px rgba(var(--accR),.25)}
+.g65S em{position:absolute;top:-8px;right:10px;padding:2px 8px;border-radius:6px;background:#3ddc84;color:#05200f;font:900 10px 'Titillium Web',sans-serif;font-style:normal;letter-spacing:.1em}
+.g65S b{font:800 15px 'Titillium Web',sans-serif}.g65S>span{color:#a9adba;font-size:13px}.g65S small{color:#6f7380;font-weight:700}
+.g65St{display:flex;gap:3px;height:20px}.g65St i{display:flex;align-items:center;justify-content:center;border-radius:5px;background:color-mix(in srgb,var(--tc) 30%,#0d0d13);border:2px solid var(--tc);font:900 11px 'Titillium Web',sans-serif;font-style:normal;color:#fff;min-width:18px}
+.g65Tyres{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.g65TB{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#15151d;color:#fff;cursor:pointer;text-align:left}
+.g65TB i{grid-row:1/3;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#16161a;border:5px solid var(--tc);box-shadow:inset 0 0 0 3px #2b2b33;font:900 15px 'Titillium Web',sans-serif;font-style:normal}
+.g65TB b{font:800 14px 'Titillium Web',sans-serif}.g65TB span{color:#a9adba;font-size:12px}
+.g65TB.on{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc),0 6px 20px color-mix(in srgb,var(--tc) 30%,transparent)}
+.g65Warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,211,77,.08);border:1px solid rgba(255,211,77,.3);color:#ffe08a}
+.g65Ty{display:inline-block;padding:0 6px;border-radius:5px;border:2px solid var(--tc);font-weight:900}
+/* Schadens- und G-Anzeige */
+#phx63.g65P{width:320px!important;height:132px!important;right:186px!important;bottom:18px!important;padding:0!important;border-radius:14px!important;overflow:hidden;
+  background:linear-gradient(160deg,rgba(24,26,34,.86),rgba(10,11,15,.86))!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(6px)}
+#phx63.g65P canvas{display:block;width:320px!important;height:132px!important}
+#gpRadio.gr63{bottom:162px!important}
+@media (max-width:760px){.g65Modes,.g65On{grid-template-columns:1fr}.g65M{padding:14px}.g65M b{font-size:18px}#phx63.g65P{transform:scale(.72);transform-origin:right bottom;right:8px!important}}
 </style>
 </head>
 <body>
@@ -6352,7 +6429,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='64.2';
+const GAMEVER='65.0';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16097,6 +16174,267 @@ function gpDsq(e,why){if(!e||e.dsq||e.out)return;e.dsq=true;e.dsqWhy=why;e.out=w
 Object.assign(EN,{'SCHWARZE FLAGGE':'BLACK FLAG','disqualifiziert':'disqualified','Disqualifiziert':'Disqualified','DISQUALIFIZIERT – SCHWARZE FLAGGE':'DISQUALIFIED – BLACK FLAG',
  'Schwarze Flagge. Wir sind disqualifiziert – komm an die Box.':'Black flag. We are disqualified – box, box.','SAFETY CAR VORBEILASSEN!':'LET THE SAFETY CAR BY!',
  'Du bist vor dem Safety Car! Sofort zurückfallen lassen, sonst Disqualifikation!':'You are ahead of the safety car! Drop back now or you will be disqualified!'});
+
+/* =====================================================================
+   65 – Grand Prix: Strategie & Funk, Reifen, neues Menü mit Briefing,
+        Startaufstellung mit Crews, Frühstart, Strafen, G-Kräfte,
+        Schadensanzeige, synchroner Online-Start
+   ===================================================================== */
+const G65={};
+const g65t=()=>G&&G.scRace?G.scRace.t:0;
+/* ---------- Reifen: klare Unterschiede ---------- */
+Object.assign(GP_TY.S,{life:.24,g:1});Object.assign(GP_TY.M,{life:.44,g:.955});Object.assign(GP_TY.H,{life:.78,g:.915});
+const GP65_PACE={S:1,M:.988,H:.975,I:1,W:1};
+{const gg=gpGrip;gpGrip=function(e){let r=gg.apply(this,arguments);const w=gpWx(),t=e.tyre;
+  if(gpDry(t))r*=1-.3*Math.max(0,w-.12);          // Slicks auf Nässe: deutlich weniger Haftung
+  else if(t==='I'&&w>.22&&w<.8)r*=1.08;            // Intermediates sind auf feuchter Strecke klar besser
+  return r}}
+{const gp=gpPre;gpPre=function(dt){const r=gp.apply(this,arguments);try{const g=G.gp,t=g65t();for(const e of g.ents){if(e.out)continue;const p=GP65_PACE[e.tyre]||1;
+  if(e.me){G.scCar.s.v*=p}else if(!e.rem&&e.o){e.o.vm*=p*(e.yieldT>t?.9:1)}}}catch(_){}return r}}
+/* ---------- Strategien ---------- */
+function gp65Strats(L,wx){const r=[],st=(id,n,d,ts,stops,rec)=>r.push({id,n,d,ts,stops:stops.map(x=>clamp(Math.round(x),2,Math.max(2,L-2))),rec:!!rec});
+  if(wx==='rain'){st('wet','Regenreifen, später Intermediates','Voller Regen erwartet. Start auf Regenreifen, Wechsel auf Intermediates, wenn es nachlässt.',['W','I'],[L*.5],1);
+    st('int','Intermediate-Poker','Start auf Intermediates: schneller bei nachlassendem Regen, aber Dreher-Gefahr bei Wolkenbruch.',['I','M'],[L*.6],0);return r}
+  if(L<6){st('spr','Sprint auf Soft','Kurzes Rennen: maximaler Grip, kein Stopp.',['S'],[],1);st('med','Medium durchfahren','Konstant und ohne Risiko durch abbauende Reifen.',['M'],[],0);st('hard','Hard durchfahren','Langsamer am Start, dafür am Ende die besten Reifen.',['H'],[],0);return r}
+  if(L<25){st('mh','Ein Stopp: Medium → Hard','Der Klassiker. Stopp um Runde '+clamp(Math.round(L*.42),2,L-2)+', danach bis ins Ziel.',['M','H'],[L*.42],1);
+    st('sh','Ein Stopp: Soft → Hard','Angriff am Start, früher Stopp um Runde '+clamp(Math.round(L*.3),2,L-2)+'. Gut für den Undercut.',['S','H'],[L*.3],0);
+    if(L>=10)st('sms','Zwei Stopps: Soft → Medium → Soft','Aggressiv: immer frische Reifen, dafür ein Stopp mehr (≈ 21 s).',['S','M','S'],[L*.3,L*.66],0)}
+  else{st('mhm','Zwei Stopps: Medium → Hard → Medium','Ausgewogen. Stopps um Runde '+Math.round(L*.3)+' und '+Math.round(L*.66)+'.',['M','H','M'],[L*.3,L*.66],1);
+    st('shs','Zwei Stopps: Soft → Hard → Soft','Schneller Start, langer Hard-Stint in der Mitte, frische Softs zum Schluss.',['S','H','S'],[L*.22,L*.72],0);
+    st('hmh','Zwei Stopps: Hard → Medium → Soft','Ruhiger Start von hinten, dann immer schneller werden – stark, wenn vorne gekämpft wird.',['H','M','S'],[L*.42,L*.78],0);
+    if(L>=40)st('ssms','Drei Stopps: Soft-Sprint','Volles Risiko: vier kurze Stints auf frischen Reifen. Lohnt sich nur ohne Safety Car.',['S','M','S','S'],[L*.22,L*.48,L*.74],0)}
+  if(wx==='mixed')r.forEach(s=>s.d+=' Regen ist möglich – wir bleiben flexibel.');
+  return r}
+{const rc=gpRec;gpRec=function(e){const w=gpWx()+(e.wxo||0);if(e&&e.splan&&w<=.28){const t=e.splan[e.stops+1];if(t&&gpDry(t)){const left=G.gp.laps-e.lapsDone;
+  if(t==='S'&&left>G.gp.laps*.45)return 'M';return t}}return rc.apply(this,arguments)}}
+function gp65ApplyStrat(e,s,tyre){e.splan=s.ts.slice();e.plan=s.stops.slice();e.strat=s;const t=tyre||s.ts[0];if(t!==e.tyre&&(!G.wet||G.wet<.28||!gpDry(t))){e.tyre=t;e.used=[t]}e.splan[0]=e.tyre}
+function gp65AiStrats(){const g=G.gp,S=gp65Strats(g.laps,g.wx==='rain'?'rain':'dry');
+  for(const e of g.ents){if(e.me||e.rem)continue;const wts=S.map(s=>(s.rec?2.2:1)*(s.ts[0]==='S'?(.4+e.ag*1.4):s.ts[0]==='H'?(1.3-e.ag):1));let x=Math.random()*wts.reduce((a,b)=>a+b,0),k=0;while(k<S.length-1&&(x-=wts[k])>0)k++;
+    const s=S[k];e.splan=s.ts.slice();e.plan=s.stops.map(v=>clamp(v+Math.round((Math.random()-.5)*3),2,g.laps-2));e.strat=s;if(!(G.wet>.28)&&s.ts[0]!==e.tyre){e.tyre=s.ts[0];e.used=[e.tyre]}}}
+/* ---------- Menü: Einzelspieler / Online, Regler, Briefing ---------- */
+const G65_TRK=new Map();
+function g65TrkPrev(i){try{const k=i+':'+TRACKS[i].name;if(G65_TRK.has(k))return G65_TRK.get(k);const c=document.createElement('canvas');c.width=220;c.height=130;previewDraw(c.getContext('2d'),buildTrack(TRACKS[i]));const u=c.toDataURL();G65_TRK.set(k,u);return u}catch(_){return ''}}
+gpRender=function(){const p=$('lGp');if(!p)return;const c=gpCfg(),mode=c.mode==='online'?'online':'solo';
+  const seg=(k,o)=>`<div class="seg g65seg">${o.map(x=>`<span data-gps="${k}:${x[0]}" class="${String(c[k])===String(x[0])?'on':''}">${tl(x[1])}</span>`).join('')}</div>`;
+  const modeBtn=(m,t,s,ic)=>`<button class="g65M ${mode===m?'on':''}" data-g65="mode:${m}"><i>${ic}</i><span><b>${tl(t)}</b><em>${tl(s)}</em></span></button>`;
+  const IC1=`<svg viewBox="0 0 64 40"><path d="M4 26 L14 22 L34 20 L52 21 L60 25 L60 29 L8 30Z" fill="currentColor"/><circle cx="16" cy="30" r="6" fill="#0b0b10" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="30" r="6" fill="#0b0b10" stroke="currentColor" stroke-width="2"/><rect x="54" y="12" width="4" height="12" fill="currentColor"/></svg>`;
+  const IC2=`<svg viewBox="0 0 64 40"><circle cx="32" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 20h32M32 4c8 9 8 23 0 32M32 4c-8 9-8 23 0 32" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="4" fill="currentColor"/><circle cx="54" cy="31" r="4" fill="currentColor"/></svg>`;
+  let body='';
+  if(mode==='solo'){const lp=clamp(+c.laps||10,3,70),need=lp>=25?2:lp>=6?1:0;
+    body=`<h4>${tl('DEIN TEAM')}</h4><div class="gpTeams">${GP_T.map((t,i)=>`<button class="gpTm ${c.team===i?'on':''}" data-gps="team:${i}" style="--c:${t.c};--c2:${t.c2}"><s></s><b>${esc(t.n)}</b><span>${'▮'.repeat(Math.round((t.p-.96)*125))}</span></button>`).join('')}</div>
+     <h4>${tl('STRECKE')}</h4><div class="g65Trk">${TRACKS.map((t,i)=>`<button class="g65T ${+c.track===i?'on':''}" data-gps="track:${i}"><img alt="" src="${g65TrkPrev(i)}"><b>${esc(t.name)}</b><span>${esc(String(t.km||'').replace('.',','))} km</span></button>`).join('')}</div>
+     <div class="g65Grid">
+      <div class="g65C g65Laps"><h4>${tl('RUNDEN')}</h4><div class="g65LapV"><b id="g65LapN">${lp}</b><span id="g65LapI">${need?need+' '+tl(need===1?'Pflichtstopp':'Pflichtstopps'):tl('kein Pflichtstopp')}</span></div>
+        <input type="range" min="3" max="70" step="1" value="${lp}" id="g65Laps" class="g65R" style="--p:${(lp-3)/67*100}%"><div class="g65Tk"><span>3</span><span>25</span><span>50</span><span>70</span></div></div>
+      <div class="g65C"><h4>${tl('WETTER')}</h4>${seg('wx',[['dry','Trocken'],['mixed','Wechselhaft'],['rain','Regen'],['random','Zufall']])}</div>
+      <div class="g65C"><h4>${tl('STÄRKE DER KI')}</h4>${seg('lvl',[['easy','Leicht'],['mid','Mittel'],['hard','Schwer'],['pro','Profi']])}</div>
+      <div class="g65C"><h4>${tl('UNFÄLLE')}</h4>${seg('chaos',[['calm','Selten'],['normal','Normal'],['wild','Viele']])}</div>
+      <div class="g65C"><h4>${tl('STARTPLATZ')}</h4>${seg('grid',[['quali','Qualifying'],['rand','Zufall'],['back','Letzter'],['pole','Pole']])}</div>
+      <div class="g65C"><h4>${tl('FAHRHILFE')}</h4>${seg('as',[['none','Keine'],['light','Wenig'],['strong','Stark']])}</div>
+      <div class="g65C"><h4>${tl('ANSICHT')}</h4>${seg('view',GP_VIEWS)}</div></div>
+     <p class="mut sm">${tl('Steuerung: W/S/A/D fahren · P Box · 1–5 Reifen · J/N Funk beantworten · V Ansicht · Esc Pause. Startreifen und Strategie legst du im nächsten Schritt mit deinem Team fest.')}</p>
+     <div class="g65Foot"><button class="btn" data-gps="back:">${tl('Zurück')}</button><button class="g65Go" data-g65="brief">${tl('WEITER: STRATEGIE-BRIEFING')} ▸</button></div>`}
+  else{body=`<div class="g65On"><div class="g65Host"><b>${tl('Eigene GP-Lobby')}</b><span>${tl('Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.')}</span><button class="g65Go" data-gpn="host">${tl('GP-LOBBY ERÖFFNEN')} ▸</button></div>
+     <div class="g65Join"><b>${tl('Offene Grand-Prix-Lobbies')}</b><div class="lobList" data-k="gp"></div></div></div>
+     <div class="g65Foot"><button class="btn" data-gps="back:">${tl('Zurück')}</button></div>`}
+  p.innerHTML=`<div class="fb gpS gp65"><div class="g65Modes">${modeBtn('solo','EINZELSPIELER','Gegen 19 KI-Fahrer',IC1)}${modeBtn('online','ONLINE','Mit Freunden in einer Lobby',IC2)}</div>${body}</div>`;
+  trAll&&trAll();if(mode==='online'){try{lobWatch();lobPaint()}catch(_){}}};
+{const lr=lobRows;lobRows=function(kind){if(kind!=='gp')return lr.apply(this,arguments);const A=acc42();if(!A)return `<p class="mut">${tl('Online-Lobbies gibt es nur mit Konto.')}</p>`;if(LOB.err)return `<p class="mut">${tl('Lobbies konnten nicht geladen werden.')}</p>`;
+  const gp=(LOB.list||[]).filter(l=>gpIsLob(l)&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
+  return gp.length?`<div class="gpLobs">${gp.map(gpLobRow).join('')}</div>`:`<p class="mut g65Empty">${tl('Gerade ist keine Grand-Prix-Lobby offen. Eröffne selbst eine!')}</p>`}}
+document.addEventListener('input',e=>{const t=e.target;if(!t)return;
+  if(t.id==='g65Laps'){const v=+t.value,c=gpCfg();c.laps=v;gpSave();t.style.setProperty('--p',(v-3)/67*100+'%');const n=$('g65LapN'),i=$('g65LapI'),need=v>=25?2:v>=6?1:0;if(n)n.textContent=v;if(i)i.textContent=need?need+' '+tl(need===1?'Pflichtstopp':'Pflichtstopps'):tl('kein Pflichtstopp')}
+  if(t.id==='g65nLaps'&&NET.role==='host'){const v=+t.value;GPN.cfg=Object.assign(gpNetCfg(),{laps:v});t.style.setProperty('--p',(v-3)/37*100+'%');const n=$('g65nLapN');if(n)n.textContent=v;clearTimeout(G65.lt);G65.lt=setTimeout(()=>{try{sclSend();lobPub(true)}catch(_){}},400)}});
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g65]');if(!q)return;e.preventDefault();e.stopPropagation();
+  const s=q.dataset.g65,i=s.indexOf(':'),k=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1),c=gpCfg();
+  if(k==='mode'){c.mode=v;gpSave();gpRender();return}
+  if(k==='brief'){gpSave();g65Brief();return}
+  if(k==='strat'){c.strat=v;const S=gp65Strats(c.laps,g65Wx(c)).find(x=>x.id===v);if(S)c.tyre=S.ts[0];gpSave();g65Brief();return}
+  if(k==='tyre'){c.tyre=v;gpSave();g65Brief();return}
+  if(k==='bback'){gpRender();return}
+  if(k==='go'){gpSave();$('lGp')&&$('lGp').classList.add('hide');gpStart();return}},true);
+function g65Wx(c){if(c.wx==='random'){if(!G65.wxR||G65.wxR.k!==c.track+':'+c.laps)G65.wxR={k:c.track+':'+c.laps,v:pick(['dry','dry','dry','mixed','mixed','rain'])};return G65.wxR.v}return c.wx}
+function g65Brief(){const p=$('lGp');if(!p)return;const c=gpCfg(),wx=g65Wx(c),L=clamp(+c.laps||10,3,70),S=gp65Strats(L,wx);let cur=S.find(x=>x.id===c.strat)||S.find(x=>x.rec)||S[0];if(c.strat!==cur.id){c.strat=cur.id;c.tyre=cur.ts[0]}
+  const tm=GP_T[c.team]||GP_T[0],T0=TRACKS[clamp(+c.track||0,0,TRACKS.length-1)],tyre=c.tyre||cur.ts[0];
+  const wxTxt={dry:'Trocken, 0 % Regenwahrscheinlichkeit',mixed:'Wechselhaft – Schauer möglich',rain:'Regen – nasse Strecke beim Start'}[wx];
+  const chip=t=>`<span class="g65Ty" style="--tc:${GP_TY[t].c}">${t}</span>`;
+  const msg=wx==='rain'?'Es regnet. Wir starten auf '+tl(GP_TY[cur.ts[0]].n)+' – Slicks wären auf dieser Strecke lebensgefährlich.':
+    `${tl('Wir empfehlen')} „${cur.n}“. ${tl('Soft ist rund 0,5 s pro Runde schneller als Medium, hält aber nur gut halb so lange. Hard ist am langsamsten, hält dafür fast das ganze Rennen.')}`;
+  p.innerHTML=`<div class="fb gpS gp65 g65B"><div class="g65BH" style="--tc:${tm.c}"><i></i><div><small>${tl('STRATEGIE-BRIEFING')} · ${esc(tm.n)}</small><b>${esc(T0.name)} · ${L} ${tl('Runden')}</b><span>${tl(wxTxt)}</span></div></div>
+    <div class="g65Eng"><i class="grW"><s></s><s></s><s></s><s></s><s></s></i><div><b>${tl('Renningenieur')}</b><p>${esc(msg)}</p></div></div>
+    <h4>${tl('STRATEGIE WÄHLEN')}</h4><div class="g65Str">${S.map(s=>`<button class="g65S ${s.id===cur.id?'on':''}" data-g65="strat:${s.id}">${s.rec?`<em>${tl('EMPFOHLEN')}</em>`:''}<b>${esc(s.n)}</b>
+      <div class="g65St">${s.ts.map((t,i)=>{const a=i?s.stops[i-1]:0,b=i<s.stops.length?s.stops[i]:L;return `<i style="flex:${Math.max(1,b-a)};--tc:${GP_TY[t].c}" title="${tl(GP_TY[t].n)}">${t}</i>`}).join('')}</div>
+      <span>${esc(s.d)}</span><small>${s.stops.length?s.stops.map(x=>tl('Stopp R.')+' '+x).join(' · '):tl('Kein Stopp')}</small></button>`).join('')}</div>
+    <h4>${tl('STARTREIFEN')}</h4><div class="g65Tyres">${(wx==='rain'?['I','W']:['S','M','H']).map(t=>`<button class="g65TB ${tyre===t?'on':''}" data-g65="tyre:${t}" style="--tc:${GP_TY[t].c}"><i>${t}</i><b>${tl(GP_TY[t].n)}</b><span>${t==='S'?tl('schnellster Grip, kurze Haltbarkeit'):t==='M'?tl('Allrounder'):t==='H'?tl('langsamer, hält sehr lange'):t==='I'?tl('für feuchte Strecke'):tl('für starken Regen')}</span></button>`).join('')}</div>
+    ${tyre!==cur.ts[0]&&wx!=='rain'?`<p class="g65Warn">${tl('Abweichung vom Plan: Du startest auf')} ${chip(tyre)} ${tl('statt')} ${chip(cur.ts[0])}. ${tl('Die Stopps bleiben wie geplant.')}</p>`:''}
+    <div class="g65Foot"><button class="btn" data-g65="bback">${tl('Zurück')}</button><button class="g65Go" data-g65="go">${tl('ZUR STARTAUFSTELLUNG')} ▸</button></div></div>`;
+  G65.brief={wx,strat:cur,tyre};trAll&&trAll()}
+/* gpStart: Wetter aus dem Briefing, Strategie, Startaufstellung */
+{const gs=gpStart;gpStart=function(){const c=gpCfg(),b=G65.brief;let keep=null;if(c.wx==='random'&&b){keep=c.wx;c.wx=b.wx}
+  try{gs.apply(this,arguments)}finally{if(keep)c.wx=keep;G65.wxR=null}
+  try{const g=G&&G.gp;if(!g)return;const me=g.me,S=gp65Strats(g.laps,g.wx==='rain'?'rain':g.wx),s=S.find(x=>x.id===c.strat)||S.find(x=>x.rec)||S[0];
+    gp65ApplyStrat(me,s,g.wx==='rain'?null:c.tyre);gp65AiStrats();g65Grid();
+    const st=me.plan.length?me.plan.map(x=>tl('Runde')+' '+x).join(tl(' und ')):tl('kein Stopp');
+    gpRadio(`${tl('Strategie')}: ${s.n}. ${tl('Startreifen')} ${tl(GP_TY[me.tyre].n)}, ${tl('Stopps geplant in')} ${st}. ${tl('Wir passen das im Rennen an.')}`)}catch(e){console.error(e)}}}
+{const ni=gpNetInit;gpNetInit=function(d){const r=ni.apply(this,arguments);try{const g=G&&G.gp;if(!g)return r;const me=g.me,S=gp65Strats(g.laps,g.wx==='rain'?'rain':g.wx),a=S.find(x=>x.rec)||S[0],b=S.find(x=>x!==a);
+    gp65ApplyStrat(me,a);if(g.net==='host')gp65AiStrats();g65Grid();
+    gpRadio(`${tl('Strategie-Vorschlag')}: ${a.n}, ${tl('Start auf')} ${tl(GP_TY[me.tyre].n)}. ${tl('Einverstanden?')}`,{rep:[[tl('Ja, so machen wir es'),()=>{}],[b?b.n:tl('Nein'),()=>{if(b&&!G.scRace.on)gp65ApplyStrat(me,b)}]],urgent:1})}catch(e){console.error(e)}return r}}
+/* ---------- Startaufstellung: Autos stehen, Crews verlassen die Strecke ---------- */
+function g65Grid(){const g=G.gp,R=G.scRace;R.t5=-7.5;g.crew=g.ents.map((e,k)=>({e,p:[[-11,9.5],[-11,-9.5],[13,7],[16,-6]].map(([x,z],i)=>({x,z,s:.8+Math.random()*.6,ph:Math.random()*6}))}));
+  banner(tl('STARTAUFSTELLUNG'),'warn');gpRc(`${tl('STARTAUFSTELLUNG')} · ${tl('Die Crews verlassen die Strecke – gleich gehen die Lampen an')}`,'info')}
+function g65CrewPos(c,q){const g=G.gp,R=G.scRace,o=c.e.o,k=clamp((R.t5+5.2)/3.6,0,1),side=Math.sign((o.d||0)+(q.z>0?.01:-.01))||1,edge=side*(HALF+34);
+  const d0=(o.d||0)+q.z,dd=d0+(edge-d0)*(k*k*(3-2*k))*q.s,x=q.x-k*6;return {dist:o.dist+x,d:clamp(dd,-HALF-40,HALF+40),k,walk:k>0&&k<1}}
+const g65GridOn=()=>{const R=G&&G.scRace,g=G&&G.gp;return !!(g&&g.crew&&R&&!R.on&&R.t5<-.6)};
+{const dr=drawRoadCar;drawRoadCar=function(){const r=dr.apply(this,arguments);try{if(g65GridOn()&&!G65.dr){G65.dr=1;requestAnimationFrame(()=>G65.dr=0);g65Crew2D()}}catch(e){console.error(e)}return r}}
+function g65Crew2D(){const c=ctx,g=G.gp,now=performance.now()/1000;
+  for(const cr of g.crew){const col=GP_T[cr.e.tid].c;for(const q of cr.p){const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d),bob=P.walk?Math.sin(now*9+q.ph)*.6:0;
+    c.save();c.translate(p.x,p.y);c.rotate(p.a+(P.walk?Math.sign(q.z)*Math.PI/2:0));c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(.6,.6,3.2,2.4,0,0,TAU);c.fill();
+    c.fillStyle=col;c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.5;c.beginPath();c.ellipse(0,bob,2.2,3,0,0,TAU);c.fill();c.stroke();c.fillStyle='#f0d2b4';c.beginPath();c.arc(0,bob,1.3,0,TAU);c.fill();c.restore()}}}
+{const ec=egoCars;egoCars=function(){const r=ec.apply(this,arguments);try{g65Crew3D()}catch(e){console.error(e)}return r}}
+function g65Crew3D(){const W=EGO.W;if(!W)return;const on=g65GridOn();
+  if(!on){if(EGO.c65){EGO.c65.parent&&EGO.c65.parent.remove(EGO.c65);EGO.c65=null}return}
+  if(!EGO.c65||EGO.c65W!==W){EGO.c65W=W;const grp=new THREE.Group(),hm=new THREE.MeshLambertMaterial({color:0xf0d2b4}),pm=new THREE.MeshLambertMaterial({color:0x22252b}),bg=new THREE.CylinderGeometry(.42,.5,1.6,8),lg=new THREE.CylinderGeometry(.18,.18,1.1,6),hg=new THREE.SphereGeometry(.34,10,8),mats=new Map();
+    for(const cr of G.gp.crew){const col=GP_T[cr.e.tid].c;if(!mats.has(col))mats.set(col,new THREE.MeshLambertMaterial({color:col}));cr.m=cr.p.map(()=>{const p=new THREE.Group(),b=new THREE.Mesh(bg,mats.get(col)),h=new THREE.Mesh(hg,hm),l1=new THREE.Mesh(lg,pm),l2=new THREE.Mesh(lg,pm);
+      b.position.y=1.9;h.position.y=3.0;l1.position.set(0,.55,.2);l2.position.set(0,.55,-.2);p.add(b,h,l1,l2);p.userData.l=[l1,l2];p.scale.setScalar(2.2);grp.add(p);return p})}
+    W.scene.add(grp);EGO.c65=grp}
+  const t=performance.now()/1000;for(const cr of G.gp.crew){if(!cr.m)continue;cr.p.forEach((q,i)=>{const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d),m=cr.m[i];let y=0;try{y=egoPose(p.x,p.y,P.dist,p.a).y}catch(_){}
+    m.position.set(p.x,y,p.y);m.rotation.y=-(p.a+(P.walk?Math.sign(q.z)*Math.PI/2:0));const sw=P.walk?Math.sin(t*9+q.ph)*.5:0;m.userData.l[0].rotation.z=sw;m.userData.l[1].rotation.z=-sw;m.visible=P.k<.999})}}
+/* „Leertaste: Lichter aus“ gehört nicht in den Grand Prix */
+{const bn=banner;banner=function(txt){if(G&&(G.gp||G.scRace)&&typeof txt==='string'&&/LEERTASTE|SPACE: LIGHTS/i.test(txt))return;return bn.apply(this,arguments)}}
+/* ---------- Start: Frühstart, Startphase ---------- */
+{const sd=scDriveStep;scDriveStep=function(dt,tg){const g=G&&G.gp,R=G&&G.scRace;
+  if(R&&R.sync&&!R.on)g65SyncStep(dt);
+  const was=R&&R.on;const r=sd.apply(this,arguments);
+  try{if(g&&R){const me=g.me,S=G.sc;
+    if(!R.on){if(R.t5>=1&&!me.js&&scInput().w){me.js=1;banner(tl('FRÜHSTART!'),'red');try{beep(220,.25,'square',.05)}catch(_){}}
+      if(me.js&&scInput().w)S.dist+=dt*5;
+      if(R.t5<-.6&&R.t5>-7.4&&!g.gridSaid){g.gridSaid=1;gpRadio(tl('Wir sind in der Startaufstellung. Bleib ruhig, Gas erst wenn die Lampen ausgehen.'))}}
+    if(R.on&&!was){if(me.js&&!me.jsPen){me.jsPen=1;gpPen(me,5,'Frühstart')}
+      if(g.net!=='client')for(const e of g.ents)if(!e.me&&!e.rem&&Math.random()<.012){gpPen(e,5,'Frühstart')}}}}catch(e){console.error(e)}
+  return r}}
+/* ---------- Synchroner Online-Start ---------- */
+{const sg=scmGo;scmGo=function(d){const r=sg.apply(this,arguments);try{const R=G&&G.scRace;if(R&&d&&!d.solo&&NET.role){R.sync=1;
+  if(NET.role==='host'){R.wait=true;R.rdy=new Set();R.waitT=0;R.syncT=0}else{R.got=false;const g0=G;[1200,3500].forEach(ms=>setTimeout(()=>{if(G===g0)try{netSend({t:'scrdy'})}catch(_){}},ms))}}}catch(e){console.error(e)}return r}}
+function g65SyncStep(dt){const R=G.scRace;
+  if(NET.role==='host'){if(R.wait){R.waitT+=dt;const need=(NET.players||[]).filter(p=>p.id!=='host'&&p.id!==NET.myId);if(need.every(p=>R.rdy.has(p.id))||R.waitT>15){R.wait=false}else{R.t5-=dt;if(!R.waitSaid){R.waitSaid=1;banner(tl('WARTE AUF ALLE SPIELER …'),'warn')}}}
+    R.syncT-=dt;if(R.syncT<=0){R.syncT=.25;try{netAll({t:'sclt',t5:R.t5,w:R.wait?1:0})}catch(_){}}}
+  else if(!R.got)R.t5-=dt}
+{const hm=hostMsg;hostMsg=function(conn,d){if(d&&d.t==='scrdy'){const R=G&&G.scRace;if(R&&R.rdy&&conn.pid)R.rdy.add(conn.pid);return}return hm(conn,d)}}
+{const cm=clientMsg;clientMsg=function(d){const R=G&&G.scRace;
+  if(d&&d.t==='sclt'){if(R&&!R.on&&isFinite(+d.t5)){R.got=true;const t=+d.t5+.05;if(Math.abs((R.t5||0)-t)>.08)R.t5=t}return}
+  if(d&&d.t==='sclgo'){if(R&&!R.on){R.got=true;R.t5=6+(R.dl||0)+.001}return}
+  return cm(d)}}
+{const sd=scDriveStep;scDriveStep=function(dt,tg){const R=G&&G.scRace,was=R&&R.on;const r=sd.apply(this,arguments);try{if(R&&R.sync&&!was&&R.on&&NET.role==='host')netAll({t:'sclgo'})}catch(_){}return r}}
+/* ---------- Strafen: Abdrängen zählt nicht als Track Limit ---------- */
+{const pp=phPair;phPair=function(a,b){try{if(G&&G.sc&&(a===G.sc||b===G.sc))G.sc.hitT=g65t()}catch(_){}return pp.apply(this,arguments)}}
+{const gr=gpRules;gpRules=function(dt){try{const g=G.gp,S=G.sc,me=g.me,t=g65t();if(!me.out&&!me.pit&&me.fin==null&&Math.abs(S.d||0)>HALF+5&&!me.tlOn){
+    const hit=t-(S.hitT||-99)<2.5,side=g.ents.some(e=>!e.me&&e.o&&gpOnTrack(e)&&Math.abs(mod(e.o.dist-S.dist+T.L/2,T.L)-T.L/2)<34&&Math.abs((e.o.d||0)-(S.d||0))<30);
+    if(hit||side){me.tlOn=true;if(t-(me.tlEx||-99)>12){me.tlEx=t;gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} ${tl('neben der Strecke')} – ${tl(hit?'nach Kontakt abgedrängt, keine Strafe':'Ausweichmanöver, keine Strafe')}`,'info')}}}}catch(_){}
+  return gr.apply(this,arguments)}}
+/* ---------- Nässe: Dreher auf Slicks, auch für dich ---------- */
+{const core=scDriveCore;scDriveCore=function(dt){const r=core.apply(this,arguments);try{const g=G&&G.gp,R=G.scRace;if(!g||!R||!R.on)return r;const me=g.me,S=G.sc,w=gpWx();
+  if(me.out||me.pit||G.scCrash)return r;const t=g65t(),k=scInput(),s=mod(S.dist,T.L),kc=Math.abs(scKAt(s)),v=S.v||0;
+  const risk=gpDry(me.tyre)?Math.max(0,w-.22)*1.6:me.tyre==='I'&&w>.8?(w-.8)*1.2:0;
+  if(risk>0&&t-(me.spinT65||-99)>7&&v>25){const lat=v*v*kc/(190*cq('g')*scGrip(s,v)),snap=k.w&&v<150&&kc>.003?.9:0,p=(Math.max(0,lat-.78)*3+snap)*risk*dt*2.2;
+    if(Math.random()<p){me.spinT65=t;const sg=(Math.random()<.5?-1:1);S.wr=(S.wr||0)+sg*(2.4+risk*2);S.v*=.8;banner(tl('DREHER!'),'red');gpYellow(S.dist,10);
+      if(t-(me.wetSaid||-99)>40){me.wetSaid=t;gpRadio(gpDry(me.tyre)?tl('Die Slicks haben keinen Grip auf dem Wasser! Intermediates? Komm rein.'):tl('Aquaplaning! Vorsicht, nimm etwas Tempo raus.'),gpDry(me.tyre)?{rep:[[tl('Box für Inter'),()=>{me.next='I';if(!me.box)gpBoxToggle();me.next='I'}],[tl('Ich bleibe draußen'),()=>{}]]}:undefined)}}}}catch(e){console.error(e)}return r}}
+/* ---------- G-Kräfte: realistische Werte ---------- */
+const G65G={lat:0,lon:0,y:0,v:0};
+{const core=scDriveCore;scDriveCore=function(dt){const S=G&&G.sc,v0=S?S.v||0:0,y0=S?(S.yaw||0)+(S.sy||0):0;const r=core.apply(this,arguments);try{if(!S||!dt||!phOn())return r;
+  const v=S.v||0,s=mod(S.dist,T.L),kc=scKAt(s),dy=((S.yaw||0)+(S.sy||0)-y0)/dt,lat=v*(v*kc+clamp(dy,-3,3)),aL=(v-v0)/dt,b=G.scCar&&G.scCar.S&&G.scCar.S.body;
+  const pk=b==='f1'?{l:3.1,b:4.6,a:1.5}:b==='proto'?{l:2.4,b:3.2,a:1.2}:b==='gt'||b==='hyper'||b==='wedge'?{l:1.5,b:1.5,a:.9}:{l:1.05,b:1.05,a:.55};
+  const latG=clamp(lat/(190*cq('g'))*pk.l*(G.wet>.3?.85:1),-6.5,6.5),lonG=aL<0?clamp(aL/(200*cq('b'))*pk.b,-6.5,0):clamp(aL/(78*cq('a'))*pk.a,0,2.5);
+  const f=Math.min(1,dt*7);G65G.lat+=(latG-G65G.lat)*f;G65G.lon+=(lonG-G65G.lon)*f;if(G.scCrash){G65G.lat=G65G.lon=0}}catch(_){}return r}}
+/* ---------- Anzeige: G-Kräfte + skizzierte Schadensansicht ---------- */
+function g65Col(v){return v<.08?'#3ddc84':v<.3?'#b5e655':v<.55?'#ffd34d':v<.8?'#ff8a00':'#ff3b4e'}
+phHud=function(){let el=$('phx63');const on=phOn()&&!G.ended&&!document.body.classList.contains('hl62on');
+  if(!on){if(el)el.classList.add('hide');return}
+  if(!el){el=document.createElement('div');el.id='phx63';document.body.appendChild(el)}
+  if(!el.querySelector('canvas.g65')){el.innerHTML='<canvas class="g65" width="640" height="264"></canvas>';el.classList.add('g65P')}el.classList.remove('hide');
+  const cv=el.firstChild,c=cv.getContext('2d'),W=320,H=132,S=G.sc,d=S.dz,z=d?d.z:{fl:0,fr:0,rl:0,rr:0,l:0,r:0},eng=d?d.eng:0,acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#e10600';
+  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+  /* G-Meter */
+  const cx=58,cy=60,R=44;c.lineWidth=1;for(const [r,a] of [[R,.22],[R*2/3,.12],[R/3,.12]]){c.strokeStyle=`rgba(255,255,255,${a})`;c.beginPath();c.arc(cx,cy,r,0,TAU);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.1)';c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.moveTo(cx,cy-R);c.lineTo(cx,cy+R);c.stroke();
+  c.fillStyle='rgba(255,255,255,.35)';c.font="600 8px 'Titillium Web',sans-serif";c.textAlign='center';c.fillText('2',cx+R/3+5,cy-2);c.fillText('4',cx+R*2/3+5,cy-2);c.fillText('6',cx+R+5,cy-2);
+  const gx=clamp(G65G.lat/6,-1,1)*R,gy=clamp(G65G.lon/6,-1,1)*R;G65G.tr=(G65G.tr||[]);G65G.tr.push([gx,gy]);if(G65G.tr.length>26)G65G.tr.shift();
+  c.strokeStyle=acc;c.globalAlpha=.35;c.lineWidth=2;c.beginPath();G65G.tr.forEach(([x,y],i)=>i?c.lineTo(cx+x,cy+y):c.moveTo(cx+x,cy+y));c.stroke();c.globalAlpha=1;
+  c.fillStyle=acc;c.shadowColor=acc;c.shadowBlur=8;c.beginPath();c.arc(cx+gx,cy+gy,5.5,0,TAU);c.fill();c.shadowBlur=0;
+  const tot=Math.hypot(G65G.lat,G65G.lon);c.fillStyle='#fff';c.font="italic 900 16px 'Titillium Web',sans-serif";c.textAlign='center';c.fillText(tot.toFixed(1).replace('.',',')+' G',cx,H-6);
+  c.font="700 8px 'Titillium Web',sans-serif";c.fillStyle='#a9adba';c.textAlign='left';c.fillText(tl('QUER')+' '+Math.abs(G65G.lat).toFixed(1).replace('.',','),4,10);c.textAlign='right';c.fillText((G65G.lon<0?tl('BREMS'):tl('BESCHL'))+' '+Math.abs(G65G.lon).toFixed(1).replace('.',','),116,10);
+  /* Auto von oben, skizziert */
+  const ox=170,oy=8,f1=(G.scCar&&G.scCar.S&&G.scCar.S.body)==='f1';c.lineJoin='round';
+  const part=(v,path,fill)=>{c.beginPath();path();c.fillStyle=fill||g65Col(v);c.globalAlpha=v<.08?.28:.5+Math.min(.45,v*.6);c.fill();c.globalAlpha=1;c.strokeStyle='rgba(235,238,245,.85)';c.lineWidth=1.1;c.stroke();
+    c.save();c.translate(.7,.5);c.strokeStyle='rgba(235,238,245,.25)';c.lineWidth=.7;c.stroke();c.restore()};
+  const rr=(x,y,w,h,r)=>()=>{c.roundRect?c.roundRect(ox+x,oy+y,w,h,r):c.rect(ox+x,oy+y,w,h)};
+  if(f1){part(z.fl,rr(-30,0,29,7,2));part(z.fr,rr(1,0,29,7,2));
+    part(Math.max(z.fl,z.fr)*.6,()=>{c.moveTo(ox-5,oy+7);c.lineTo(ox+5,oy+7);c.lineTo(ox+8,oy+40);c.lineTo(ox-8,oy+40);c.closePath()});
+    part(z.fl,rr(-31,14,11,21,3));part(z.fr,rr(20,14,11,21,3));
+    c.strokeStyle='rgba(235,238,245,.5)';c.lineWidth=.8;c.beginPath();c.moveTo(ox-20,oy+20);c.lineTo(ox-7,oy+26);c.moveTo(ox-20,oy+30);c.lineTo(ox-8,oy+33);c.moveTo(ox+20,oy+20);c.lineTo(ox+7,oy+26);c.moveTo(ox+20,oy+30);c.lineTo(ox+8,oy+33);c.stroke();
+    part(z.l,()=>{c.moveTo(ox-9,oy+46);c.lineTo(ox-22,oy+52);c.lineTo(ox-21,oy+84);c.lineTo(ox-9,oy+92);c.closePath()});part(z.r,()=>{c.moveTo(ox+9,oy+46);c.lineTo(ox+22,oy+52);c.lineTo(ox+21,oy+84);c.lineTo(ox+9,oy+92);c.closePath()});
+    part(eng,()=>{c.moveTo(ox-8,oy+40);c.lineTo(ox+8,oy+40);c.lineTo(ox+9,oy+92);c.lineTo(ox+4,oy+104);c.lineTo(ox-4,oy+104);c.lineTo(ox-9,oy+92);c.closePath()},d&&d.fail?'#ff3b4e':null);
+    c.strokeStyle='rgba(235,238,245,.9)';c.lineWidth=1.1;c.beginPath();c.ellipse(ox,oy+46,5,8,0,0,TAU);c.stroke();c.beginPath();c.moveTo(ox-7,oy+40);c.quadraticCurveTo(ox,oy+33,ox+7,oy+40);c.stroke();
+    part(z.rl,rr(-33,84,13,24,3));part(z.rr,rr(20,84,13,24,3));part(z.rl,rr(-25,110,24,8,2));part(z.rr,rr(1,110,24,8,2))}
+  else{part(Math.max(z.fl,z.fr)*.5,rr(-22,2,44,112,14),'#3a404c');part(z.fl,rr(-22,2,21,22,10));part(z.fr,rr(1,2,21,22,10));part(z.l,rr(-24,30,8,56,3));part(z.r,rr(16,30,8,56,3));
+    part(eng,rr(-12,6,24,18,5),d&&d.fail?'#ff3b4e':null);part(0,rr(-14,34,28,44,7),'#1b2230');part(z.rl,rr(-22,92,21,22,10));part(z.rr,rr(1,92,21,22,10));
+    for(const [x,y] of [[-27,12],[22,12],[-27,90],[22,90]]){c.fillStyle='#0c0d10';c.strokeStyle='rgba(235,238,245,.7)';c.beginPath();rr(x,y,5,16,2)();c.fill();c.stroke()}}
+  /* Werte */
+  const g=G.gp,me=g&&g.me,rows=[[tl('Frontflügel / VL·VR'),Math.max(z.fl,z.fr),`${Math.round(z.fl*100)}·${Math.round(z.fr*100)}`],[tl('Seiten L·R'),Math.max(z.l,z.r),`${Math.round(z.l*100)}·${Math.round(z.r*100)}`],
+    [tl('Heck / HL·HR'),Math.max(z.rl,z.rr),`${Math.round(z.rl*100)}·${Math.round(z.rr*100)}`],[d&&d.fail?tl('MOTOR DEFEKT'):tl('Motor'),eng,d&&d.fail?'✕':Math.round(eng*100)+' %']];
+  if(me&&me.tyre)rows.push([tl('Reifen')+' '+tl(GP_TY[me.tyre].n),me.wear,Math.round(Math.max(0,1-me.wear)*100)+' %']);
+  c.textAlign='left';rows.forEach(([n,v,t],i)=>{const y=14+i*23;c.fillStyle='#a9adba';c.font="700 8.5px 'Titillium Web',sans-serif";c.fillText(n.toUpperCase(),222,y);
+    c.fillStyle='rgba(255,255,255,.08)';c.fillRect(222,y+4,64,4);c.fillStyle=g65Col(i===4?Math.max(0,v-.2):v);c.fillRect(222,y+4,64*clamp(i===4?1-v:v,0,1),4);c.fillStyle='#fff';c.font="900 10px 'Titillium Web',sans-serif";c.textAlign='right';c.fillText(t,316,y+9);c.textAlign='left'})}
+/* ---------- KI: Strafen, Funk der Gegner ---------- */
+function g65AiTick(){const g=G.gp,R=G.scRace,t=R.t;if(!R.on||g.chk||g.net==='client')return;
+  for(const e of g.ents){if(e.me||e.rem||!gpOnTrack(e))continue;
+    if(Math.random()<.0014*(.4+e.ag)*(g.flag==='green'?1:.2)){e.tlw=(e.tlw||0)+1;if(e.tlw===3)gpRc(`${tl('SCHWARZ-WEISSE FLAGGE')} · ${esc(e.code)} – ${tl('letzte Warnung wegen Streckenbegrenzung')}`,'warn');else if(e.tlw>=4&&(e.tlw-4)%3===0)gpPen(e,5,'Streckenbegrenzung mehrfach verletzt')}
+    if(e.pit===1&&!e.pit65){e.pit65=1;if(Math.random()<.02)gpPen(e,5,'Zu schnell in der Boxengasse')}if(e.pit===0)e.pit65=0;
+    if(gpDry(e.tyre)&&gpWx()>.3&&Math.random()<(gpWx()-.25)*.03&&!(e.spinT>0)){gpSpin(e);gpRc(`${tl('DREHER')} · ${esc(e.code)} ${tl('auf Slicks im Nassen')}`,'warn')}
+    if(e.wear>.82&&!e.radW&&Math.random()<.2){e.radW=1;gpRc(`${tl('FUNK')} · ${esc(e.code)}: „${tl(pick(['Meine Reifen sind am Ende!','Die Hinterreifen sind weg, ich habe keinen Grip.','Wie lange noch auf diesen Reifen?']))}“`,'radio')}
+    if(e.wear<.2)e.radW=0;
+    if(e.pit===1&&!e.radB&&Math.random()<.25){e.radB=1;gpRc(`${tl('FUNK')} · ${esc(e.code)}: „${tl('Box, box.')}“ – ${tl('Plan')}: ${e.splan&&e.splan[e.stops+1]?tl(GP_TY[e.splan[e.stops+1]].n):tl(GP_TY[gpRec(e)].n)}`,'radio')}if(e.pit===0)e.radB=0}}
+/* ---------- Funk: Strategie, Gegner, Teamkollege ---------- */
+function g65Est(e){const g=G.gp;const left=Math.max(0,(e.plan?e.plan.length:gpNeed())-e.stops);return (e.gap||0)+left*21+(e.pen||0)}
+function g65Talk(){const g=G.gp,me=g.me,R=G.scRace,t=R.t;if(!R.on||me.out||me.fin!=null||g.chk||me.pit)return;g.tt=g.tt||{};
+  const O=gpOrder(),P=O.indexOf(me)+1,ah=O[P-2],bh=O[P],rl=g.laps-me.lapsDone,cd=(k,s)=>t-(g.tt[k]||-999)>=s,say=(k,txt,o)=>{g.tt[k]=t;gpRadio(txt,o)};
+  const busy=g.rad||(g.radq&&g.radq.length)||t-(g.talkT||-99)<9;
+  /* Gegner-Stopps (außer direkt vor/hinter dir – das macht der Renningenieur sofort) */
+  for(const e of O.slice(0,12)){if(e.me||e===ah||e===bh)continue;if(e.s65==null)e.s65=e.stops;if(e.stops>e.s65){e.s65=e.stops;if(!busy&&cd('rstop',14)){const left=(e.plan?e.plan.length:1)-e.stops;
+    say('rstop',`${e.code} (P${O.indexOf(e)+1}) ${tl('war an der Box: jetzt')} ${tl(GP_TY[e.tyre].n)}. `+(left<=0?tl('Das sieht nach dem letzten Stopp aus.'):`${tl('Wir erwarten noch')} ${left} ${tl(left===1?'Stopp':'Stopps')}.`));return}}}
+  if(busy)return;
+  if(me.lapsDone>=1&&!g.st65){g.st65=1;const top=O.slice(0,8).filter(e=>!e.me),cnt={};top.forEach(e=>cnt[e.tyre]=(cnt[e.tyre]||0)+1);const main=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    say('st',`${tl('Startreifen vorne')}: ${top.slice(0,5).map(e=>e.code+' '+e.tyre).join(', ')}. ${tl('Die meisten fahren')} ${tl(GP_TY[main].n)} – `+(main==='S'?tl('wir rechnen mit frühen Stopps.'):main==='H'?tl('die wollen lange draußen bleiben.'):tl('das deutet auf ähnliche Strategien wie unsere hin.')));return}
+  /* Gegner vor dir baut ab → Undercut oder Overcut */
+  if(ah&&!ah.pit&&ah.wear>.62&&ah.plan&&ah.stops<ah.plan.length&&Math.max(0,me.gap-ah.gap)<4.5&&rl>4&&!me.box&&cd('pred',60)){
+    say('pred',`${ah.code} ${tl('baut ab – seine Reifen haben nur noch')} ${Math.round((1-ah.wear)*100)} %. ${tl('Wir erwarten seinen Stopp in 1–2 Runden. Undercut jetzt oder Overcut?')}`,{rep:[[tl('Undercut: Box'),()=>{if(!me.box)gpBoxToggle()}],[tl('Overcut: draußen'),()=>{g.mode='push';if(me.plan&&me.plan[me.stops]!=null)me.plan[me.stops]=Math.min(g.laps-2,me.plan[me.stops]+2)}]]});return}
+  /* Teamkollege */
+  const mate=g.ents.find(e=>!e.me&&e.tid===me.tid&&e.o&&gpOnTrack(e));
+  if(mate&&ah===mate&&!mate.rem&&Math.max(0,me.gap-mate.gap)<1.3&&me.last&&mate.last&&me.last<mate.last-.15&&cd('mate',80)){
+    say('mate',`${mate.code} ${tl('ist vor dir, aber du bist')} ${f1s(mate.last-me.last)} s ${tl('pro Runde schneller. Sollen wir ihn anweisen, dich vorbeizulassen?')}`,{rep:[[tl('Ja, Teamorder'),()=>{mate.yieldT=g65t()+7;gpRc(`${tl('FUNK')} · ${esc(mate.code)}: „${tl('Verstanden, ich lasse ihn vorbei.')}“`,'radio')}],[tl('Nein, ich schaffe das'),()=>{}]]});return}
+  if(mate&&cd('mateI',150)&&me.lapsDone>=3){const mp=O.indexOf(mate)+1;say('mateI',`${tl('Info')}: ${mate.code} ${tl('liegt auf')} P${mp}, ${mate.strat?tl('Strategie')+': '+mate.strat.n:tl(GP_TY[mate.tyre].n)}.`);return}
+  /* Verlängern, wenn die Reifen noch gut sind */
+  const pl=me.plan&&me.plan[me.stops];
+  if(pl&&me.lapsDone+1>=pl-1&&me.wear<.45&&rl>6&&cd('ext',120)&&!(g.ext65||{})[me.stops]){(g.ext65=g.ext65||{})[me.stops]=1;
+    say('ext',`${tl('Deine Reifen sind noch gut')} (${Math.round((1-me.wear)*100)} %). ${tl('Sollen wir den Stint um drei Runden verlängern? Das gibt dir am Ende frischere Reifen.')}`,{rep:[[tl('Ja, verlängern'),()=>{me.plan[me.stops]=Math.min(g.laps-2,pl+3)}],[tl('Nach Plan'),()=>{}]]});return}
+  /* Strategie-Prognose */
+  if(me.lapsDone>=2&&cd('prog',75)&&rl>3){const mine=g65Est(me),others=O.filter(e=>!e.me&&!e.out).map(g65Est),est=1+others.filter(x=>x<mine).length,left=Math.max(0,(me.plan?me.plan.length:0)-me.stops);
+    const nx=left&&me.plan?me.plan[me.stops]:null;say('prog',`${tl('Strategie-Update')}: P${P}. `+(nx?`${tl('Stopp in Runde')} ${nx} ${tl('auf')} ${tl(GP_TY[gpRec(me)].n)}. `:tl('Kein Stopp mehr geplant. '))+`${tl('Nach allen Stopps rechnen wir mit')} P${est}.`+(est<P?' '+tl('Die anderen müssen noch rein!'):est>P?' '+tl('Wir müssen Zeit gutmachen.'):''));return}
+  /* Strategie eines Gegners */
+  if(cd('rstrat',95)&&me.lapsDone>=2){const cand=O.slice(Math.max(0,P-4),P+3).filter(e=>!e.me&&e.strat&&!e.rem);const e=cand[Math.floor(Math.random()*cand.length)];
+    if(e){const left=Math.max(0,e.plan.length-e.stops);say('rstrat',`${tl('Info zu')} ${e.code} (P${O.indexOf(e)+1}): ${tl('auf')} ${tl(GP_TY[e.tyre].n)}, `+(left?`${tl('muss noch')} ${left}× ${tl('an die Box')}${e.plan[e.stops]?' ('+tl('etwa Runde')+' '+e.plan[e.stops]+')':''}.`:tl('kein Stopp mehr geplant.')));return}}}
+{const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g65AiTick()}catch(e){console.error(e)}try{g65Talk()}catch(e){console.error(e)}return r}}
+/* RC-Box: Funk-Mitschnitte der Gegner anders einfärben */
+document.head.insertAdjacentHTML('beforeend',`<style>#gpRc .radio{border-left-color:#8fb4ff!important}</style>`);
+/* ---------- Online-Lobby: Rundenregler ---------- */
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl');if(!p||!SCM.gp||NET.role!=='host')return r;const s=p.querySelector('[data-gpno^="laps:"]');if(!s)return r;const box=s.closest('.seg'),v=clamp(+gpNetCfg().laps||10,3,40);
+  box.outerHTML=`<div class="g65nL"><b id="g65nLapN">${v}</b><input type="range" min="3" max="40" step="1" value="${v}" id="g65nLaps" class="g65R" style="--p:${(v-3)/37*100}%"></div>`}catch(e){console.error(e)}return r}}
+{const nh=gpNetHost;gpNetHost=function(){const r=nh.apply(this,arguments);try{GPN.cfg.laps=clamp(+gpCfg().laps||10,3,40);sclSend();sclRender()}catch(_){}return r}}
+Object.assign(EN,{'EINZELSPIELER':'SINGLE PLAYER','Gegen 19 KI-Fahrer':'Against 19 AI drivers','ONLINE':'ONLINE','Mit Freunden in einer Lobby':'With friends in a lobby','Pflichtstopp':'mandatory stop','Pflichtstopps':'mandatory stops','kein Pflichtstopp':'no mandatory stop',
+ 'WEITER: STRATEGIE-BRIEFING':'NEXT: STRATEGY BRIEFING','Eigene GP-Lobby':'Your own GP lobby','GP-LOBBY ERÖFFNEN':'OPEN GP LOBBY','Offene Grand-Prix-Lobbies':'Open Grand Prix lobbies','Gerade ist keine Grand-Prix-Lobby offen. Eröffne selbst eine!':'No Grand Prix lobby is open right now. Open one yourself!',
+ 'Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.':'You choose track, laps and weather. Friends join, free seats are driven by AI.','STRATEGIE-BRIEFING':'STRATEGY BRIEFING','STRATEGIE WÄHLEN':'CHOOSE STRATEGY','EMPFOHLEN':'RECOMMENDED','ZUR STARTAUFSTELLUNG':'TO THE GRID',
+ 'STARTAUFSTELLUNG':'STARTING GRID','FRÜHSTART!':'JUMP START!','Frühstart':'jump start','DREHER!':'SPIN!','QUER':'LAT','BREMS':'BRAKE','BESCHL':'ACCEL','Frontflügel / VL·VR':'Front wing / FL·FR','Seiten L·R':'Sides L·R','Heck / HL·HR':'Rear / RL·RR','Motor':'Engine','Reifen':'Tyres',
+ 'WARTE AUF ALLE SPIELER …':'WAITING FOR ALL PLAYERS …','FUNK':'RADIO','nach Kontakt abgedrängt, keine Strafe':'forced off after contact, no penalty','Ausweichmanöver, keine Strafe':'avoiding action, no penalty','neben der Strecke':'off track','Zu schnell in der Boxengasse':'speeding in the pit lane',
+ 'Renningenieur':'Race engineer','Wir empfehlen':'We recommend','Abweichung vom Plan: Du startest auf':'Off plan: you start on','statt':'instead of','Die Stopps bleiben wie geplant.':'Stops stay as planned.','Stopp R.':'Stop L','Kein Stopp':'No stop'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
