@@ -1953,6 +1953,38 @@ a{color:var(--acc)}
 #lHome .rlBd b{font-weight:900!important;font-style:italic}
 #lHome .rlBd i{color:var(--acc)!important;letter-spacing:.1em!important;font-weight:700}
 #lHome .rlBig em{letter-spacing:.01em!important;font-weight:800!important}
+/* =====================================================================
+   64.2 – Startmenü: abgerundete Kacheln mit umlaufendem Lichtrand und
+          Glanz, Streckenkachel mit sauberer Vorschau
+   ===================================================================== */
+@property --hA{syntax:'<angle>';inherits:false;initial-value:0deg}
+#lHome .hm{border-radius:16px!important;overflow:hidden;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.075) 48%,rgba(255,255,255,.02) 54%,transparent 62%) 120% 0/260% 100% no-repeat,linear-gradient(160deg,#1d1d28,#13131a 70%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.35)!important;
+  transition:background-position .9s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s!important}
+/* umlaufender Lichtrand: dreht sich langsam, Spiegelung in Akzentfarbe */
+#lHome .hm:before{content:""!important;position:absolute!important;inset:0!important;border:0!important;border-radius:16px!important;padding:1.6px;z-index:3;pointer-events:none;opacity:.85;transform:none!important;
+  background:conic-gradient(from var(--hA),rgba(255,255,255,.07) 0deg,rgba(255,255,255,.07) 200deg,rgba(var(--accR),.55) 250deg,#fff 282deg,rgba(var(--accR),.9) 300deg,rgba(255,255,255,.07) 340deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)!important;
+  animation:hRing 9s linear infinite}
+#lHome .hm:nth-child(2n):before{animation-duration:11s;animation-direction:reverse}
+#lHome .hm:nth-child(3n):before{animation-delay:-4s}
+#lHome .hm:nth-child(4n+1):before{animation-delay:-7s}
+@keyframes hRing{to{--hA:360deg}}
+#lHome .hm:hover,#lHome .hm:focus-visible{background-position:-60% 0,0 0!important;transform:perspective(900px) rotateX(2.5deg) rotateY(-2.5deg) translateY(-3px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.55),0 0 26px rgba(var(--accR),.18)!important}
+#lHome .hm:hover:before,#lHome .hm:focus-visible:before{opacity:1;animation-duration:3.2s}
+#lHome .hDock,#lHome .hDock:before{border-radius:12px!important}
+#lHome .hHalf{border-radius:12px}
+@media (prefers-reduced-motion:reduce){#lHome .hm:before{animation:none}#lHome .hm:hover{transform:translateY(-2px)!important}}
+
+/* Streckenkachel: Vorschau rechts in fester Größe, Text links – nichts mehr übereinander */
+#lHome .hTrk.hasMini .hArt{display:none!important}
+#lHome .hTrk.hasMini .hTx{left:18px!important;right:auto!important;max-width:44%!important}
+#lHome .hTrk .hMini{left:auto!important;right:12px!important;top:8px!important;bottom:8px!important;transform:none!important;width:auto!important;max-width:54%;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+#lHome .hMini .hmr{height:calc(100% - 20px)!important;width:auto!important;max-width:100%;aspect-ratio:240/150;flex:none;border-radius:10px!important;border-color:rgba(255,255,255,.14)!important;background:#0e0e14!important}
+#lHome .hMini .hmr canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:none!important}
+#lHome .hMini .hmrN{font-size:11.5px;max-width:100%}
 </style>
 </head>
 <body>
@@ -6320,7 +6352,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='64.1';
+const GAMEVER='64.2';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
