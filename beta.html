@@ -2062,6 +2062,39 @@ a{color:var(--acc)}
 #phx63.g65P canvas{display:block;width:320px!important;height:132px!important}
 #gpRadio.gr63{bottom:162px!important}
 @media (max-width:760px){.g65Modes,.g65On{grid-template-columns:1fr}.g65M{padding:14px}.g65M b{font-size:18px}#phx63.g65P{transform:scale(.72);transform-origin:right bottom;right:8px!important}}
+/* 65.3: Regler mit sichtbarer Schiene */
+.gp65 .g65R,.g65R{height:10px!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)!important;
+  background:linear-gradient(90deg,var(--acc) 0 var(--p),rgba(255,255,255,.22) var(--p) 100%)!important}
+/* Online-Lobby wie Einzelspieler */
+.g66Net .g65Grid{display:grid!important}.g66Net .g65C h4{margin-top:12px}
+/* Podium */
+#g66Pod{position:fixed;inset:0;z-index:300;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#2a2f45 0%,#0d0f18 55%,#05060a 100%);animation:g66In .6s ease both}
+#g66Pod.out{animation:g66Out .6s ease both}
+@keyframes g66In{from{opacity:0}}@keyframes g66Out{to{opacity:0}}
+#g66Pod canvas{position:absolute;inset:0;pointer-events:none;z-index:5}
+.g66L{position:absolute;top:-20%;width:34vw;height:140%;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 70%);filter:blur(8px);transform-origin:50% 0;mix-blend-mode:screen}
+.g66L1{left:8%;animation:g66Sw 6s ease-in-out infinite alternate}.g66L2{right:8%;animation:g66Sw 7s ease-in-out infinite alternate-reverse}
+@keyframes g66Sw{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
+.g66H{position:absolute;top:7%;left:0;right:0;text-align:center;animation:g66Up .8s .2s both}
+.g66H small{display:block;font:800 13px 'Titillium Web',sans-serif;letter-spacing:.2em;color:#a9adba}.g66H b{font:italic 900 clamp(30px,5vw,56px) 'Titillium Web',sans-serif;color:#fff;letter-spacing:.04em;text-shadow:0 0 30px rgba(var(--accR),.6)}
+.g66Stage{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:clamp(6px,1.5vw,18px)}
+.g66P{display:flex;flex-direction:column;align-items:center;width:clamp(110px,18vw,200px)}
+.g66Blk{width:100%;display:flex;justify-content:center;align-items:flex-start;padding-top:10px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#e9ebf2,#9ea3b3);box-shadow:inset 0 -12px 20px rgba(0,0,0,.25),0 0 40px rgba(255,255,255,.08);transform-origin:50% 100%;animation:g66Rise .9s cubic-bezier(.2,.9,.3,1.2) both}
+.g66Blk b{font:italic 900 clamp(32px,5vw,56px)/1 'Titillium Web',sans-serif;color:#1a1d27}
+.g66P1 .g66Blk{height:clamp(120px,22vh,200px);animation-delay:1.6s}.g66P2 .g66Blk{height:clamp(90px,16vh,150px);animation-delay:1s}.g66P3 .g66Blk{height:clamp(60px,11vh,105px);animation-delay:.6s}
+.g66P1 .g66Blk{background:linear-gradient(180deg,#ffe58a,#c99a1c)}
+@keyframes g66Rise{from{transform:scaleY(0)}}
+.g66Fig{width:clamp(56px,8vw,90px);animation:g66Walk 1s ease-out both}.g66P1 .g66Fig{animation-delay:2.5s}.g66P2 .g66Fig{animation-delay:1.9s}.g66P3 .g66Fig{animation-delay:1.5s}
+@keyframes g66Walk{from{opacity:0;transform:translateY(-60px)}}
+.g66Fig svg{display:block;width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.g66Arm{transform-origin:44px 40px;animation:g66Lift 1.2s ease-in-out infinite alternate}.g66P1 .g66Arm{animation-delay:3.4s}
+@keyframes g66Lift{from{transform:rotate(20deg)}to{transform:rotate(-12deg)}}
+.g66N{margin-top:8px;text-align:center;animation:g66Up .6s both}.g66P1 .g66N{animation-delay:2.8s}.g66P2 .g66N{animation-delay:2.2s}.g66P3 .g66N{animation-delay:1.8s}
+.g66N b{display:block;font:800 clamp(12px,1.5vw,16px) 'Titillium Web',sans-serif;color:#fff;white-space:nowrap}.g66N span{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:5px;background:var(--tc);color:#fff;font:700 11px 'Titillium Web',sans-serif;box-shadow:0 0 0 1px var(--t2)}
+@keyframes g66Up{from{opacity:0;transform:translateY(16px)}}
+.g66Skip{position:absolute;right:20px;bottom:20px;z-index:6}
+#gpRes.g66Wait{visibility:hidden}
+@media (max-width:700px){.g66Skip{bottom:auto;top:calc(var(--sat,0px) + 10px);right:10px;padding:8px 14px;font-size:13px}.g66H{top:12%}}
 </style>
 </head>
 <body>
@@ -6429,7 +6462,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.2';
+const GAMEVER='65.3';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16222,7 +16255,7 @@ gpRender=function(){const p=$('lGp');if(!p)return;const c=gpCfg(),mode=c.mode===
   const IC2=`<svg viewBox="0 0 64 40"><circle cx="32" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 20h32M32 4c8 9 8 23 0 32M32 4c-8 9-8 23 0 32" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="4" fill="currentColor"/><circle cx="54" cy="31" r="4" fill="currentColor"/></svg>`;
   let body='';
   if(mode==='solo'){const lp=clamp(+c.laps||10,3,70),need=lp>=25?2:lp>=6?1:0;
-    body=`<h4>${tl('DEIN TEAM')}</h4><div class="gpTeams">${GP_T.map((t,i)=>`<button class="gpTm ${c.team===i?'on':''}" data-gps="team:${i}" style="--c:${t.c};--c2:${t.c2}"><s></s><b>${esc(t.n)}</b><span>${'▮'.repeat(Math.round((t.p-.96)*125))}</span></button>`).join('')}</div>
+    body=`<h4>${tl('DEIN TEAM')}</h4><div class="gpTeams">${GP_T.map((t,i)=>`<button class="gpTm ${c.team===i?'on':''}" data-gps="team:${i}" style="--c:${t.c};--c2:${t.c2}"><s></s><b>${esc(t.n)}</b></button>`).join('')}</div>
      <h4>${tl('STRECKE')}</h4><div class="g65Trk">${TRACKS.map((t,i)=>`<button class="g65T ${+c.track===i?'on':''}" data-gps="track:${i}"><img alt="" src="${g65TrkPrev(i)}"><b>${esc(t.name)}</b><span>${esc(String(t.km||'').replace('.',','))} km</span></button>`).join('')}</div>
      <div class="g65Grid">
       <div class="g65C g65Laps"><h4>${tl('RUNDEN')}</h4><div class="g65LapV"><b id="g65LapN">${lp}</b><span id="g65LapI">${need?need+' '+tl(need===1?'Pflichtstopp':'Pflichtstopps'):tl('kein Pflichtstopp')}</span></div>
@@ -16327,9 +16360,8 @@ function g65SyncStep(dt){const R=G.scRace;
   return cm(d)}}
 {const sd=scDriveStep;scDriveStep=function(dt,tg){const R=G&&G.scRace,was=R&&R.on;const r=sd.apply(this,arguments);try{if(R&&R.sync&&!was&&R.on&&NET.role==='host')netAll({t:'sclgo'})}catch(_){}return r}}
 /* ---------- Strafen: Abdrängen zählt nicht als Track Limit ---------- */
-{const pp=phPair;phPair=function(a,b){try{if(G&&G.sc&&(a===G.sc||b===G.sc))G.sc.hitT=g65t()}catch(_){}return pp.apply(this,arguments)}}
 {const gr=gpRules;gpRules=function(dt){try{const g=G.gp,S=G.sc,me=g.me,t=g65t();if(!me.out&&!me.pit&&me.fin==null&&Math.abs(S.d||0)>HALF+5&&!me.tlOn){
-    const hit=t-(S.hitT||-99)<2.5,side=g.ents.some(e=>!e.me&&e.o&&gpOnTrack(e)&&Math.abs(mod(e.o.dist-S.dist+T.L/2,T.L)-T.L/2)<34&&Math.abs((e.o.d||0)-(S.d||0))<30);
+    const hit=t-(S.hitByT||-99)<2.5,side=g.ents.some(e=>!e.me&&e.o&&gpOnTrack(e)&&Math.abs(mod(e.o.dist-S.dist+T.L/2,T.L)-T.L/2)<16&&Math.abs((e.o.d||0)-(S.d||0))<26&&Math.abs(e.o.d||0)<Math.abs(S.d||0)&&Math.sign(e.o.d||0)===Math.sign(S.d||0));
     if(hit||side){me.tlOn=true;if(t-(me.tlEx||-99)>12){me.tlEx=t;gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} ${tl('neben der Strecke')} – ${tl(hit?'nach Kontakt abgedrängt, keine Strafe':'Ausweichmanöver, keine Strafe')}`,'info')}}}}catch(_){}
   return gr.apply(this,arguments)}}
 /* ---------- Nässe: Dreher auf Slicks, auch für dich ---------- */
@@ -16358,7 +16390,7 @@ phHud=function(){let el=$('phx63');const on=phOn()&&!G.ended&&!document.body.cla
   const cx=58,cy=60,R=44;c.lineWidth=1;for(const [r,a] of [[R,.22],[R*2/3,.12],[R/3,.12]]){c.strokeStyle=`rgba(255,255,255,${a})`;c.beginPath();c.arc(cx,cy,r,0,TAU);c.stroke()}
   c.strokeStyle='rgba(255,255,255,.1)';c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.moveTo(cx,cy-R);c.lineTo(cx,cy+R);c.stroke();
   c.fillStyle='rgba(255,255,255,.35)';c.font="600 8px 'Titillium Web',sans-serif";c.textAlign='center';c.fillText('2',cx+R/3+5,cy-2);c.fillText('4',cx+R*2/3+5,cy-2);c.fillText('6',cx+R+5,cy-2);
-  const gx=clamp(G65G.lat/6,-1,1)*R,gy=clamp(G65G.lon/6,-1,1)*R;G65G.tr=(G65G.tr||[]);G65G.tr.push([gx,gy]);if(G65G.tr.length>26)G65G.tr.shift();
+  const gx=-clamp(G65G.lat/6,-1,1)*R,gy=clamp(G65G.lon/6,-1,1)*R;G65G.tr=(G65G.tr||[]);G65G.tr.push([gx,gy]);if(G65G.tr.length>26)G65G.tr.shift();
   c.strokeStyle=acc;c.globalAlpha=.35;c.lineWidth=2;c.beginPath();G65G.tr.forEach(([x,y],i)=>i?c.lineTo(cx+x,cy+y):c.moveTo(cx+x,cy+y));c.stroke();c.globalAlpha=1;
   c.fillStyle=acc;c.shadowColor=acc;c.shadowBlur=8;c.beginPath();c.arc(cx+gx,cy+gy,5.5,0,TAU);c.fill();c.shadowBlur=0;
   const tot=Math.hypot(G65G.lat,G65G.lon);c.fillStyle='#fff';c.font="italic 900 16px 'Titillium Web',sans-serif";c.textAlign='center';c.fillText(tot.toFixed(1).replace('.',',')+' G',cx,H-6);
@@ -16436,6 +16468,115 @@ Object.assign(EN,{'EINZELSPIELER':'SINGLE PLAYER','Gegen 21 KI-Fahrer':'Against 
  'STARTAUFSTELLUNG':'STARTING GRID','FRÜHSTART!':'JUMP START!','Frühstart':'jump start','DREHER!':'SPIN!','QUER':'LAT','BREMS':'BRAKE','BESCHL':'ACCEL','Frontflügel / VL·VR':'Front wing / FL·FR','Seiten L·R':'Sides L·R','Heck / HL·HR':'Rear / RL·RR','Motor':'Engine','Reifen':'Tyres',
  'WARTE AUF ALLE SPIELER …':'WAITING FOR ALL PLAYERS …','FUNK':'RADIO','nach Kontakt abgedrängt, keine Strafe':'forced off after contact, no penalty','Ausweichmanöver, keine Strafe':'avoiding action, no penalty','neben der Strecke':'off track','Zu schnell in der Boxengasse':'speeding in the pit lane',
  'Renningenieur':'Race engineer','Wir empfehlen':'We recommend','Abweichung vom Plan: Du startest auf':'Off plan: you start on','statt':'instead of','Die Stopps bleiben wie geplant.':'Stops stay as planned.','Stopp R.':'Stop L','Kein Stopp':'No stop'});
+
+/* =====================================================================
+   65.3 – Grand Prix: echte Fahrer, strengere Rennleitung (Kollisionen,
+          Abkürzen, Blockieren), Ansichtsknopf, Online-Menü wie Einzel,
+          Wetter für alle gleich, Podium-Zeremonie
+   ===================================================================== */
+const G66={q:[]};
+/* ---------- Echte Fahrer (Reihenfolge = Teams in GP_T, je zwei) ---------- */
+const GP_DRV=[['L. Norris','NOR',1,.96,.6],['O. Piastri','PIA',81,.95,.55],['G. Russell','RUS',63,.95,.6],['K. Antonelli','ANT',12,.9,.7],
+  ['M. Verstappen','VER',3,1,.8],['I. Hadjar','HAD',6,.89,.65],['C. Leclerc','LEC',16,.96,.65],['L. Hamilton','HAM',44,.95,.55],
+  ['A. Albon','ALB',23,.92,.5],['C. Sainz','SAI',55,.93,.55],['L. Lawson','LAW',30,.88,.75],['A. Lindblad','LIN',41,.86,.7],
+  ['F. Alonso','ALO',14,.94,.7],['L. Stroll','STR',18,.85,.6],['E. Ocon','OCO',31,.89,.6],['O. Bearman','BEA',87,.88,.65],
+  ['N. Hülkenberg','HUL',27,.9,.5],['G. Bortoleto','BOR',5,.87,.6],['P. Gasly','GAS',10,.9,.6],['F. Colapinto','COL',43,.86,.75],
+  ['S. Pérez','PER',11,.9,.55],['V. Bottas','BOT',77,.89,.45]];
+gpNames=function(){return GP_DRV.map(d=>({n:d[0],c:d[1],sk:d[3],ag:d[4]}))};
+GP_NUM.length=0;GP_DRV.forEach(d=>GP_NUM.push(d[2]));
+/* ---------- Ansichtsknopf: „Perspektive wechseln“, nicht über „Beenden“ ---------- */
+{const eu=egoUi;egoUi=function(){const r=eu.apply(this,arguments);const b=$('egoBtn');if(b&&!b.classList.contains('hide'))b.textContent='🎥 '+tl('Perspektive wechseln')+' (V)';return r}}
+function g66Btn(){const b=$('egoBtn');if(!b||b.classList.contains('hide'))return;const t='🎥 '+tl('Perspektive wechseln')+' (V)';if(b.textContent!==t&&!/…/.test(b.textContent))b.textContent=t;
+  if(!b.dataset.g66o){b.dataset.g66o=1;new MutationObserver(()=>{const t2='🎥 '+tl('Perspektive wechseln')+' (V)';if(b.textContent!==t2&&!/…/.test(b.textContent))b.textContent=t2}).observe(b,{childList:true,characterData:true,subtree:true})}
+  const q=$('quitBtn'),r=q&&q.offsetParent!==null?q.getBoundingClientRect():null;
+  if(r&&r.width){const e=b.getBoundingClientRect();if(e.left<r.right&&e.right>r.left&&e.top<r.bottom&&e.bottom>r.top||b.dataset.g66){b.dataset.g66=1;b.style.top=r.top+'px';b.style.right=Math.max(8,innerWidth-r.left+8)+'px'}}
+  else if(b.dataset.g66){delete b.dataset.g66;b.style.top='';b.style.right=''}}
+setInterval(()=>{try{g66Btn()}catch(_){}},250);
+/* ---------- Mess-Hilfen: Querbewegung von dir und den Gegnern ---------- */
+{const core=scDriveCore;scDriveCore=function(dt){const S=G&&G.sc,d0=S?S.d||0:0;const r=core.apply(this,arguments);try{const g=G.gp,R=G.scRace;if(!g||!R||!dt)return r;
+  G66.latV=((S.d||0)-d0)/dt;for(const o of R.opp){const pd=o._pd66==null?o.d||0:o._pd66;o.latV=((o.d||0)-pd)/dt;o._pd66=o.d||0}
+  if(R.on&&!g.me.out&&!g.me.pit&&g.me.fin==null)g66Block(dt)}catch(e){console.error(e)}return r}}
+const g66Rel=e=>mod(e.o.dist-G.sc.dist+T.L/2,T.L)-T.L/2;
+/* ---------- Kollisionen: Rennleitung entscheidet nach Schuld ---------- */
+{const pp=phPair;phPair=function(a,b,dx){try{const S=G&&G.sc,g=G&&G.gp,R=G&&G.scRace;if(g&&R&&R.on&&S&&(a===S||b===S)){const o=a===S?b:a;if(o&&o.gp&&!o.gp.out){
+  const A=phBox(a,a.dist),B=phBox(b,a.dist+dx);if(phSAT(A,B))g66Contact(o,a===S?dx:-dx,a===S?(b.d||0)-(a.d||0):(a.d||0)-(b.d||0))}}}catch(e){console.error(e)}return pp.apply(this,arguments)}}
+function g66Contact(o,gx,gy){const g=G.gp,me=g.me,S=G.sc,e=o.gp,t=G.scRace.t;G66.cd=G66.cd||{};if(t-(G66.cd[o.id]||-9)<3)return;G66.cd[o.id]=t;me.invT=t;
+  let fault=null,sev=0,why='';
+  if(Math.abs(gx)>Math.abs(gy)*1.6){const rear=gx>0?S:o,rv=(rear.v||0)-((rear===S?o:S).v||0),early=t<10;if(rear===S?rv>12:rv>(early?45:25)){fault=rear===S?me:e;sev=rv;why='Auffahrunfall verursacht'}}
+  else{const sg=Math.sign(gy)||1,lat=x=>(x.v||0)*Math.sin(x.yaw||0)+(x.vd||0),vS=lat(S)*sg,vO=-lat(o)*sg;if(vS>4&&vS>vO+2){fault=me;sev=vS*2.2;why='Kollision verursacht'}else if(vO>8&&vO>vS+4&&t>=10){fault=e;sev=vO*2.2;why='Kollision verursacht'}}
+  if(!fault){if(t-(G66.ri||-99)>15){G66.ri=t;gpRc(`${tl('RENNLEITUNG')} · ${tl('Berührung')} ${esc(me.code)} / ${esc(e.code)} – ${tl('Rennunfall, keine Strafe')}`,'info')}return}
+  if(fault!==me){S.hitByT=t;banner(tl('KONTAKT!'),'red')}else{if(t-(G66.myF||-99)<2.5)return;G66.myF=t;banner(tl('KONTAKT – DEINE SCHULD'),'red');me.ram66=(me.ram66||[]).filter(x=>t-x<90);if(sev>=25)me.ram66.push(t)}
+  const other=fault===me?e:me;gpRc(`${tl('RENNLEITUNG')} · ${tl('Vorfall')} ${esc(fault.code)} / ${esc(other.code)} – ${tl(why)} – ${tl('wird untersucht')}`,'warn');
+  G66.q.push({e:fault,s:sev>45?10:5,why,t:t+rnd(4,8),dsq:fault===me&&sev>=25&&me.ram66.length>=3})}
+function g66Verdicts(){const g=G.gp,R=G.scRace;for(let i=G66.q.length-1;i>=0;i--){const v=G66.q[i];if(v.t>R.t)continue;G66.q.splice(i,1);if(v.e.out&&!v.e.me)continue;
+  if(v.dsq){gpDsq(v.e,'Absichtliche Kollisionen');continue}gpPen(v.e,v.s,v.why);
+  if(v.e.me&&(v.e.ram66||[]).length===2&&!v.w66&&!(v.w66=1))gpRadio(tl('Die Rennleitung beobachtet dich. Noch eine absichtliche Kollision und wir werden disqualifiziert!'),{urgent:1})}}
+/* ---------- Abkürzen & Überholen neben der Strecke ---------- */
+{const gr=gpRules;gpRules=function(dt){try{g66Cut(dt)}catch(e){console.error(e)}return gr.apply(this,arguments)}}
+function g66Cut(dt){const g=G.gp,S=G.sc,me=g.me,R=G.scRace,t=R.t;if(!R.on||me.out||me.pit||me.fin!=null||g.done)return;const ad=Math.abs(S.d||0),O=gpOrder(),rank=O.indexOf(me);
+  if(!G66.ex&&ad>HALF+5&&S.v>40)G66.ex={t,dist:S.dist,v:S.v,rank,kc:0,ex:t-(S.hitByT||-99)<2.5};
+  const x=G66.ex;if(x){x.kc=Math.max(x.kc,Math.abs(scKAt(mod(S.dist,T.L))));if(t-(S.hitByT||-99)<2.5)x.ex=true;
+    if(ad<HALF){G66.ex=null;if(x.ex)return;const len=S.dist-x.dist,gain=x.rank-rank;
+      if(gain>0){me.give66={t:t+10,rank:x.rank};gpRadio(`${tl('Du hast neben der Strecke überholt! Gib die Position zurück, sonst gibt es eine Strafe.')}`,{urgent:1});banner(tl('POSITION ZURÜCKGEBEN!'),'warn')}
+      else if(len>45&&x.kc>.006&&S.v>=x.v*.85){gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Kurve abgekürzt, Vorteil verschafft')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Kurve abgekürzt',t:t+rnd(3,6)})}}}
+  const gv=me.give66;if(gv){if(rank>=gv.rank){me.give66=null;gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} ${tl('hat die Position zurückgegeben – keine Strafe')}`,'info')}else if(t>gv.t){me.give66=null;gpPen(me,5,'Vorteil neben der Strecke')}}}
+/* ---------- Blockieren: mehrfacher Richtungswechsel vor einem Gegner ---------- */
+function g66Block(dt){const g=G.gp,S=G.sc,me=g.me,t=G.scRace.t,lv=G66.latV||0;
+  const beh=g.ents.some(e=>!e.me&&e.o&&gpOnTrack(e)&&(()=>{const r=g66Rel(e);return r<0&&r>-50})());
+  if(!beh||S.v<70){G66.rev=[];G66.ls=0;return}
+  if(Math.abs(lv)>9){const sg=Math.sign(lv);if(G66.ls&&sg!==G66.ls){G66.rev=(G66.rev||[]).filter(x=>t-x<3.5);G66.rev.push(t)}G66.ls=sg}
+  if((G66.rev||[]).length>=2&&t-(me.blk66T||-99)>6){me.blk66T=t;G66.rev=[];me.blk66=(me.blk66||0)+1;
+    if(me.blk66===1){gpRc(`${tl('SCHWARZ-WEISSE FLAGGE')} · ${esc(me.code)} – ${tl('Blockieren: nur ein Richtungswechsel erlaubt')}`,'warn');banner(tl('SCHWARZ-WEISSE FLAGGE'),'warn')}
+    else{gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Blockieren')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Blockieren (mehrfacher Richtungswechsel)',t:t+rnd(3,6)})}}}
+{const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g66Verdicts()}catch(e){console.error(e)}return r}}
+{const st=gpStart;gpStart=function(){G66.q=[];G66.ex=null;G66.cd={};return st.apply(this,arguments)}}
+{const ni=gpNetInit;gpNetInit=function(){G66.q=[];G66.ex=null;G66.cd={};return ni.apply(this,arguments)}}
+/* ---------- Wetter: der Host gibt es für alle vor ---------- */
+{const na=netAll;netAll=function(m){try{if(m&&m.t==='gps'&&G&&G.gp)m.wx=[+(G.wet||0).toFixed(3),G.rainOn?1:0,+(G.cov||0).toFixed(3)]}catch(_){}return na.apply(this,arguments)}}
+{const cm=clientMsg;clientMsg=function(d){try{if(d&&d.t==='gps'&&Array.isArray(d.wx)&&G&&G.gp){G66.wx=d.wx;G.wet=+d.wx[0]||0;G.rainOn=!!d.wx[1];G.cov=+d.wx[2]||0}}catch(_){}return cm.apply(this,arguments)}}
+{const ws=weatherStep;weatherStep=function(dt){const r=ws.apply(this,arguments);try{if(G&&G.gp&&G.gp.net==='client'&&G66.wx){G.wet=+G66.wx[0]||0;G.rainOn=!!G66.wx[1];G.cov=+G66.wx[2]||0}}catch(_){}return r}}
+/* ---------- Online-Lobby sieht aus wie das Einzelspieler-Menü ---------- */
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl'),fb=p&&p.querySelector('.fb.scl.gpNet');if(!fb)return r;fb.classList.add('gp65','g66Net');
+  const o=fb.querySelector('.gpnOpts');if(o&&!o.dataset.g66){o.dataset.g66=1;o.classList.add('g65Grid');o.classList.remove('setGrid');
+    [...o.children].forEach(c=>{c.classList.add('g65C');const s=c.querySelector('.seg');if(s)s.classList.add('g65seg')});
+    const sel=o.querySelector('#gpnTrack');if(sel){const box=sel.closest('.g65C');box.classList.add('g65Laps');box.innerHTML=`<h4>${tl('STRECKE')}</h4><div class="g65Trk">${TRACKS.map((t,i)=>`<button class="g65T ${i===SCM.track?'on':''}" data-g66t="${i}"><img alt="" src="${g65TrkPrev(i)}"><b>${esc(t.name)}</b><span>${String(t.km||'').replace('.',',')} km</span></button>`).join('')}</div>`}
+    const lp=o.querySelector('.g65nL');if(lp){const c=lp.closest('.g65C');if(c)c.classList.add('g65Laps')}}}catch(e){console.error(e)}return r}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g66t]');if(!q||NET.role!=='host')return;e.preventDefault();e.stopPropagation();SCM.track=+q.dataset.g66t;EVE.track=SCM.track;sclSend();sclRender()},true);
+/* Beim Wechsel auf „Einzelspieler“ die Online-Liste wirklich schließen */
+{const gr=gpRender;gpRender=function(){try{if(gpCfg().mode!=='online'){if(LOB.unsub){try{LOB.unsub()}catch(_){}LOB.unsub=null}document.querySelectorAll('#lGp .lobList,#lGp .g65On').forEach(x=>x.remove())}}catch(_){}return gr.apply(this,arguments)}}
+/* ---------- Podium-Zeremonie ---------- */
+{const rs=gpResults;gpResults=function(){const g=G&&G.gp;const fresh=g&&!g.resShown;const r=rs.apply(this,arguments);try{if(fresh)g66Podium()}catch(e){console.error(e)}return r}}
+function g66Top3(){const el=$('gpRes');if(!el)return [];const rows=[...el.querySelectorAll('.gpTr.ok')].slice(0,3),g=G.gp;
+  return rows.map(r=>{const nm=(r.querySelector('b')||{}).textContent||'';const e=g.ents.find(x=>nm.trim().startsWith(x.name))||null;return e}).filter(Boolean)}
+function g66Podium(){const top=g66Top3();if(top.length<3)return;const res=$('gpRes');res.classList.add('g66Wait');
+  const fig=(e,i)=>{const tm=GP_T[e.tid];return `<div class="g66P g66P${i+1}" style="--tc:${tm.c};--t2:${tm.c2}">
+    <div class="g66Fig"><svg viewBox="0 0 60 110"><g class="g66Arm"><path d="M44 40 L56 14" stroke="var(--tc)" stroke-width="8" stroke-linecap="round"/>${i===0?'<path d="M50 2 h12 v10 a6 6 0 0 1 -12 0z" fill="#ffd34d"/><rect x="53" y="12" width="6" height="6" fill="#ffd34d"/>':'<rect x="51" y="0" width="9" height="14" rx="3" fill="#ffd34d"/>'}</g>
+      <path d="M16 40 L6 62" stroke="var(--tc)" stroke-width="8" stroke-linecap="round"/><rect x="14" y="34" width="32" height="40" rx="10" fill="var(--tc)" stroke="var(--t2)" stroke-width="2"/>
+      <rect x="18" y="72" width="10" height="34" rx="4" fill="var(--tc)"/><rect x="32" y="72" width="10" height="34" rx="4" fill="var(--tc)"/><circle cx="30" cy="22" r="11" fill="#f0d2b4"/><path d="M19 20 a11 11 0 0 1 22 0z" fill="var(--t2)"/></svg></div>
+    <div class="g66Blk"><b>${i+1}</b></div><div class="g66N"><b>${esc(e.name)}${e.me?' ('+tl('Du')+')':''}</b><span>${esc(tm.n)}</span></div></div>`};
+  const o=document.createElement('div');o.id='g66Pod';o.innerHTML=`<canvas></canvas><div class="g66L g66L1"></div><div class="g66L g66L2"></div>
+    <div class="g66H"><small>GRAND PRIX · ${esc(T.name)}</small><b>${tl('SIEGEREHRUNG')}</b></div>
+    <div class="g66Stage">${fig(top[1],1)}${fig(top[0],0)}${fig(top[2],2)}</div>
+    <button class="g65Go g66Skip">${tl('ZUM ERGEBNIS')} ▸</button>`;document.body.appendChild(o);
+  const done=()=>{if(!o.isConnected)return;o.classList.add('out');setTimeout(()=>o.remove(),600);res.classList.remove('g66Wait');cancelAnimationFrame(G66.raf)};
+  o.querySelector('.g66Skip').onclick=e=>{e.stopPropagation();done()};setTimeout(done,16000);
+  [[523,.18],[659,.18],[784,.18],[1047,.5]].reduce((d,[f,l])=>{setTimeout(()=>{try{beep(f,l,'triangle',.05)}catch(_){}},d);return d+l*800},2400);
+  /* Champagner & Konfetti */
+  const cv=o.querySelector('canvas'),c=cv.getContext('2d'),P=[],cols=top.flatMap(e=>[GP_T[e.tid].c,GP_T[e.tid].c2]).concat(['#ffd34d','#fff']);let t0=performance.now();
+  const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();
+  const step=now=>{const t=(now-t0)/1000;c.clearRect(0,0,cv.width,cv.height);
+    if(t>1.2&&P.length<420)for(let i=0;i<4;i++)P.push({x:Math.random()*cv.width,y:-10,vx:(Math.random()-.5)*40,vy:60+Math.random()*90,r:Math.random()*6,a:Math.random()*6,col:cols[Math.floor(Math.random()*cols.length)],k:0});
+    if(t>5.2&&t<10){const stg=o.querySelectorAll('.g66Fig');stg.forEach((f,i)=>{const b=f.getBoundingClientRect();const x=b.left+b.width*.93,y=b.top+b.height*.05,dir=i===1?(Math.sin(t*3)*.6):(i===0?.5:-.5);
+      for(let k=0;k<5;k++)P.push({x,y,vx:(dir*180+(Math.random()-.5)*120),vy:-260-Math.random()*200,r:2+Math.random()*2,col:'rgba(255,240,190,.9)',k:1})})}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx/60;p.y+=p.vy/60;if(p.k){p.vy+=9;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
+      else{p.a+=.08;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.col;c.fillRect(-p.r,-p.r/2.5,p.r*2,p.r/1.2);c.restore()}if(p.y>cv.height+20)P.splice(i,1)}
+    G66.raf=requestAnimationFrame(step)};G66.raf=requestAnimationFrame(step)}
+Object.assign(EN,{'Perspektive wechseln':'Change view','KONTAKT – DEINE SCHULD':'CONTACT – YOUR FAULT','Auffahrunfall verursacht':'caused a rear-end collision','Kollision verursacht':'caused a collision','Rennunfall, keine Strafe':'racing incident, no penalty',
+ 'Absichtliche Kollisionen':'deliberate collisions','Die Rennleitung beobachtet dich. Noch eine absichtliche Kollision und wir werden disqualifiziert!':'The stewards are watching you. One more deliberate collision and we are disqualified!',
+ 'Du hast neben der Strecke überholt! Gib die Position zurück, sonst gibt es eine Strafe.':'You overtook off track! Give the position back or you get a penalty.','POSITION ZURÜCKGEBEN!':'GIVE THE POSITION BACK!',
+ 'Kurve abgekürzt, Vorteil verschafft':'corner cut, advantage gained','Kurve abgekürzt':'corner cut','hat die Position zurückgegeben – keine Strafe':'gave the position back – no penalty','Vorteil neben der Strecke':'advantage off track',
+ 'Blockieren: nur ein Richtungswechsel erlaubt':'Blocking: only one change of direction allowed','Blockieren':'Blocking','Blockieren (mehrfacher Richtungswechsel)':'blocking (multiple changes of direction)',
+ 'SIEGEREHRUNG':'PODIUM CEREMONY','ZUM ERGEBNIS':'TO THE RESULTS','Du':'You'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
