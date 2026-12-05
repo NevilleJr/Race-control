@@ -6429,7 +6429,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.1';
+const GAMEVER='65.2';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -14845,7 +14845,7 @@ Object.assign(EN,{'SIMULATOR':'SIMULATOR','START IM COCKPIT':'START IN COCKPIT',
   'Leuchten, Farbabstimmung, Vignette und Kantenglättung':'Glow, colour grading, vignette and anti-aliasing','MINIMAP':'MINIMAP','An':'On','Aus':'Off'});
 /* =====================================================================
    UNDER INVESTIGATION 61.0 – Grand Prix als Fahrer
-   Ein ganzes Formel-1-Rennen: 20 Autos, Reifen und Verschleiß, Boxenstopps
+   Ein ganzes Formel-1-Rennen: 22 Autos, Reifen und Verschleiß, Boxenstopps
    mit Crew-Animation, Wetter, Unfälle, Gelb/VSC/Safety Car, Rennleitung mit
    Strafen (auch für dich), Zeitenturm und Endergebnis mit Punkten.
    Dazu: Ansichts-Sperre für Lobbies (nur Draufsicht / nur Ego / wechseln).
@@ -14855,8 +14855,9 @@ const GP_T=[
   {n:'Red Bull Racing',c:'#1e2a5a',c2:'#ffcc00',liv:3,p:.996},{n:'Ferrari',c:'#dc0000',c2:'#ffffff',liv:2,p:.995},
   {n:'Williams',c:'#00205b',c2:'#00a0de',liv:1,p:.985},{n:'Racing Bulls',c:'#f2f4f7',c2:'#1634cb',liv:3,p:.983},
   {n:'Aston Martin',c:'#00594f',c2:'#cedc00',liv:2,p:.98},{n:'Haas',c:'#f2f4f7',c2:'#e10600',liv:2,p:.978},
-  {n:'Audi',c:'#8e9297',c2:'#e3001b',liv:2,p:.975},{n:'Alpine',c:'#0090ff',c2:'#ff87bc',liv:3,p:.971}];
-const GP_NUM=[1,21,4,81,16,55,63,12,14,18,10,7,23,2,27,5,31,87,22,30];
+  {n:'Audi',c:'#8e9297',c2:'#e3001b',liv:2,p:.975},{n:'Alpine',c:'#0090ff',c2:'#ff87bc',liv:3,p:.971},
+  {n:'Cadillac',c:'#141414',c2:'#e8e8e8',liv:2,p:.966}];
+const GP_NUM=[1,21,4,81,16,55,63,12,14,18,10,7,23,2,27,5,31,87,22,30,43,11];
 const GP_TY={S:{n:'Soft',c:'#e10600',life:.30,g:1},M:{n:'Medium',c:'#ffd34d',life:.48,g:.985},H:{n:'Hard',c:'#f2f4f7',life:.70,g:.97},
   I:{n:'Intermediate',c:'#3ddc84',life:.72,g:1},W:{n:'Regen',c:'#1e8bff',life:.9,g:1}};
 const GP_PTS=[25,18,15,12,10,8,6,4,2,1];
@@ -14874,7 +14875,7 @@ function gpSave(){try{localStorage.setItem('rc_gp61',JSON.stringify(gpCfg()))}ca
 function gpMyName(){return String(lsGet('rc_name')||tl('Du')).slice(0,16)}
 function gpMyCode(){const n=gpMyName().replace(/[^A-Za-zÄÖÜäöü]/g,'').toUpperCase();return n.slice(0,3)||'DU'}
 function gpNames(){const r=seedRng(61061),used=new Set(),out=[];
-  for(let i=0;i<20;i++){let f,l,c,k=0;do{f=FIRSTN[Math.floor(r()*FIRSTN.length)];l=LASTN[Math.floor(r()*LASTN.length)];c=l.slice(0,3).toUpperCase();k++}while(used.has(c)&&k<60);used.add(c);
+  for(let i=0;i<22;i++){let f,l,c,k=0;do{f=FIRSTN[Math.floor(r()*FIRSTN.length)];l=LASTN[Math.floor(r()*LASTN.length)];c=l.slice(0,3).toUpperCase();k++}while(used.has(c)&&k<60);used.add(c);
     out.push({n:f[0]+'. '+l,c,sk:.8+r()*.2,ag:.35+r()*.5})}return out}
 /* ---------- Start ---------- */
 function gpStart(){
@@ -15275,7 +15276,7 @@ function gpOpen(){if(NET.role)netLeave();
   p.classList.remove('hide');gpRender();lShow('setup','GRAND PRIX');}
 function gpRender(){const p=$('lGp');if(!p)return;const c=gpCfg();
   const seg=(k,o)=>`<div class="seg">${o.map(x=>`<span data-gps="${k}:${x[0]}" class="${String(c[k])===String(x[0])?'on':''}">${tl(x[1])}</span>`).join('')}</div>`;
-  p.innerHTML=`<div class="fb gpS"><div class="gpIntro"><b>${tl('Ein ganzes Formel-1-Rennen aus dem Cockpit')}</b><span>${tl('20 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.')}</span></div>
+  p.innerHTML=`<div class="fb gpS"><div class="gpIntro"><b>${tl('Ein ganzes Formel-1-Rennen aus dem Cockpit')}</b><span>${tl('22 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.')}</span></div>
    <h4>${tl('DEIN TEAM')}</h4><div class="gpTeams">${GP_T.map((t,i)=>`<button class="gpTm ${c.team===i?'on':''}" data-gps="team:${i}" style="--c:${t.c};--c2:${t.c2}"><s></s><b>${esc(t.n)}</b><span>${'▮'.repeat(Math.round((t.p-.96)*125))}</span></button>`).join('')}</div>
    <div class="setGrid scrOpts"><div><h4>${tl('STRECKE')}</h4><select id="gpTrack">${TRACKS.map((t,i)=>`<option value="${i}" ${i===c.track?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
     <div><h4>${tl('RUNDEN')}</h4>${seg('laps',[[5,'5'],[10,'10'],[25,'25'],[50,'50']])}</div>
@@ -15409,7 +15410,7 @@ Object.assign(EN,{'Willkommen zum Grand Prix':'Welcome to the Grand Prix','Runde
  'Soft':'Soft','Medium':'Medium','Hard':'Hard','Intermediate':'Intermediate',
  'Ausfall':'DNF','Disqualifiziert (nur eine Reifenmischung)':'Disqualified (only one tyre compound)','Runde':'lap','DISQUALIFIZIERT':'DISQUALIFIED','SIEG!':'VICTORY!','Punkte':'points','Beste Runde':'Best lap','Strafen':'Penalties','Fahrer':'Driver','Team':'Team','Zeit / Abstand':'Time / gap','Pkt.':'Pts','Strafe':'penalty','Schnellste Runde':'Fastest lap',
  'Noch ein Grand Prix':'Another Grand Prix','Zum Hauptmenü':'Main menu','Ein ganzes F1-Rennen – du bist der Fahrer':'A full F1 race – you are the driver','Bis 50 Runden':'Up to 50 laps','Boxenstopps':'Pit stops','Wetter':'Weather','Safety Car':'Safety car','STARTEN':'START',
- 'Ein ganzes Formel-1-Rennen aus dem Cockpit':'A full Formula 1 race from the cockpit','20 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.':'20 cars, tyre strategy and wear, pit stops with crew, changing weather, crashes, yellow flags, VSC and safety car. Race control penalises everyone – you too.',
+ 'Ein ganzes Formel-1-Rennen aus dem Cockpit':'A full Formula 1 race from the cockpit','22 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.':'22 cars, tyre strategy and wear, pit stops with crew, changing weather, crashes, yellow flags, VSC and safety car. Race control penalises everyone – you too.',
  'DEIN TEAM':'YOUR TEAM','STRECKE':'TRACK','RUNDEN':'LAPS','WETTER':'WEATHER','Trocken':'Dry','Wechselhaft':'Changeable','Zufall':'Random','UNFÄLLE':'CRASHES','Selten':'Rare','Normal':'Normal','Viele':'Many','STARTPLATZ':'GRID SLOT','Qualifying':'Qualifying','Letzter':'Last','Pole':'Pole',
  'STARTREIFEN':'STARTING TYRES','FAHRHILFE':'DRIVING AID','ANSICHT':'VIEW','Ansicht':'View','Wechseln':'Switchable','Nur Ego':'Cockpit only','Nur Draufsicht':'Top view only',
  'Steuerung: W/S/A/D fahren · P Box anfordern · 1–5 Reifen wählen (Soft, Medium, Hard, Intermediate, Regen) · V Ansicht wechseln. Pflicht im Trockenen: zwei verschiedene Reifenmischungen.':'Controls: W/S/A/D drive · P request pit stop · 1–5 choose tyres (soft, medium, hard, intermediate, wet) · V switch view. Dry races: two different compounds are mandatory.',
@@ -15857,7 +15858,7 @@ function gpLobRow(l){const full=l.pl>=l.max,old=l.v!==String(GAMEVER),nm=modName
 {const lr=lobRows;lobRows=function(kind){const A=acc42();if(!A||LOB.err||kind)return lr.apply(this,arguments);const all=LOB.list;let rest;LOB.list=all.filter(l=>!gpIsLob(l));try{rest=lr.apply(this,arguments)}finally{LOB.list=all}
   const gp=all.filter(l=>gpIsLob(l)&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
   return gp.length?`<div class="gpLobs">${gp.map(gpLobRow).join('')}</div>`+rest:rest}}
-{const oo=onlOpen;onlOpen=function(){const r=oo.apply(this,arguments);try{const n=document.querySelector('#lOnl .onNew');if(n&&!n.querySelector('.onGp'))n.insertAdjacentHTML('afterbegin',`<div class="onN onGp" data-gpn="host"><i class="onGpF"></i><span class="onGpL">F1</span><div><b>${tl('GRAND PRIX ONLINE')}</b><i>${tl('20 Autos, Boxenstopps, Wetter – gegen Freunde und KI')}</i></div><em>${tl('GP-Lobby eröffnen')}</em></div>`)}catch(e){console.error(e)}return r}}
+{const oo=onlOpen;onlOpen=function(){const r=oo.apply(this,arguments);try{const n=document.querySelector('#lOnl .onNew');if(n&&!n.querySelector('.onGp'))n.insertAdjacentHTML('afterbegin',`<div class="onN onGp" data-gpn="host"><i class="onGpF"></i><span class="onGpL">F1</span><div><b>${tl('GRAND PRIX ONLINE')}</b><i>${tl('22 Autos, Boxenstopps, Wetter – gegen Freunde und KI')}</i></div><em>${tl('GP-Lobby eröffnen')}</em></div>`)}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-gpn],[data-gpno]');if(!q)return;e.preventDefault();e.stopPropagation();
   if(q.dataset.gpn==='host'){gpNetHost();return}if(NET.role!=='host')return;const s=q.dataset.gpno,i=s.indexOf(':'),k=s.slice(0,i),v=s.slice(i+1);
   GPN.cfg=Object.assign(gpNetCfg(),{[k]:k==='laps'?+v:v});if(k==='view')SCM.cam=v;sclSend();sclRender()},true);
@@ -15875,7 +15876,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='gpnTrack'&&NE
   else{const c=SCM.view.gp,i=fb.querySelector('.sclInfo');if(i)i.innerHTML=`<div><span>${tl('Strecke')}</span><b>${esc(SCM.view.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('Wetter')}</span><b>${tl({dry:'Trocken',mixed:'Wechselhaft',rain:'Regen',random:'Zufall'}[c.wx]||'')}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div><div><span>${tl('Ansicht')}</span><b>${tl(gpViewName(c.view))}</b></div>`}
   }catch(e){console.error(e)}return r}}
 {const hg=scmHostGo;scmHostGo=function(){if(!SCM.gp)return hg.apply(this,arguments);if(NET.role!=='host'||G)return;
-  const c=gpNetCfg(),N=gpNames(),pl=NET.players.slice(0,20),tOrd=[...Array(10).keys()].sort(()=>Math.random()-.5),hs={};pl.forEach((p,i)=>{hs[tOrd[i%10]*2+(i<10?0:1)]=p});const ents=[];
+  const c=gpNetCfg(),N=gpNames(),pl=NET.players.slice(0,22),tOrd=[...Array(GP_T.length).keys()].sort(()=>Math.random()-.5),hs={};pl.forEach((p,i)=>{hs[tOrd[i%GP_T.length]*2+(i<GP_T.length?0:1)]=p});const ents=[];
   GP_T.forEach((tm,k)=>{for(let j=0;j<2;j++){const p=hs[k*2+j],dr=N[k*2+j];
     ents.push(p?{oid:p.id,hum:1,tid:k,seat:j,name:String(p.name||'?').slice(0,16),code:(String(p.name||'').replace(/[^A-Za-zÄÖÜäöü]/g,'').toUpperCase()+'XXX').slice(0,3),sk:.9,ag:.5,num:GP_NUM[k*2+j]}:{tid:k,seat:j,name:dr.n,code:dr.c,sk:dr.sk,ag:dr.ag,num:GP_NUM[k*2+j]})}});
   const order=ents.map(e=>({e,k:GP_T[e.tid].p*(.985+e.sk*.015)+(Math.random()-.5)*.012})).sort((a,b)=>b.k-a.k).map(x=>x.e),ai=[],grid=[];
@@ -15956,7 +15957,7 @@ body #gpRc{top:calc(var(--sat,0px) + 318px)}
 .fb.scl.gpNet .gpNetHd i{width:26px;height:18px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/9px 9px}
 </style>`);
 Object.assign(EN,{'TEAM RADIO':'TEAM RADIO','Renningenieur':'Race engineer','Pause':'Pause','PAUSE':'PAUSE','Weiter':'Resume','Ansicht wechseln':'Change view','GRAND PRIX ONLINE':'GRAND PRIX ONLINE','GP-Lobby eröffnen':'Open GP lobby',
-  '20 Autos, Boxenstopps, Wetter – gegen Freunde und KI':'20 cars, pit stops, weather – against friends and AI','Ja, Box':'Yes, box','Noch eine Runde':'One more lap','Push!':'Push!','Reifen schonen':'Save tyres','Verstanden':'Copy','Nein, ich pushe':'No, I push',
+  '22 Autos, Boxenstopps, Wetter – gegen Freunde und KI':'22 cars, pit stops, weather – against friends and AI','Ja, Box':'Yes, box','Noch eine Runde':'One more lap','Push!':'Push!','Reifen schonen':'Save tyres','Verstanden':'Copy','Nein, ich pushe':'No, I push',
   'Box, diese Runde':'Box this lap','Wir bleiben draußen':'We stay out','Pflichtstopps nicht erfüllt':'Mandatory stops not completed'});
 
 /* =====================================================================
@@ -16237,7 +16238,7 @@ gpRender=function(){const p=$('lGp');if(!p)return;const c=gpCfg(),mode=c.mode===
   else{body=`<div class="g65On"><div class="g65Host"><b>${tl('Eigene GP-Lobby')}</b><span>${tl('Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.')}</span><button class="g65Go" data-gpn="host">${tl('GP-LOBBY ERÖFFNEN')} ▸</button></div>
      <div class="g65Join"><b>${tl('Offene Grand-Prix-Lobbies')}</b><div class="lobList" data-k="gp"></div></div></div>
      <div class="g65Foot"><button class="btn" data-gps="back:">${tl('Zurück')}</button></div>`}
-  p.innerHTML=`<div class="fb gpS gp65"><div class="g65Modes">${modeBtn('solo','EINZELSPIELER','Gegen 19 KI-Fahrer',IC1)}${modeBtn('online','ONLINE','Mit Freunden in einer Lobby',IC2)}</div>${body}</div>`;
+  p.innerHTML=`<div class="fb gpS gp65"><div class="g65Modes">${modeBtn('solo','EINZELSPIELER','Gegen 21 KI-Fahrer',IC1)}${modeBtn('online','ONLINE','Mit Freunden in einer Lobby',IC2)}</div>${body}</div>`;
   trAll&&trAll();if(mode==='online'){try{lobWatch();lobPaint()}catch(_){}}};
 {const lr=lobRows;lobRows=function(kind){if(kind!=='gp')return lr.apply(this,arguments);const A=acc42();if(!A)return `<p class="mut">${tl('Online-Lobbies gibt es nur mit Konto.')}</p>`;if(LOB.err)return `<p class="mut">${tl('Lobbies konnten nicht geladen werden.')}</p>`;
   const gp=(LOB.list||[]).filter(l=>gpIsLob(l)&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
@@ -16429,7 +16430,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>#gpRc .radio{border-left-co
 {const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl');if(!p||!SCM.gp||NET.role!=='host')return r;const s=p.querySelector('[data-gpno^="laps:"]');if(!s)return r;const box=s.closest('.seg'),v=clamp(+gpNetCfg().laps||10,3,40);
   box.outerHTML=`<div class="g65nL"><b id="g65nLapN">${v}</b><input type="range" min="3" max="40" step="1" value="${v}" id="g65nLaps" class="g65R" style="--p:${(v-3)/37*100}%"></div>`}catch(e){console.error(e)}return r}}
 {const nh=gpNetHost;gpNetHost=function(){const r=nh.apply(this,arguments);try{GPN.cfg.laps=clamp(+gpCfg().laps||10,3,40);sclSend();sclRender()}catch(_){}return r}}
-Object.assign(EN,{'EINZELSPIELER':'SINGLE PLAYER','Gegen 19 KI-Fahrer':'Against 19 AI drivers','ONLINE':'ONLINE','Mit Freunden in einer Lobby':'With friends in a lobby','Pflichtstopp':'mandatory stop','Pflichtstopps':'mandatory stops','kein Pflichtstopp':'no mandatory stop',
+Object.assign(EN,{'EINZELSPIELER':'SINGLE PLAYER','Gegen 21 KI-Fahrer':'Against 21 AI drivers','ONLINE':'ONLINE','Mit Freunden in einer Lobby':'With friends in a lobby','Pflichtstopp':'mandatory stop','Pflichtstopps':'mandatory stops','kein Pflichtstopp':'no mandatory stop',
  'WEITER: STRATEGIE-BRIEFING':'NEXT: STRATEGY BRIEFING','Eigene GP-Lobby':'Your own GP lobby','GP-LOBBY ERÖFFNEN':'OPEN GP LOBBY','Offene Grand-Prix-Lobbies':'Open Grand Prix lobbies','Gerade ist keine Grand-Prix-Lobby offen. Eröffne selbst eine!':'No Grand Prix lobby is open right now. Open one yourself!',
  'Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.':'You choose track, laps and weather. Friends join, free seats are driven by AI.','STRATEGIE-BRIEFING':'STRATEGY BRIEFING','STRATEGIE WÄHLEN':'CHOOSE STRATEGY','EMPFOHLEN':'RECOMMENDED','ZUR STARTAUFSTELLUNG':'TO THE GRID',
  'STARTAUFSTELLUNG':'STARTING GRID','FRÜHSTART!':'JUMP START!','Frühstart':'jump start','DREHER!':'SPIN!','QUER':'LAT','BREMS':'BRAKE','BESCHL':'ACCEL','Frontflügel / VL·VR':'Front wing / FL·FR','Seiten L·R':'Sides L·R','Heck / HL·HR':'Rear / RL·RR','Motor':'Engine','Reifen':'Tyres',
