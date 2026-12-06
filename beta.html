@@ -2115,6 +2115,8 @@ a{color:var(--acc)}
 #g67M button.g68On{background:rgba(var(--accR),.55)!important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 22px rgba(var(--accR),.75);transform:translateX(-4px) scale(1.03)}
 #g67M button.g68On kbd{background:#fff;color:#111}
 .g68Tts{margin-top:12px}
+.g68V{display:flex;gap:8px;margin-top:10px}.g68V select{flex:1;min-width:0;padding:7px 10px;border-radius:10px;background:#0d0d13;color:#fff;border:1px solid rgba(255,255,255,.14);font:600 13px 'Titillium Web',sans-serif}
+.g68V .btn{white-space:nowrap}.g68Tip{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -6482,7 +6484,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.6';
+const GAMEVER='65.7';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16792,6 +16794,39 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
 function g68Test(){const m=G68.tts;G68.tts=gpCfg().tts;g68Say(tl('Radio-Check. Hörst du mich?'));G68.tts=m}
 {const gr=gpRender;gpRender=function(){const r=gr.apply(this,arguments);try{const c=gpCfg();if(G68.lastT&&G68.lastT!==c.tts&&c.tts!=='off')g68Test();G68.lastT=c.tts}catch(_){}return r}}
 Object.assign(EN,{'RENNLEITUNG (STRAFEN)':'STEWARDS (PENALTIES)','FUNK VORLESEN':'READ RADIO ALOUD','Aus':'Off','Locker':'Lenient','Normal':'Normal','Streng':'Strict','Ingenieur':'Engineer','Alle':'All','nur für dich':'only for you','Rennleitung':'Stewards','Radio-Check. Hörst du mich?':'Radio check. Do you copy?'});
+/* ---------- 65.7: natürlichere Männerstimmen, Stimmauswahl, Aussprache ---------- */
+const G68M=/conrad|killian|florian|stefan|ralf|bernd|christoph|kasper|jonas|ryan|guy|thomas|george|daniel|oliver|brian|christopher|eric|andrew|davis|william|james|liam|markus|male|männ/i;
+const G68F=/hedda|katja|amala|seraphina|elke|gisela|klarissa|ingrid|louisa|maja|tanja|anna|petra|helena|sonia|libby|hazel|susan|zira|aria|jenny|sara|female|google deutsch|google uk english female/i;
+function g68Score(v){const n=v.name||'';let s=0;if(/natural|neural|online/i.test(n))s+=20;if(/google/i.test(n))s+=6;if(G68M.test(n))s+=12;if(G68F.test(n))s-=12;if(/de-de|en-gb/i.test(v.lang))s+=1;return s}
+function g68List(lang){try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang)).sort((a,b)=>g68Score(b)-g68Score(a))}catch(_){return []}}
+g68Voice=function(lang,i){const L=g68List(lang);if(!L.length)return null;const pick=gpCfg().voice,own=pick&&L.find(v=>v.name===pick);
+  if(i===0)return own||L[0];const base=own||L[0],rest=L.filter(v=>v!==base&&!G68F.test(v.name));return rest.length?rest[(i-1)%rest.length]:base};
+/* Englische Fachbegriffe für deutsche Stimmen lautschriftlich */
+const G68P=[[/\bIntermediates\b/g,'Inter-mie-diets'],[/\bIntermediate\b/g,'Inter-mie-diet'],[/\bInters\b/g,'Inters'],[/\bUndercut\b/g,'Anderkatt'],[/\bOvercut\b/g,'Ouwerkatt'],[/\bPush\b/gi,'Pusch'],
+  [/Lift and Coast/gi,'Lift änd Koust'],[/\bSafety Car\b/gi,'Seifti Kaar'],[/\bVirtual\b/g,'Wörtschuell'],[/\bSoft\b/g,'Soft'],[/\bHard\b/g,'Haard'],[/\bMedium\b/g,'Midium'],[/\bSlicks\b/g,'Slicks'],
+  [/\bTeam Radio\b/gi,'Tiem Reidio'],[/\bDRS\b/g,'D R S'],[/\bOkay\b/g,'Okeh'],[/\bCopy\b/g,'Koppi'],[/\bBox, box\b/gi,'Box, Box']];
+g68Say=function(txt,who){const mode=G68.tts||'off';if(mode==='off'||!window.speechSynthesis||!txt)return;if(who&&mode!=='all')return;
+  try{const en=typeof SETS!=='undefined'&&SETS.lang==='en',lang=en?'en':'de',v=g68Voice(lang,who==='me'?1:who?2:0),nat=v&&/natural|neural|online|google/i.test(v.name);
+    let s=String(txt).replace(/[„“"]/g,'').replace(/\s*→\s*/g,en?', then ':', dann ').replace(/\bP(\d+)\b/g,(m,n)=>(en?'P ':'Platz ')+n);
+    if(!en){s=s.replace(/(\d),(\d)/g,'$1 Komma $2');for(const [a,b] of G68P)s=s.replace(a,b)}
+    const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:(en?'en-GB':'de-DE');if(v)u.voice=v;
+    const same=v&&v===g68Voice(lang,0)&&who;u.rate=nat?1.04:1;u.pitch=nat?(same?(who==='me'?1.08:.9):1):(who==='me'?1.05:who?.9:.95);u.volume=1;
+    if(speechSynthesis.speaking&&!who)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
+/* Stimmauswahl im GP-Menü */
+function g68VoiceUi(){const p=$('lGp'),box=p&&p.querySelector('[data-gps^="tts:"]');if(!box)return;const c=box.closest('.g65C');if(!c||c.querySelector('.g68V'))return;
+  const en=typeof SETS!=='undefined'&&SETS.lang==='en',L=g68List(en?'en':'de'),cur=(gpCfg().voice&&L.find(v=>v.name===gpCfg().voice))||L[0];
+  const lab=v=>v.name.replace(/^Microsoft\s+/,'').replace(/\s*-\s*.*$/,'').replace(/\s*Online\s*\(Natural\)/i,'')+(/natural|neural|online/i.test(v.name)?' ★ '+tl('natürlich'):'')+(G68M.test(v.name)?' · '+tl('männlich'):G68F.test(v.name)?' · '+tl('weiblich'):'');
+  c.insertAdjacentHTML('beforeend',`<div class="g68V"><select id="g68Vs">${L.length?L.map(v=>`<option value="${esc(v.name)}" ${v===cur?'selected':''}>${esc(lab(v))}</option>`).join(''):`<option>${tl('Keine Stimme gefunden')}</option>`}</select><button class="btn" data-g68p="1">▶ ${tl('Probe')}</button></div>
+    ${L.some(v=>/natural|neural|online/i.test(v.name))?'':`<p class="mut sm g68Tip">${tl('Tipp: Am natürlichsten klingt es in Microsoft Edge – dort gibt es kostenlose neuronale Stimmen wie „Conrad“ oder „Killian“. In Chrome ist „Google Deutsch“ besser als die Windows-Stimmen.')}</p>`}`)}
+{const gr=gpRender;gpRender=function(){const r=gr.apply(this,arguments);try{g68VoiceUi()}catch(e){console.error(e)}return r}}
+try{speechSynthesis.addEventListener('voiceschanged',()=>{try{const s=$('g68Vs');if(s){s.closest('.g68V').nextElementSibling&&s.closest('.g68V').nextElementSibling.classList.contains('g68Tip')&&s.closest('.g68V').nextElementSibling.remove();s.closest('.g68V').remove()}g68VoiceUi()}catch(_){}})}catch(_){}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='g68Vs'){gpCfg().voice=e.target.value;gpSave();g68Test()}});
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g68p]');if(!q)return;e.preventDefault();e.stopPropagation();
+  const m=G68.tts;G68.tts='all';g68Say(tl('Radio-Check. Wir haben Regen in etwa zwei Runden, die Intermediates sind bereit. Box, box.'));G68.tts=m},true);
+g68Test=function(){const m=G68.tts;G68.tts=gpCfg().tts==='off'?'off':'all';g68Say(tl('Radio-Check. Hörst du mich?'));G68.tts=m};
+Object.assign(EN,{'natürlich':'natural','männlich':'male','weiblich':'female','Probe':'Test','Keine Stimme gefunden':'No voice found',
+ 'Tipp: Am natürlichsten klingt es in Microsoft Edge – dort gibt es kostenlose neuronale Stimmen wie „Conrad“ oder „Killian“. In Chrome ist „Google Deutsch“ besser als die Windows-Stimmen.':'Tip: Microsoft Edge sounds most natural – it has free neural voices like "Ryan" or "Guy". In Chrome, the Google voices beat the Windows voices.',
+ 'Radio-Check. Wir haben Regen in etwa zwei Runden, die Intermediates sind bereit. Box, box.':'Radio check. Rain in about two laps, the intermediates are ready. Box, box.'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
