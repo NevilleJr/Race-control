@@ -2109,6 +2109,12 @@ a{color:var(--acc)}
 #g67M .grW{display:inline-flex;gap:2px;align-items:center;height:14px}#g67M .grW s{display:block;width:3px;height:6px;border-radius:2px;background:var(--acc);animation:gr63W .7s ease-in-out infinite}
 #g67M button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.05);color:#fff;font:700 13.5px 'Titillium Web',sans-serif}
 #g67M button:hover{background:rgba(255,255,255,.12)}
+/* 65.6: Auswahl im Funkmenü leuchtet auf */
+#g67M.g68Pick button{transition:opacity .2s,background .2s,box-shadow .2s,transform .2s}
+#g67M.g68Pick button:not(.g68On){opacity:.35}
+#g67M button.g68On{background:rgba(var(--accR),.55)!important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 22px rgba(var(--accR),.75);transform:translateX(-4px) scale(1.03)}
+#g67M button.g68On kbd{background:#fff;color:#111}
+.g68Tts{margin-top:12px}
 </style>
 </head>
 <body>
@@ -6476,7 +6482,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.5';
+const GAMEVER='65.6';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16279,7 +16285,9 @@ gpRender=function(){const p=$('lGp');if(!p)return;const c=gpCfg(),mode=c.mode===
       <div class="g65C"><h4>${tl('UNFÄLLE')}</h4>${seg('chaos',[['calm','Selten'],['normal','Normal'],['wild','Viele']])}</div>
       <div class="g65C"><h4>${tl('STARTPLATZ')}</h4>${seg('grid',[['quali','Qualifying'],['rand','Zufall'],['back','Letzter'],['pole','Pole']])}</div>
       <div class="g65C"><h4>${tl('FAHRHILFE')}</h4>${seg('as',[['none','Keine'],['light','Wenig'],['strong','Stark']])}</div>
-      <div class="g65C"><h4>${tl('ANSICHT')}</h4>${seg('view',GP_VIEWS)}</div></div>
+      <div class="g65C"><h4>${tl('ANSICHT')}</h4>${seg('view',GP_VIEWS)}</div>
+      <div class="g65C"><h4>${tl('RENNLEITUNG (STRAFEN)')}</h4>${seg('stw',[['off','Aus'],['easy','Locker'],['normal','Normal'],['strict','Streng']])}</div>
+      <div class="g65C"><h4>${tl('FUNK VORLESEN')}</h4>${seg('tts',[['off','Aus'],['eng','Ingenieur'],['all','Alle']])}</div></div>
      <p class="mut sm">${tl('Steuerung: W/S/A/D fahren · P Box · 1–5 Reifen · J/N Funk beantworten · V Ansicht · Esc Pause. Startreifen und Strategie legst du im nächsten Schritt mit deinem Team fest.')}</p>
      <div class="g65Foot"><button class="btn" data-gps="back:">${tl('Zurück')}</button><button class="g65Go" data-g65="brief">${tl('WEITER: STRATEGIE-BRIEFING')} ▸</button></div>`}
   else{body=`<div class="g65On"><div class="g65Host"><b>${tl('Eigene GP-Lobby')}</b><span>${tl('Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.')}</span><button class="g65Go" data-gpn="host">${tl('GP-LOBBY ERÖFFNEN')} ▸</button></div>
@@ -16522,6 +16530,9 @@ Object.assign(EN,{'EINZELSPIELER':'SINGLE PLAYER','Gegen 21 KI-Fahrer':'Against 
           Wetter für alle gleich, Podium-Zeremonie
    ===================================================================== */
 const G66={q:[]};
+/* Rennleitung: Aus / Locker / Normal / Streng */
+const G66L={off:{col:0,blk:0,cut:0,give:0},easy:{col:1,rv:32,lat:11,max:5,dsq:0,blk:0,cut:0,give:1},normal:{col:1,rv:20,lat:7,max:10,dsq:4,blk:1,cut:1,give:1},strict:{col:1,rv:12,lat:4,max:10,dsq:3,blk:1,cut:1,give:1}};
+const g66L=()=>G66L[G66.stw]||G66L.easy;
 /* ---------- Echte Fahrer (Reihenfolge = Teams in GP_T, je zwei) ---------- */
 const GP_DRV=[['L. Norris','NOR',1,.96,.6],['O. Piastri','PIA',81,.95,.55],['G. Russell','RUS',63,.95,.6],['K. Antonelli','ANT',12,.9,.7],
   ['M. Verstappen','VER',3,1,.8],['I. Hadjar','HAD',6,.89,.65],['C. Leclerc','LEC',16,.96,.65],['L. Hamilton','HAM',44,.95,.55],
@@ -16547,14 +16558,15 @@ const g66Rel=e=>mod(e.o.dist-G.sc.dist+T.L/2,T.L)-T.L/2;
 /* ---------- Kollisionen: Rennleitung entscheidet nach Schuld ---------- */
 {const pp=phPair;phPair=function(a,b,dx){try{const S=G&&G.sc,g=G&&G.gp,R=G&&G.scRace;if(g&&R&&R.on&&S&&(a===S||b===S)){const o=a===S?b:a;if(o&&o.gp&&!o.gp.out){
   const A=phBox(a,a.dist),B=phBox(b,a.dist+dx);if(phSAT(A,B))g66Contact(o,a===S?dx:-dx,a===S?(b.d||0)-(a.d||0):(a.d||0)-(b.d||0))}}}catch(e){console.error(e)}return pp.apply(this,arguments)}}
-function g66Contact(o,gx,gy){const g=G.gp,me=g.me,S=G.sc,e=o.gp,t=G.scRace.t;G66.cd=G66.cd||{};if(t-(G66.cd[o.id]||-9)<3)return;G66.cd[o.id]=t;me.invT=t;
+function g66Contact(o,gx,gy){const L=g66L(),g=G.gp,me=g.me,S=G.sc,e=o.gp,t=G.scRace.t;G66.cd=G66.cd||{};if(t-(G66.cd[o.id]||-9)<3)return;G66.cd[o.id]=t;me.invT=t;
   let fault=null,sev=0,why='';
-  if(Math.abs(gx)>Math.abs(gy)*1.6){const rear=gx>0?S:o,rv=(rear.v||0)-((rear===S?o:S).v||0),early=t<10;if(rear===S?rv>12:rv>(early?45:25)){fault=rear===S?me:e;sev=rv;why='Auffahrunfall verursacht'}}
-  else{const sg=Math.sign(gy)||1,lat=x=>(x.v||0)*Math.sin(x.yaw||0)+(x.vd||0),vS=lat(S)*sg,vO=-lat(o)*sg;if(vS>4&&vS>vO+2){fault=me;sev=vS*2.2;why='Kollision verursacht'}else if(vO>8&&vO>vS+4&&t>=10){fault=e;sev=vO*2.2;why='Kollision verursacht'}}
+  if(Math.abs(gx)>Math.abs(gy)*1.6){const rear=gx>0?S:o,rv=(rear.v||0)-((rear===S?o:S).v||0),early=t<10;if(rear===S?rv>L.rv:rv>(early?45:25)){fault=rear===S?me:e;sev=rv;why='Auffahrunfall verursacht'}}
+  else{const sg=Math.sign(gy)||1,lat=x=>(x.v||0)*Math.sin(x.yaw||0)+(x.vd||0),vS=lat(S)*sg,vO=-lat(o)*sg;if(vS>L.lat&&vS>vO+3){fault=me;sev=vS*2.2;why='Kollision verursacht'}else if(vO>8&&vO>vS+4&&t>=10){fault=e;sev=vO*2.2;why='Kollision verursacht'}}
+  if(fault===me&&!L.col)fault=null;
   if(!fault){if(t-(G66.ri||-99)>15){G66.ri=t;gpRc(`${tl('RENNLEITUNG')} · ${tl('Berührung')} ${esc(me.code)} / ${esc(e.code)} – ${tl('Rennunfall, keine Strafe')}`,'info')}return}
   if(fault!==me){S.hitByT=t;banner(tl('KONTAKT!'),'red')}else{if(t-(G66.myF||-99)<2.5)return;G66.myF=t;banner(tl('KONTAKT – DEINE SCHULD'),'red');me.ram66=(me.ram66||[]).filter(x=>t-x<90);if(sev>=25)me.ram66.push(t)}
   const other=fault===me?e:me;gpRc(`${tl('RENNLEITUNG')} · ${tl('Vorfall')} ${esc(fault.code)} / ${esc(other.code)} – ${tl(why)} – ${tl('wird untersucht')}`,'warn');
-  G66.q.push({e:fault,s:sev>45?10:5,why,t:t+rnd(4,8),dsq:fault===me&&sev>=25&&me.ram66.length>=3})}
+  G66.q.push({e:fault,s:sev>45&&L.max>5?10:5,why,t:t+rnd(4,8),dsq:fault===me&&L.dsq&&sev>=25&&me.ram66.length>=L.dsq})}
 function g66Verdicts(){const g=G.gp,R=G.scRace;for(let i=G66.q.length-1;i>=0;i--){const v=G66.q[i];if(v.t>R.t)continue;G66.q.splice(i,1);if(v.e.out&&!v.e.me)continue;
   if(v.dsq){gpDsq(v.e,'Absichtliche Kollisionen');continue}gpPen(v.e,v.s,v.why);
   if(v.e.me&&(v.e.ram66||[]).length===2&&!v.w66&&!(v.w66=1))gpRadio(tl('Die Rennleitung beobachtet dich. Noch eine absichtliche Kollision und wir werden disqualifiziert!'),{urgent:1})}}
@@ -16564,8 +16576,8 @@ function g66Cut(dt){const g=G.gp,S=G.sc,me=g.me,R=G.scRace,t=R.t;if(!R.on||me.ou
   if(!G66.ex&&ad>HALF+5&&S.v>40)G66.ex={t,dist:S.dist,v:S.v,rank,kc:0,ex:t-(S.hitByT||-99)<2.5};
   const x=G66.ex;if(x){x.kc=Math.max(x.kc,Math.abs(scKAt(mod(S.dist,T.L))));if(t-(S.hitByT||-99)<2.5)x.ex=true;
     if(ad<HALF){G66.ex=null;if(x.ex)return;const len=S.dist-x.dist,gain=x.rank-rank;
-      if(gain>0){me.give66={t:t+10,rank:x.rank};gpRadio(`${tl('Du hast neben der Strecke überholt! Gib die Position zurück, sonst gibt es eine Strafe.')}`,{urgent:1});banner(tl('POSITION ZURÜCKGEBEN!'),'warn')}
-      else if(len>45&&x.kc>.006&&S.v>=x.v*.85){gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Kurve abgekürzt, Vorteil verschafft')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Kurve abgekürzt',t:t+rnd(3,6)})}}}
+      if(gain>0&&g66L().give){me.give66={t:t+10,rank:x.rank};gpRadio(`${tl('Du hast neben der Strecke überholt! Gib die Position zurück, sonst gibt es eine Strafe.')}`,{urgent:1});banner(tl('POSITION ZURÜCKGEBEN!'),'warn')}
+      else if(g66L().cut&&len>45&&x.kc>.006&&S.v>=x.v*.85){gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Kurve abgekürzt, Vorteil verschafft')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Kurve abgekürzt',t:t+rnd(3,6)})}}}
   const gv=me.give66;if(gv){if(rank>=gv.rank){me.give66=null;gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} ${tl('hat die Position zurückgegeben – keine Strafe')}`,'info')}else if(t>gv.t){me.give66=null;gpPen(me,5,'Vorteil neben der Strecke')}}}
 /* ---------- Blockieren: mehrfacher Richtungswechsel vor einem Gegner ---------- */
 function g66Block(dt){const g=G.gp,S=G.sc,me=g.me,t=G.scRace.t,lv=G66.latV||0;
@@ -16573,11 +16585,11 @@ function g66Block(dt){const g=G.gp,S=G.sc,me=g.me,t=G.scRace.t,lv=G66.latV||0;
   if(!beh||S.v<70){G66.rev=[];G66.ls=0;return}
   if(Math.abs(lv)>9){const sg=Math.sign(lv);if(G66.ls&&sg!==G66.ls){G66.rev=(G66.rev||[]).filter(x=>t-x<3.5);G66.rev.push(t)}G66.ls=sg}
   if((G66.rev||[]).length>=2&&t-(me.blk66T||-99)>6){me.blk66T=t;G66.rev=[];me.blk66=(me.blk66||0)+1;
-    if(me.blk66===1){gpRc(`${tl('SCHWARZ-WEISSE FLAGGE')} · ${esc(me.code)} – ${tl('Blockieren: nur ein Richtungswechsel erlaubt')}`,'warn');banner(tl('SCHWARZ-WEISSE FLAGGE'),'warn')}
+    if(me.blk66===1||!g66L().blk){gpRc(`${tl('SCHWARZ-WEISSE FLAGGE')} · ${esc(me.code)} – ${tl('Blockieren: nur ein Richtungswechsel erlaubt')}`,'warn');banner(tl('SCHWARZ-WEISSE FLAGGE'),'warn')}
     else{gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Blockieren')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Blockieren (mehrfacher Richtungswechsel)',t:t+rnd(3,6)})}}}
 {const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g66Verdicts()}catch(e){console.error(e)}return r}}
-{const st=gpStart;gpStart=function(){G66.q=[];G66.ex=null;G66.cd={};return st.apply(this,arguments)}}
-{const ni=gpNetInit;gpNetInit=function(){G66.q=[];G66.ex=null;G66.cd={};return ni.apply(this,arguments)}}
+{const st=gpStart;gpStart=function(){G66.stw=gpCfg().stw||'easy';G66.q=[];G66.ex=null;G66.cd={};return st.apply(this,arguments)}}
+{const ni=gpNetInit;gpNetInit=function(d){try{G66.stw=(d&&d.gp63&&d.gp63.cfg&&d.gp63.cfg.stw)||'easy'}catch(_){}G66.q=[];G66.ex=null;G66.cd={};return ni.apply(this,arguments)}}
 /* ---------- Wetter: der Host gibt es für alle vor ---------- */
 {const na=netAll;netAll=function(m){try{if(m&&m.t==='gps'&&G&&G.gp)m.wx=[+(G.wet||0).toFixed(3),G.rainOn?1:0,+(G.cov||0).toFixed(3)]}catch(_){}return na.apply(this,arguments)}}
 {const cm=clientMsg;clientMsg=function(d){try{if(d&&d.t==='gps'&&Array.isArray(d.wx)&&G&&G.gp){G66.wx=d.wx;G.wet=+d.wx[0]||0;G.rainOn=!!d.wx[1];G.cov=+d.wx[2]||0}}catch(_){}return cm.apply(this,arguments)}}
@@ -16744,6 +16756,42 @@ Object.assign(EN,{'etwa':'about','Minuten':'minutes','noch in dieser Runde':'wit
  'FAHRER-FUNK':'DRIVER RADIO','FUNK-MITSCHNITT':'RADIO INTERCEPT','FUNK AN DEN INGENIEUR':'RADIO TO ENGINEER','Funk':'Radio','Abstände?':'Gaps?','Reifen?':'Tyres?','Wetter?':'Weather?','Box diese Runde!':'Box this lap!','Plan B?':'Plan B?','Push / Reifen schonen':'Push / save tyres',
  'Ja, machen':'Yes, do it','Nein':'No','Box, box! Es ist nass genug.':'Box, box! It is wet enough.','sind bereit.':'are ready.','Box, box! Slicks sind jetzt schneller.':'Box, box! Slicks are faster now.',
  'Letzte Runde! Bring es nach Hause, keine Risiken mehr.':'Last lap! Bring it home, no more risks.','Schnellste Runde! Lila Sektoren.':'Fastest lap! Purple sectors.'});
+
+/* =====================================================================
+   65.6 – Grand Prix: Funk wird vorgelesen (einstellbar), Funkmenü
+          leuchtet bei der Auswahl auf, Rennleitung einstellbar
+   ===================================================================== */
+const G68={id:0,ans:''};
+{const c=gpCfg();if(!c.stw)c.stw='easy';if(!c.tts)c.tts='eng'}
+/* ---------- Vorlesen ---------- */
+function g68Voice(lang,i){try{const V=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));return V.length?V[i%V.length]:null}catch(_){return null}}
+function g68Say(txt,who){const mode=G68.tts||'off';if(mode==='off'||!window.speechSynthesis||!txt)return;if(who&&mode!=='all')return;
+  try{const en=typeof SETS!=='undefined'&&SETS.lang==='en',lang=en?'en':'de',u=new SpeechSynthesisUtterance(String(txt).replace(/[„“"]/g,'').replace(/\s*→\s*/g,en?', then ':', dann ').replace(/\bP(\d+)/g,(m,n)=>(en?'P ':'Platz ')+n).replace(/(\d),(\d)/g,'$1 Komma $2'));
+    u.lang=en?'en-GB':'de-DE';const v=g68Voice(lang,who==='me'?1:who?2:0);if(v)u.voice=v;
+    u.rate=who==='me'?1.12:who?1.05:1.06;u.pitch=who==='me'?1.18:who?.8:.92;u.volume=1;
+    if(speechSynthesis.speaking&&!who)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
+{const rh=gpRadioHud;gpRadioHud=function(g,now){const r=rh.apply(this,arguments);try{const m=g.rad;if(m&&m.id!==G68.id){G68.id=m.id;G68.ans='';g68Say(m.txt,m.who==='me'?'me':m.who?'rival':null)}
+  if(m&&m.ans&&G68.ans!==m.id+'|'+m.ans){G68.ans=m.id+'|'+m.ans;g68Say(m.ans,'me')}}catch(_){}return r}}
+{const st=gpStart;gpStart=function(){G68.tts=gpCfg().tts||'eng';try{speechSynthesis.getVoices()}catch(_){}return st.apply(this,arguments)}}
+{const ni=gpNetInit;gpNetInit=function(){G68.tts=gpCfg().tts||'eng';return ni.apply(this,arguments)}}
+{const tm=toMenu;toMenu=function(){try{speechSynthesis.cancel()}catch(_){}return tm.apply(this,arguments)}}
+/* ---------- Funkmenü: gewählte Zeile leuchtet auf ---------- */
+{const ask=g67Ask;g67Ask=function(i){const el=$('g67M'),b=el&&el.querySelector(`[data-g67q="${i}"]`);if(!b||G68.lock)return ask.apply(this,arguments);
+  G68.lock=1;el.classList.add('g68Pick');b.classList.add('g68On');try{beep(1320,.05,'sine',.03)}catch(_){}
+  setTimeout(()=>{G68.lock=0;ask.call(this,i)},650)}}
+/* ---------- Online: Rennleitung & Vorlesen auch in der Lobby ---------- */
+{const nh=gpNetHost;gpNetHost=function(){const r=nh.apply(this,arguments);try{GPN.cfg.stw=gpCfg().stw||'easy';sclSend();sclRender()}catch(_){}return r}}
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl'),fb=p&&p.querySelector('.fb.scl.gpNet');if(!fb)return r;
+  if(NET.role==='host'){const o=fb.querySelector('.gpnOpts');if(o&&!o.querySelector('[data-gpno^="stw:"]')){const c=gpNetCfg(),v=c.stw||'easy';
+    o.insertAdjacentHTML('beforeend',`<div class="g65C"><h4>${tl('RENNLEITUNG (STRAFEN)')}</h4><div class="seg g65seg">${[['off','Aus'],['easy','Locker'],['normal','Normal'],['strict','Streng']].map(x=>`<span data-gpno="stw:${x[0]}" class="${v===x[0]?'on':''}">${tl(x[1])}</span>`).join('')}</div></div>`)}}
+  else{const i=fb.querySelector('.sclInfo'),c=SCM.view&&SCM.view.gp;if(i&&c&&!i.querySelector('.g68Stw'))i.insertAdjacentHTML('beforeend',`<div class="g68Stw"><span>${tl('Rennleitung')}</span><b>${tl({off:'Aus',easy:'Locker',normal:'Normal',strict:'Streng'}[c.stw||'easy'])}</b></div>`)}
+  if(!fb.querySelector('.g68Tts')){const c=gpCfg();fb.insertAdjacentHTML('beforeend',`<div class="g65C g68Tts"><h4>${tl('FUNK VORLESEN')} (${tl('nur für dich')})</h4><div class="seg g65seg">${[['off','Aus'],['eng','Ingenieur'],['all','Alle']].map(x=>`<span data-g68t="${x[0]}" class="${(c.tts||'eng')===x[0]?'on':''}">${tl(x[1])}</span>`).join('')}</div></div>`)}}catch(e){console.error(e)}return r}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g68t]');if(!q)return;e.preventDefault();e.stopPropagation();const c=gpCfg();c.tts=q.dataset.g68t;gpSave();
+  q.parentElement.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===q));if(c.tts!=='off')g68Test()},true);
+/* Probe beim Umschalten im Menü */
+function g68Test(){const m=G68.tts;G68.tts=gpCfg().tts;g68Say(tl('Radio-Check. Hörst du mich?'));G68.tts=m}
+{const gr=gpRender;gpRender=function(){const r=gr.apply(this,arguments);try{const c=gpCfg();if(G68.lastT&&G68.lastT!==c.tts&&c.tts!=='off')g68Test();G68.lastT=c.tts}catch(_){}return r}}
+Object.assign(EN,{'RENNLEITUNG (STRAFEN)':'STEWARDS (PENALTIES)','FUNK VORLESEN':'READ RADIO ALOUD','Aus':'Off','Locker':'Lenient','Normal':'Normal','Streng':'Strict','Ingenieur':'Engineer','Alle':'All','nur für dich':'only for you','Rennleitung':'Stewards','Radio-Check. Hörst du mich?':'Radio check. Do you copy?'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
