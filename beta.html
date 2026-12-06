@@ -2095,6 +2095,20 @@ a{color:var(--acc)}
 .g66Skip{position:absolute;right:20px;bottom:20px;z-index:6}
 #gpRes.g66Wait{visibility:hidden}
 @media (max-width:700px){.g66Skip{bottom:auto;top:calc(var(--sat,0px) + 10px);right:10px;padding:8px 14px;font-size:13px}.g66H{top:12%}}
+/* 65.5: Fahrer-Funk, Mitschnitte, Funkmenü */
+#gpRadio.gr63.g67Drv{border-left-color:#fff!important;background:rgba(28,30,40,.96)!important}
+#gpRadio.gr63.g67Drv .grW s{background:#fff}#gpRadio.gr63.g67Drv .grT{font-style:italic}
+#gpRadio.gr63.g67Riv{border-left-color:var(--tc)!important;opacity:.92}#gpRadio.gr63.g67Riv .grW s{background:var(--tc)}#gpRadio.gr63.g67Riv .grT{font-style:italic;color:#d9dce5}
+#g67B{position:fixed;right:14px;bottom:calc(var(--sab,0px) + 170px);z-index:45;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(14,16,22,.82);color:#fff;font:800 13px 'Titillium Web',sans-serif;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#g67B kbd,#g67M kbd{display:inline-block;min-width:18px;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.12);font:800 11px 'Titillium Web',sans-serif;text-align:center}
+#g67M{position:fixed;right:14px;bottom:calc(var(--sab,0px) + 214px);z-index:46;width:250px;padding:10px;border-radius:14px;background:rgba(14,16,22,.94);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--acc);
+  box-shadow:0 12px 34px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:5px;animation:g67In .18s ease both}
+@keyframes g67In{from{opacity:0;transform:translateY(8px)}}
+#g67M .g67H{display:flex;align-items:center;gap:8px;margin-bottom:4px}#g67M .g67H b{flex:1;font:italic 900 13px 'Titillium Web',sans-serif;letter-spacing:.06em;color:#fff}
+#g67M .grW{display:inline-flex;gap:2px;align-items:center;height:14px}#g67M .grW s{display:block;width:3px;height:6px;border-radius:2px;background:var(--acc);animation:gr63W .7s ease-in-out infinite}
+#g67M button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.05);color:#fff;font:700 13.5px 'Titillium Web',sans-serif}
+#g67M button:hover{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -6462,7 +6476,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.4';
+const GAMEVER='65.5';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16287,7 +16301,7 @@ document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.targ
   if(k==='tyre'){c.tyre=v;gpSave();g65Brief();return}
   if(k==='bback'){gpRender();return}
   if(k==='go'){gpSave();$('lGp')&&$('lGp').classList.add('hide');gpStart();return}},true);
-function g65Wx(c){if(c.wx==='random'){if(!G65.wxR||G65.wxR.k!==c.track+':'+c.laps)G65.wxR={k:c.track+':'+c.laps,v:pick(['dry','dry','dry','mixed','mixed','rain'])};return G65.wxR.v}return c.wx}
+function g65Wx(c){if(c.wx==='random'){if(!G65.wxR||G65.wxR.k!==c.track+':'+c.laps)G65.wxR={k:c.track+':'+c.laps,v:pick(['dry','dry','mixed','mixed','mixed'])};return G65.wxR.v}return c.wx}
 function g65Brief(){const p=$('lGp');if(!p)return;const c=gpCfg(),wx=g65Wx(c),L=clamp(+c.laps||10,3,70),S=gp65Strats(L,wx);let cur=S.find(x=>x.id===c.strat)||S.find(x=>x.rec)||S[0];if(c.strat!==cur.id){c.strat=cur.id;c.tyre=cur.ts[0]}
   const tm=GP_T[c.team]||GP_T[0],T0=TRACKS[clamp(+c.track||0,0,TRACKS.length-1)],tyre=c.tyre||cur.ts[0];
   const wxTxt={dry:'Trocken, 0 % Regenwahrscheinlichkeit',mixed:'Wechselhaft – Schauer möglich',rain:'Regen – nasse Strecke beim Start'}[wx];
@@ -16610,6 +16624,126 @@ Object.assign(EN,{'Perspektive wechseln':'Change view','KONTAKT – DEINE SCHULD
  'Kurve abgekürzt, Vorteil verschafft':'corner cut, advantage gained','Kurve abgekürzt':'corner cut','hat die Position zurückgegeben – keine Strafe':'gave the position back – no penalty','Vorteil neben der Strecke':'advantage off track',
  'Blockieren: nur ein Richtungswechsel erlaubt':'Blocking: only one change of direction allowed','Blockieren':'Blocking','Blockieren (mehrfacher Richtungswechsel)':'blocking (multiple changes of direction)',
  'SIEGEREHRUNG':'PODIUM CEREMONY','ZUM ERGEBNIS':'TO THE RESULTS','Du':'You'});
+
+/* =====================================================================
+   65.5 – Grand Prix: kein Regen direkt zum Start, Wetter-Radar per Funk,
+          Fahrer-Funk, mehr Antworten, Funkmenü (T)
+   ===================================================================== */
+const G67={};
+const g67T=()=>G.scRace?G.scRace.t:0;
+const g67Lap=()=>{const me=G.gp.me;return Math.max(40,me.last||me.best||90)};
+const g67Min=s=>s<75?tl('etwa')+' '+Math.max(10,Math.round(s/10)*10)+' s':tl('etwa')+' '+(s/60).toFixed(1).replace('.',',').replace(',0','')+' '+tl('Minuten');
+const g67Laps=s=>{const n=s/g67Lap();return n<1?tl('noch in dieser Runde'):n<1.6?tl('in etwa einer Runde'):tl('in etwa')+' '+Math.round(n)+' '+tl('Runden')};
+/* ---------- Kein Regen direkt zum Start ---------- */
+function g67WxStart(){if(!G||!G.gp||G.wxMode==='rain')return;try{if(!G.wxC)wxInit();G.cells=[];
+  if(G.wxMode==='mixed'){G.cells.push(cellArr(rnd(200,330),rnd(.8,1.1),rnd(.75,1)));if(Math.random()<.5)G.cells.push(cellArr(rnd(480,640),rnd(.55,.9),rnd(.6,.9)))}
+  else if(Math.random()<.5)G.cells.push(cellMiss());G.wet=0;G.rainOn=false;G.cov=0;G.wxSp=rnd(150,220)}catch(e){console.error(e)}}
+{const st=gpStart;gpStart=function(){const r=st.apply(this,arguments);g67WxStart();G67.st={};return r}}
+{const ni=gpNetInit;gpNetInit=function(){const r=ni.apply(this,arguments);if(G&&G.gp&&G.gp.net!=='client')g67WxStart();G67.st={};return r}}
+{const ws=weatherStep;weatherStep=function(dt){const r=ws.apply(this,arguments);try{const g=G&&G.gp,R=G&&G.scRace;
+  if(g&&G.wxMode!=='rain'&&g.net!=='client'&&(!R||!R.on||R.t<100||g.me.lapsDone<1)){G.wet=0;G.rainOn=false}}catch(_){}return r}}
+/* ---------- Radar-Vorhersage ---------- */
+function g67Fc(){if(G.gp&&G.gp.net==='client')return G67.wf||null;try{if(!G.wxPts||!G.cells)return null;let rainIn=-1,stopIn=-1,pk=0;
+  if(!G.rainOn){for(let t=10;t<=420;t+=10){const c=wxCov(t);if(c>.22){rainIn=t;break}}if(rainIn>=0)for(let t=rainIn;t<=rainIn+150;t+=15)pk=Math.max(pk,wxCov(t))}
+  else{for(let t=10;t<=420;t+=10){if(wxCov(t)<.15){stopIn=t;break}}pk=G.cov||0}
+  const R=G.scRace,g=G.gp;if(R&&R.on&&R.t<100&&g.me.lapsDone<1&&rainIn>=0)rainIn=Math.max(rainIn,100-R.t);return {rainIn,stopIn,pk}}catch(_){return null}}
+{const na=netAll;netAll=function(m){try{if(m&&m.t==='gps'&&G&&G.gp){const f=g67Fc();if(f)m.wf=[f.rainIn,f.stopIn,+f.pk.toFixed(2)]}}catch(_){}return na.apply(this,arguments)}}
+{const cm=clientMsg;clientMsg=function(d){try{if(d&&d.t==='gps'&&Array.isArray(d.wf))G67.wf={rainIn:+d.wf[0],stopIn:+d.wf[1],pk:+d.wf[2]}}catch(_){}return cm.apply(this,arguments)}}
+const g67Int=pk=>pk>.68?tl('stark'):pk>.42?tl('mittel'):tl('leicht');
+function g67Wx(){const g=G.gp,me=g.me,R=G.scRace,t=R.t,st=G67.st=G67.st||{};if(me.out||me.fin!=null)return;const f=g67Fc();if(!f)return;
+  const busy=g.rad&&g.rad.rep&&!g.rad.ans;
+  if(!G.rainOn){st.stop=0;
+    if(f.rainIn<0){if(st.rain&&t-(st.rainT||0)>40){st.rain=0;gpRadio(tl('Update vom Radar: Die Regenfront zieht an uns vorbei. Wir bleiben auf Slicks.'))}return}
+    const typ=f.pk>.66?'W':'I',tyN=tl(GP_TY[typ].n);
+    if((st.rain||0)<1&&f.rainIn<=330&&!busy){st.rain=1;st.rainT=t;
+      gpRadio(`${tl('Wetter-Info')}: ${tl('Das Radar zeigt Regen')} ${tl('in')} ${g67Min(f.rainIn)} – ${g67Laps(f.rainIn)}. ${tl('Intensität')}: ${g67Int(f.pk)}. ${tl('Wir bereiten')} ${tyN} ${tl('vor.')}`,
+        {rep:[[tl('Reifen bereithalten'),()=>{me.wxPrep=typ},tl('Verstanden. Haltet die')+' '+tyN+' '+tl('bereit.')],[tl('Wie sicher ist das?'),()=>{setTimeout(()=>gpRadio(`${tl('Ziemlich sicher. Die Front kommt mit dem Wind direkt auf uns zu, Kurve')} ${1+Math.floor(Math.random()*5)} ${tl('wird zuerst nass.')}`),1500)},tl('Wie sicher ist das?')],[tl('Ich bleibe auf Slicks'),()=>{me.wxPrep=null},tl('Ich bleibe so lange wie möglich auf Slicks.')]]});return}
+    if((st.rain||0)<2&&f.rainIn<=130&&!busy){st.rain=2;
+      gpRadio(`${tl('Regen in')} ${g67Min(f.rainIn)}, ${g67Laps(f.rainIn)}. ${tl('Sollen wir dich reinholen, sobald es richtig nass wird?')}`,
+        {rep:[[tl('Ja, Box wenn nass'),()=>{me.wxAuto=typ},tl('Ja, holt mich rein, sobald es nass wird.')],[tl('Ich entscheide selbst'),()=>{me.wxAuto=null},tl('Ich sage Bescheid, wann ich komme.')],[tl('Gleich Regenreifen'),()=>{me.wxAuto='W'},tl('Wenn wir kommen, dann gleich auf Regenreifen.')]],urgent:1});return}
+    if((st.rain||0)<3&&f.rainIn<=40){st.rain=3;gpRadio(`${tl('Achtung, erste Tropfen in')} ${g67Min(f.rainIn)}. ${tl('Vorsicht beim Bremsen, die Strecke wird schnell rutschig.')}`,{urgent:1});return}}
+  else{if((st.rain||0)<4){st.rain=4;g67Drv(pick([tl('Es fängt an zu regnen!'),tl('Regen in Kurve 1, es wird rutschig.'),tl('Die Strecke wird nass, ich spüre es schon.')]),600)}
+    if(f.stopIn>0&&f.stopIn<=180&&(st.stop||0)<1&&!busy){st.stop=1;const dryIn=f.stopIn+g67Lap()*1.2;
+      gpRadio(`${tl('Gute Nachrichten: Der Regen hört in')} ${g67Min(f.stopIn)} ${tl('auf. Die Ideallinie trocknet dann')} ${g67Laps(dryIn)} ${tl('ab. Rechtzeitig zurück auf Slicks?')}`,
+        {rep:[[tl('Ja, Slicks sobald trocken'),()=>{me.wxDry=true},tl('Ja, sagt mir, wann Slicks schneller sind.')],[tl('Auf Inters bleiben'),()=>{me.wxDry=false},tl('Ich bleibe erstmal auf Inters.')]]});return}}
+  /* automatische Stopps nach Absprache */
+  if(!me.pit&&!me.box&&g.laps-me.lapsDone>1){
+    if(me.wxAuto&&gpDry(me.tyre)&&gpWx()>.3){const ty=me.wxAuto==='W'||gpWx()>.68?'W':'I';me.next=ty;gpBoxToggle();me.next=ty;me.wxAuto=null;gpRadio(`${tl('Box, box! Es ist nass genug.')} ${tl(GP_TY[ty].n)} ${tl('sind bereit.')}`,{urgent:1})}
+    else if(me.wxDry&&!gpDry(me.tyre)&&gpWx()<.24){const ty=gpRec(me);me.next=gpDry(ty)?ty:'M';gpBoxToggle();me.next=gpDry(ty)?ty:'M';me.wxDry=false;gpRadio(`${tl('Box, box! Slicks sind jetzt schneller.')} ${tl(GP_TY[me.next].n)} ${tl('sind bereit.')}`,{urgent:1})}}}
+/* ---------- Funk-Anzeige: Ingenieur, Fahrer, Mitschnitte, bis zu drei Antworten ---------- */
+{const gr=gpRadio;gpRadio=function(txt,o){o=o||{};const r=gr.call(this,txt,o);try{const g=G&&G.gp,q=g&&g.radq;if(q){const m=o.urgent?q[0]:q[q.length-1];if(m&&m.txt===txt){if(o.who)m.who=o.who;if(o.who&&!o.rep)m.dur=Math.max(4200,2200+txt.length*50)}}}catch(_){}return r}}
+function g67Drv(txt,delay){setTimeout(()=>{if(G&&G.gp)gpRadio(txt,{who:'me'})},delay||0)}
+function g67Rival(e,txt){if(G&&G.gp)gpRadio(txt,{who:e})}
+gpRadioHud=function(g,now){const ra=gpEl('gpRadio');ra.classList.add('gr63');let m=g.rad;if(m&&now-m.at>m.dur){g.rad=null;m=null}
+  if(!m&&g.radq&&g.radq.length){m=g.rad=g.radq.shift();m.at=now;try{beep(1180,.05,'sine',.035);setTimeout(()=>{try{beep(1480,.05,'sine',.03)}catch(_){}},90)}catch(_){}}
+  ra.classList.toggle('hide',!m);if(!m)return;const me=g.me,tm=GP_T[me.tid]||GP_T[0],w=m.who,rv=w&&w!=='me'?w:null,tc=rv?GP_T[rv.tid]:tm;ra.style.setProperty('--tc',tc.c);
+  ra.classList.toggle('g67Drv',w==='me');ra.classList.toggle('g67Riv',!!rv);
+  const k=m.id+'|'+(m.ans||'');if(ra.dataset.k===k)return;ra.dataset.k=k;
+  const hd=w==='me'?`<b>${tl('FAHRER-FUNK')}</b><span>${esc(me.name)} · ${esc(tm.n)}</span>`:rv?`<b>${tl('FUNK-MITSCHNITT')}</b><span>${esc(rv.name)} · ${esc(tc.n)}</span>`:`<b>${tl('TEAM RADIO')}</b><span>${esc(tm.n)} · ${tl('Renningenieur')}</span>`;
+  ra.innerHTML=`<div class="grH"><i class="grW"><s></s><s></s><s></s><s></s><s></s></i>${hd}</div><div class="grT">${w?'„'+esc(m.txt)+'“':esc(m.txt)}</div>`+
+    (m.ans?`<div class="grA"><b>${esc(me.code)}:</b> „${esc(m.ans)}“</div>`:m.rep?`<div class="grR">${m.rep.map((r,i)=>`<button data-grr="${i}"><kbd>${['J','N','K'][i]||i+1}</kbd>${esc(r[0])}</button>`).join('')}</div>`:'')+
+    `<i class="grP" style="animation-duration:${m.ans?2500:Math.max(500,m.dur-(now-m.at))}ms"></i>`};
+gpAnswer=function(i){const g=G&&G.gp,m=g&&g.rad;if(!m||!m.rep||m.ans||!m.rep[i])return;m.ans=m.rep[i][2]||m.rep[i][0];try{m.rep[i][1]&&m.rep[i][1]()}catch(e){console.error(e)}m.dur=performance.now()-m.at+2600;
+  try{gpRadioHud(g,performance.now())}catch(_){}};
+addEventListener('keydown',e=>{const g=G&&G.gp;if(!g||!g.rad||!g.rad.rep||g.rad.ans||G67.menu)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.key||'').toLowerCase()==='k'&&g.rad.rep[2]){e.preventDefault();e.stopImmediatePropagation();gpAnswer(2)}},true);
+/* ---------- Ereignisse: Fahrer meldet sich, Ingenieur antwortet ---------- */
+function g67Events(){const g=G.gp,me=g.me,S=G.sc,R=G.scRace,t=R.t,E=G67.ev=G67.ev||{};if(!R.on)return;
+  if(me.fin!=null){if(!E.fin){E.fin=1;const O=gpOrder(),P=O.indexOf(me)+1;
+      if(P===1){gpRadio(tl('JAAA! Du hast gewonnen! Was für ein Rennen! Sieg!'),{urgent:1});g67Drv(tl('Jaaaa! Danke Leute, unglaubliche Arbeit! Wir haben es geschafft!'),2500)}
+      else if(P<=3){gpRadio(`P${P}! ${tl('Podium! Großartige Arbeit, wirklich stark gefahren.')}`,{urgent:1});g67Drv(tl('Danke Jungs! Podium – das haben wir uns verdient!'),2500)}
+      else if(P<=10){gpRadio(`${tl('Das ist')} P${P}, ${tl('wir holen Punkte. Gut gemacht.')}`,{urgent:1});g67Drv(tl('Okay, Punkte sind Punkte. Danke an alle.'),2500)}
+      else{gpRadio(`P${P}. ${tl('Schwieriger Tag. Wir schauen uns das gemeinsam an.')}`,{urgent:1});g67Drv(tl('Sorry Leute. Da war heute nicht mehr drin.'),2500)}}return}
+  if(me.out)return;
+  if(me.lapsDone===1&&!E.l1){E.l1=1;const P=gpOrder().indexOf(me)+1;gpRadio(`${tl('Gute erste Runde, du bist auf')} P${P}. ${tl('Reifen sind auf Temperatur, jetzt in den Rhythmus finden.')}`)}
+  if(g.laps-me.lapsDone===1&&!E.last){E.last=1;gpRadio(tl('Letzte Runde! Bring es nach Hause, keine Risiken mehr.'),{urgent:1})}
+  if(g.fl&&g.fl.e===me&&E.fl!==g.fl.t&&me.lapsDone>2){E.fl=g.fl.t;gpRadio(`${tl('Schnellste Runde! Lila Sektoren.')} ${gpFmt(g.fl.t)}.`)}
+  if(S.hitByT&&S.hitByT!==E.hit&&t-S.hitByT<1){E.hit=S.hitByT;g67Drv(pick([tl('Er hat mich einfach abgeschossen!'),tl('Hast du das gesehen?! Der ist mir reingefahren!'),tl('Was macht der denn?! Ich wurde von der Strecke gedrückt!')]));setTimeout(()=>gpRadio(tl('Haben wir gesehen, die Rennleitung untersucht das.')),2600)}
+  if(me.spinT65&&me.spinT65!==E.spin){E.spin=me.spinT65;g67Drv(pick([tl('Mist, ich habe mich gedreht!'),tl('Kein Grip, ich bin rumgegangen!')]));setTimeout(()=>gpRadio(tl('Kein Problem, ruhig bleiben. Auto ist okay, weiter geht es.')),2600)}
+  if(me.penTot>(E.pen||0)){E.pen=me.penTot;g67Drv(pick([tl('Was? Dafür eine Strafe?!'),tl('Das ist doch lächerlich!'),tl('Ernsthaft? Das war nie im Leben eine Strafe.')]),3200)}
+  if(me.wear>.74&&E.wear!==me.stops&&!me.box&&!me.pit){E.wear=me.stops;g67Drv(tl('Die Reifen sind fast am Ende, ich habe hinten keinen Grip mehr.'));
+    setTimeout(()=>{if(!G.gp)return;const rl=g.laps-me.lapsDone;gpRadio(rl<=2?tl('Nur noch wenige Runden – halte durch, schone die Hinterreifen.'):tl('Verstanden. Sollen wir dich diese Runde reinholen?'),rl<=2?{}:{rep:[[tl('Ja, Box'),()=>{if(!me.box)gpBoxToggle()},tl('Ja, Box diese Runde.')],[tl('Noch eine Runde'),()=>{},tl('Eine Runde geht noch.')],[tl('Bis zum Plan'),()=>{},tl('Ich halte bis zum Plan durch.')]]})},2600)}
+  const P=gpOrder().indexOf(me)+1;if(E.pos&&P<E.pos&&t-(E.posT||0)>25&&Math.random()<.5){E.posT=t;g67Drv(pick([tl('Ja! Vorbei!'),tl('Den hab ich!'),tl('Das war sauber, eins weiter!')]));if(Math.random()<.6)setTimeout(()=>gpRadio(`${tl('Schöner Move! Du bist jetzt')} P${P}.`),2200)}E.pos=P;
+  /* Funk-Mitschnitte der Gegner in der Nähe */
+  if(t-(E.riv||0)>70&&!g.rad&&!(g.radq&&g.radq.length)){const near=gpOrder().filter(e=>!e.me&&e.o&&gpOnTrack(e)&&Math.abs(mod(e.o.dist-S.dist+T.L/2,T.L)-T.L/2)<600);const e=near[Math.floor(Math.random()*near.length)];
+    if(e){E.riv=t;g67Rival(e,e.wear>.6?pick([tl('Meine Reifen sind komplett weg!'),tl('Wie viele Runden noch auf diesen Reifen?')]):G.rainOn?pick([tl('Es ist zu nass für Slicks!'),tl('Ich sehe nichts, die Gischt ist brutal.')]):pick([tl('Der Wagen untersteuert in den langsamen Kurven.'),tl('Wie ist der Abstand nach hinten?'),tl('Ich bin schneller, lasst mich pushen!'),tl('Die Bremsen werden heiß.')]))}}}
+{const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g67Wx()}catch(e){console.error(e)}try{g67Events()}catch(e){console.error(e)}return r}}
+{const st=gpStart;gpStart=function(){G67.ev={};G67.menu=0;return st.apply(this,arguments)}}
+{const ni=gpNetInit;gpNetInit=function(){G67.ev={};G67.menu=0;G67.wf=null;return ni.apply(this,arguments)}}
+/* ---------- Funkmenü (T): selbst beim Ingenieur nachfragen ---------- */
+const G67Q=[
+ ['Abstände?',()=>{const O=gpOrder(),me=G.gp.me,P=O.indexOf(me),a=O[P-1],b=O[P+1],gp=(x,y)=>f1s(Math.max(0,(x.gap||0)-(y.gap||0)));
+   return `P${P+1}. `+(a?`${tl('Vor dir')} ${a.code}, +${gp(me,a)} s. `:tl('Du führst! ')) + (b?`${tl('Hinter dir')} ${b.code}, ${gp(b,me)} s.`:'')}],
+ ['Reifen?',()=>{const me=G.gp.me,left=Math.max(0,1-me.wear),laps=Math.max(0,Math.round(left/Math.max(.01,1/Math.max(2,Math.max(G.gp.laps,20)*GP_TY[me.tyre].life))*.8));
+   return `${tl(GP_TY[me.tyre].n)} ${tl('bei')} ${Math.round(left*100)} %. ${laps>0?tl('Die halten noch etwa')+' '+laps+' '+tl('Runden.'):tl('Die sind am Ende – komm rein!')}`}],
+ ['Wetter?',()=>{const f=g67Fc();if(!f)return tl('Keine Daten vom Radar.');if(G.rainOn)return f.stopIn>0?`${tl('Der Regen hört in')} ${g67Min(f.stopIn)} ${tl('auf.')}`:tl('Der Regen hält vorerst an.');
+   return f.rainIn>=0?`${tl('Regen in')} ${g67Min(f.rainIn)}, ${g67Laps(f.rainIn)}. ${tl('Intensität')}: ${g67Int(f.pk)}.`:tl('Kein Regen in Sicht, trocken bis zum Ende.')}],
+ ['Box diese Runde!',()=>{const me=G.gp.me;if(me.pit)return tl('Du bist schon in der Box.');if(!me.box)gpBoxToggle();return null}],
+ ['Plan B?',()=>{const me=G.gp.me,g=G.gp,left=(me.plan||[]).length-me.stops,rl=g.laps-me.lapsDone;
+   if(left>1){const nx=me.plan[me.stops+1];return [`${tl('Plan B: ein Stopp weniger. Wir lassen den Stopp in Runde')} ${me.plan[me.stops]} ${tl('weg und fahren bis Runde')} ${nx}. ${tl('Riskant für die Reifen. Machen?')}`,()=>{me.plan.splice(me.stops,1)}]}
+   if(rl>8){const at=me.lapsDone+Math.max(2,Math.round(rl*.45));return [`${tl('Plan B: ein zusätzlicher Stopp in Runde')} ${at} ${tl('auf frischen Soft. Kostet etwa 21 s, dafür am Ende deutlich schneller. Machen?')}`,()=>{me.plan=(me.plan||[]).slice(0,me.stops).concat([at]).concat((me.plan||[]).slice(me.stops)).sort((a,b)=>a-b)}]}
+   return tl('Kein Plan B mehr – wir fahren das so zu Ende.')}],
+ ['Push / Reifen schonen',()=>{const g=G.gp;g.mode=g.mode==='push'?'save':'push';return g.mode==='push'?tl('Push-Modus aktiv. Gib alles, aber achte auf die Reifen.'):tl('Verstanden, Reifen schonen. Lift and Coast vor den Bremszonen.')}]];
+const G67D=['Wie sind die Abstände?','Wie geht es den Reifen?','Was sagt das Radar?','Box, box, ich komme rein!','Was ist unser Plan B?','Ich will pushen – oder schonen wir?'];
+function g67Menu(on){const g=G&&G.gp;if(!g)return;G67.menu=on==null?!G67.menu:on;let el=$('g67M');
+  if(!G67.menu){if(el)el.remove();return}if(g.me.out||g.me.fin!=null){G67.menu=0;return}
+  if(!el){el=document.createElement('div');el.id='g67M';document.body.appendChild(el)}
+  el.innerHTML=`<div class="g67H"><i class="grW"><s></s><s></s><s></s></i><b>${tl('FUNK AN DEN INGENIEUR')}</b><kbd>T</kbd></div>`+G67Q.map((q,i)=>`<button data-g67q="${i}"><kbd>${i+1}</kbd>${tl(q[0])}</button>`).join('')}
+function g67Ask(i){const q=G67Q[i],g=G&&G.gp;if(!q||!g)return;g67Menu(false);g67Drv(tl(G67D[i]));
+  setTimeout(()=>{if(!G.gp)return;const a=q[1]();if(a==null)return;if(Array.isArray(a))gpRadio(a[0],{rep:[[tl('Ja, machen'),a[1],tl('Ja, machen wir.')],[tl('Nein'),()=>{},tl('Nein, wir bleiben beim Plan.')]]});else gpRadio(a)},1700)}
+addEventListener('keydown',e=>{const g=G&&G.gp;if(!g||G.ended)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=(e.key||'').toLowerCase();
+  if(k==='t'){e.preventDefault();g67Menu();return}
+  if(G67.menu){if(/^[1-6]$/.test(k)){e.preventDefault();e.stopImmediatePropagation();g67Ask(+k-1)}else if(k==='escape'){e.preventDefault();e.stopImmediatePropagation();g67Menu(false)}}},true);
+{const pk=gpPick;gpPick=function(t){if(G67.menu){const i='SMHIW'.indexOf(t);if(i>=0){g67Ask(i);return}}return pk.apply(this,arguments)}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g67q],#g67B');if(!q)return;e.preventDefault();e.stopPropagation();if(q.id==='g67B')g67Menu();else g67Ask(+q.dataset.g67q)},true);
+setInterval(()=>{const on=!!(G&&G.gp&&!G.ended&&G.scRace&&G.scRace.on&&!G.gp.me.out&&G.gp.me.fin==null);let b=$('g67B');
+  if(!on){if(b)b.remove();if(G67.menu)g67Menu(false);return}if(!b){b=document.createElement('button');b.id='g67B';b.innerHTML=`📻 ${tl('Funk')} <kbd>T</kbd>`;document.body.appendChild(b)}},500);
+{const tm=toMenu;toMenu=function(){['g67M','g67B'].forEach(id=>{const e=$(id);if(e)e.remove()});G67.menu=0;return tm.apply(this,arguments)}}
+Object.assign(EN,{'etwa':'about','Minuten':'minutes','noch in dieser Runde':'within this lap','in etwa einer Runde':'in about one lap','in etwa':'in about','Runden':'laps','stark':'heavy','mittel':'moderate','leicht':'light',
+ 'Wetter-Info':'Weather info','Das Radar zeigt Regen':'The radar shows rain','in':'in','Intensität':'Intensity','Wir bereiten':'We are preparing','vor.':'.','Reifen bereithalten':'Keep tyres ready','Wie sicher ist das?':'How sure is that?','Ich bleibe auf Slicks':'I stay on slicks',
+ 'Regen in':'Rain in','Sollen wir dich reinholen, sobald es richtig nass wird?':'Shall we box you as soon as it gets properly wet?','Ja, Box wenn nass':'Yes, box when wet','Ich entscheide selbst':'I decide myself','Gleich Regenreifen':'Straight to wets',
+ 'FAHRER-FUNK':'DRIVER RADIO','FUNK-MITSCHNITT':'RADIO INTERCEPT','FUNK AN DEN INGENIEUR':'RADIO TO ENGINEER','Funk':'Radio','Abstände?':'Gaps?','Reifen?':'Tyres?','Wetter?':'Weather?','Box diese Runde!':'Box this lap!','Plan B?':'Plan B?','Push / Reifen schonen':'Push / save tyres',
+ 'Ja, machen':'Yes, do it','Nein':'No','Box, box! Es ist nass genug.':'Box, box! It is wet enough.','sind bereit.':'are ready.','Box, box! Slicks sind jetzt schneller.':'Box, box! Slicks are faster now.',
+ 'Letzte Runde! Bring es nach Hause, keine Risiken mehr.':'Last lap! Bring it home, no more risks.','Schnellste Runde! Lila Sektoren.':'Fastest lap! Purple sectors.'});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
