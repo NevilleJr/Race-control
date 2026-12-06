@@ -6462,7 +6462,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.3';
+const GAMEVER='65.4';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16314,25 +16314,58 @@ function g65Brief(){const p=$('lGp');if(!p)return;const c=gpCfg(),wx=g65Wx(c),L=
     gp65ApplyStrat(me,a);if(g.net==='host')gp65AiStrats();g65Grid();
     gpRadio(`${tl('Strategie-Vorschlag')}: ${a.n}, ${tl('Start auf')} ${tl(GP_TY[me.tyre].n)}. ${tl('Einverstanden?')}`,{rep:[[tl('Ja, so machen wir es'),()=>{}],[b?b.n:tl('Nein'),()=>{if(b&&!G.scRace.on)gp65ApplyStrat(me,b)}]],urgent:1})}catch(e){console.error(e)}return r}}
 /* ---------- Startaufstellung: Autos stehen, Crews verlassen die Strecke ---------- */
-function g65Grid(){const g=G.gp,R=G.scRace;R.t5=-7.5;g.crew=g.ents.map((e,k)=>({e,p:[[-11,9.5],[-11,-9.5],[13,7],[16,-6]].map(([x,z],i)=>({x,z,s:.8+Math.random()*.6,ph:Math.random()*6}))}));
+function g65Grid(){const g=G.gp,R=G.scRace;R.t5=-7.5;g.crew=g.ents.map((e,k)=>({e,p:[[-11,9.5,0],[-11,-9.5,0],[13,7,1],[16,-6,2]].map(([x,z,role])=>({x,z,role,s:.85+Math.random()*.4,ph:Math.random()*6,dl:Math.random()*.5}))}));
   banner(tl('STARTAUFSTELLUNG'),'warn');gpRc(`${tl('STARTAUFSTELLUNG')} · ${tl('Die Crews verlassen die Strecke – gleich gehen die Lampen an')}`,'info')}
-function g65CrewPos(c,q){const g=G.gp,R=G.scRace,o=c.e.o,k=clamp((R.t5+5.2)/3.6,0,1),side=Math.sign((o.d||0)+(q.z>0?.01:-.01))||1,edge=side*(HALF+34);
-  const d0=(o.d||0)+q.z,dd=d0+(edge-d0)*(k*k*(3-2*k))*q.s,x=q.x-k*6;return {dist:o.dist+x,d:clamp(dd,-HALF-40,HALF+40),k,walk:k>0&&k<1}}
+function g65CrewPos(c,q){const R=G.scRace,o=c.e.o,k=clamp((R.t5+5.2-(q.dl||0))/3.6,0,1),side=Math.sign((o.d||0)+(q.z>0?.01:-.01))||1,edge=side*(HALF+34);
+  const d0=(o.d||0)+q.z,e=k*k*(3-2*k),dd=d0+(edge-d0)*Math.min(1,e*q.s+(k>=1?1:0)),x=q.x-k*6;return {dist:o.dist+x,d:clamp(dd,-HALF-40,HALF+40),k,walk:k>0&&k<1,side}}
 const g65GridOn=()=>{const R=G&&G.scRace,g=G&&G.gp;return !!(g&&g.crew&&R&&!R.on&&R.t5<-.6)};
+const g65Head=(q,P)=>P.walk?P.side*Math.PI/2:P.k>=1?-P.side*Math.PI/2:(q.x<0?0:Math.PI);
 {const dr=drawRoadCar;drawRoadCar=function(){const r=dr.apply(this,arguments);try{if(g65GridOn()&&!G65.dr){G65.dr=1;requestAnimationFrame(()=>G65.dr=0);g65Crew2D()}}catch(e){console.error(e)}return r}}
+/* 2D: Figur von oben – Schatten, Beine, Arme, Schultern, Kopf mit Teamkappe */
 function g65Crew2D(){const c=ctx,g=G.gp,now=performance.now()/1000;
-  for(const cr of g.crew){const col=GP_T[cr.e.tid].c;for(const q of cr.p){const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d),bob=P.walk?Math.sin(now*9+q.ph)*.6:0;
-    c.save();c.translate(p.x,p.y);c.rotate(p.a+(P.walk?Math.sign(q.z)*Math.PI/2:0));c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(.6,.6,3.2,2.4,0,0,TAU);c.fill();
-    c.fillStyle=col;c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.5;c.beginPath();c.ellipse(0,bob,2.2,3,0,0,TAU);c.fill();c.stroke();c.fillStyle='#f0d2b4';c.beginPath();c.arc(0,bob,1.3,0,TAU);c.fill();c.restore()}}}
+  for(const cr of g.crew){const tm=GP_T[cr.e.tid];for(const q of cr.p){const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d),w=P.walk?Math.sin(now*9+q.ph):0;
+    c.save();c.translate(p.x,p.y);c.rotate(p.a+g65Head(q,P));
+    c.fillStyle='rgba(0,0,0,.32)';c.beginPath();c.ellipse(1,1,3.4,2.6,0,0,TAU);c.fill();
+    c.fillStyle='#1d2026';for(const s of [-1,1]){c.beginPath();c.ellipse(w*s*1.6,s*.9,1.3,.65,0,0,TAU);c.fill()}
+    c.fillStyle=tm.c;for(const s of [-1,1]){c.beginPath();c.ellipse(-w*s*1.2+.2,s*2.25,1.1,.6,0,0,TAU);c.fill()}
+    c.beginPath();c.ellipse(0,0,1.35,2.2,0,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=.35;c.stroke();
+    c.fillStyle=tm.c2;c.fillRect(-.25,-2.05,.5,4.1);
+    if(q.role===2){c.fillStyle=tm.c;c.globalAlpha=.85;c.beginPath();c.arc(.9,0,3.6,0,TAU);c.fill();c.globalAlpha=1;c.strokeStyle=tm.c2;c.lineWidth=.5;c.stroke();for(let i=0;i<8;i++){c.beginPath();c.moveTo(.9,0);c.lineTo(.9+Math.cos(i*TAU/8)*3.6,Math.sin(i*TAU/8)*3.6);c.stroke()}}
+    else{c.fillStyle='#e9c4a0';c.beginPath();c.arc(0,0,.95,0,TAU);c.fill();c.fillStyle=tm.c;c.beginPath();c.arc(-.1,0,.85,Math.PI*.55,Math.PI*1.45+Math.PI,false);c.fill();c.fillRect(.4,-.45,.6,.9)}
+    c.restore()}}}
 {const ec=egoCars;egoCars=function(){const r=ec.apply(this,arguments);try{g65Crew3D()}catch(e){console.error(e)}return r}}
+/* 3D: Mechaniker mit Gelenken (Hüfte, Knie, Schulter, Ellbogen), Teamoverall mit Streifen, Kappe, Gehörschutz, Schirmträger */
+function g65Mk(){const K={},cap=(r,l)=>THREE.CapsuleGeometry?new THREE.CapsuleGeometry(r,l,4,10):new THREE.CylinderGeometry(r,r,l+2*r,10);
+  K.thigh=cap(.078,.34);K.shin=cap(.062,.34);K.uarm=cap(.052,.24);K.farm=cap(.046,.22);K.torso=cap(.17,.3);K.pelv=cap(.15,.08);
+  K.band=new THREE.CylinderGeometry(.176,.176,.06,14);K.neck=new THREE.CylinderGeometry(.05,.055,.08,8);K.head=new THREE.SphereGeometry(.112,16,12);
+  K.cap=new THREE.SphereGeometry(.118,16,8,0,TAU,0,Math.PI/2);K.brim=new THREE.BoxGeometry(.12,.015,.16);K.ear=new THREE.CylinderGeometry(.045,.045,.04,12);K.band2=new THREE.TorusGeometry(.125,.012,6,16,Math.PI);
+  K.hand=new THREE.SphereGeometry(.05,10,8);K.shoe=new THREE.BoxGeometry(.27,.09,.11);K.pole=new THREE.CylinderGeometry(.015,.015,1.05,6);K.umb=new THREE.ConeGeometry(.95,.32,12,1,true);return K}
+function g65Hum(K,M,role){const P=new THREE.Group(),add=(par,geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;par.add(m);return m},J={};
+  const body=new THREE.Group();P.add(body);J.body=body;
+  for(const s of [-1,1]){const hip=new THREE.Group();hip.position.set(0,.95,s*.1);body.add(hip);add(hip,K.thigh,M.pants,0,-.22,0);
+    const knee=new THREE.Group();knee.position.y=-.46;hip.add(knee);add(knee,K.shin,M.pants,0,-.22,0);add(knee,K.shoe,M.shoe,.05,-.47,0);J[s<0?'hl':'hr']=hip;J[s<0?'kl':'kr']=knee}
+  add(body,K.pelv,M.pants,0,1.0,0).scale.set(1,1,.8);const tor=add(body,K.torso,M.suit,0,1.28,0);tor.scale.set(.95,1,.72);add(body,K.band,M.str,0,1.2,0).scale.set(.96,1,.73);add(body,K.band,M.str,0,1.42,0).scale.set(.9,.6,.7);
+  add(body,K.neck,M.skin,0,1.55,0);const hd=new THREE.Group();hd.position.y=1.66;body.add(hd);J.head=hd;add(hd,K.head,M.skin);add(hd,K.cap,M.suit,0,.02,0);add(hd,K.brim,M.suit,.11,.03,0);
+  for(const s of [-1,1])add(hd,K.ear,M.dark,0,-.01,s*.112).rotation.x=Math.PI/2;add(hd,K.band2,M.dark,0,0,0).rotation.y=Math.PI/2;
+  for(const s of [-1,1]){const sh=new THREE.Group();sh.position.set(0,1.45,s*.215);body.add(sh);add(sh,K.uarm,M.suit,0,-.16,0);
+    const el=new THREE.Group();el.position.y=-.32;sh.add(el);add(el,K.farm,M.suit,0,-.14,0);add(el,K.hand,M.dark,0,-.3,0);J[s<0?'sl':'sr']=sh;J[s<0?'el':'er']=el}
+  if(role===2){const u=new THREE.Group();u.position.set(.32,1.2,-.2);body.add(u);add(u,K.pole,M.dark,0,.5,0);const um=add(u,K.umb,M.suit,0,1.05,0);um.material=M.umb;add(u,K.umb,M.str,0,1.04,0).scale.set(1.02,.15,1.02);J.umb=u}
+  P.userData.J=J;P.userData.role=role;P.scale.setScalar(3.7);return P}
+function g65Pose(m,P,t,q){const J=m.userData.J,ph=t*8.5+q.ph,w=P.walk?1:0,s=Math.sin(ph);
+  J.hl.rotation.z=w*s*.55;J.hr.rotation.z=-w*s*.55;J.kl.rotation.z=-w*Math.max(0,Math.sin(ph+1.7))*.9;J.kr.rotation.z=-w*Math.max(0,Math.sin(ph+1.7+Math.PI))*.9;
+  J.body.position.y=w*Math.abs(Math.cos(ph))*.035;J.body.rotation.x=w?0:Math.sin(t*1.3+q.ph)*.025;J.head.rotation.y=w?0:Math.sin(t*.7+q.ph)*.5;
+  if(m.userData.role===2){J.sr.rotation.z=1.15;J.er.rotation.z=.4}else{J.sr.rotation.z=-w*s*.45+(1-w)*.08;J.er.rotation.z=.25+w*.3}
+  J.sl.rotation.z=w*s*.45+(1-w)*.08;J.el.rotation.z=.25+w*.3;J.sl.rotation.x=-.08;J.sr.rotation.x=.08}
 function g65Crew3D(){const W=EGO.W;if(!W)return;const on=g65GridOn();
   if(!on){if(EGO.c65){EGO.c65.parent&&EGO.c65.parent.remove(EGO.c65);EGO.c65=null}return}
-  if(!EGO.c65||EGO.c65W!==W){EGO.c65W=W;const grp=new THREE.Group(),hm=new THREE.MeshLambertMaterial({color:0xf0d2b4}),pm=new THREE.MeshLambertMaterial({color:0x22252b}),bg=new THREE.CylinderGeometry(.42,.5,1.6,8),lg=new THREE.CylinderGeometry(.18,.18,1.1,6),hg=new THREE.SphereGeometry(.34,10,8),mats=new Map();
-    for(const cr of G.gp.crew){const col=GP_T[cr.e.tid].c;if(!mats.has(col))mats.set(col,new THREE.MeshLambertMaterial({color:col}));cr.m=cr.p.map(()=>{const p=new THREE.Group(),b=new THREE.Mesh(bg,mats.get(col)),h=new THREE.Mesh(hg,hm),l1=new THREE.Mesh(lg,pm),l2=new THREE.Mesh(lg,pm);
-      b.position.y=1.9;h.position.y=3.0;l1.position.set(0,.55,.2);l2.position.set(0,.55,-.2);p.add(b,h,l1,l2);p.userData.l=[l1,l2];p.scale.setScalar(2.2);grp.add(p);return p})}
+  if(!EGO.c65||EGO.c65W!==W){EGO.c65W=W;const grp=new THREE.Group(),K=g65Mk(),SM=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.8,metalness:0},o)),
+    base={skin:SM({color:0xe2b48c,roughness:.65}),pants:SM({color:0x1f232b}),shoe:SM({color:0x0d0e11,roughness:.5}),dark:SM({color:0x15171c,roughness:.5})},mats=new Map();
+    for(const cr of G.gp.crew){const tm=GP_T[cr.e.tid];if(!mats.has(cr.e.tid))mats.set(cr.e.tid,Object.assign({},base,{suit:SM({color:tm.c}),str:SM({color:tm.c2}),umb:SM({color:tm.c,side:THREE.DoubleSide})}));
+      cr.m=cr.p.map(q=>{const h=g65Hum(K,mats.get(cr.e.tid),q.role);grp.add(h);return h})}
     W.scene.add(grp);EGO.c65=grp}
-  const t=performance.now()/1000;for(const cr of G.gp.crew){if(!cr.m)continue;cr.p.forEach((q,i)=>{const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d),m=cr.m[i];let y=0;try{y=egoPose(p.x,p.y,P.dist,p.a).y}catch(_){}
-    m.position.set(p.x,y,p.y);m.rotation.y=-(p.a+(P.walk?Math.sign(q.z)*Math.PI/2:0));const sw=P.walk?Math.sin(t*9+q.ph)*.5:0;m.userData.l[0].rotation.z=sw;m.userData.l[1].rotation.z=-sw;m.visible=P.k<.999})}}
+  const t=performance.now()/1000,me=G.sc;for(const cr of G.gp.crew){if(!cr.m)continue;const near=Math.abs(mod(cr.e.o.dist-me.dist+T.L/2,T.L)-T.L/2)<480;
+    cr.p.forEach((q,i)=>{const m=cr.m[i];m.visible=near;if(!near)return;const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d);let y=0;try{y=egoPose(p.x,p.y,P.dist,p.a).y}catch(_){}
+      m.position.set(p.x,y,p.y);m.rotation.y=-(p.a+g65Head(q,P));g65Pose(m,P,t,q)})}}
 /* „Leertaste: Lichter aus“ gehört nicht in den Grand Prix */
 {const bn=banner;banner=function(txt){if(G&&(G.gp||G.scRace)&&typeof txt==='string'&&/LEERTASTE|SPACE: LIGHTS/i.test(txt))return;return bn.apply(this,arguments)}}
 /* ---------- Start: Frühstart, Startphase ---------- */
@@ -16488,7 +16521,7 @@ GP_NUM.length=0;GP_DRV.forEach(d=>GP_NUM.push(d[2]));
 {const eu=egoUi;egoUi=function(){const r=eu.apply(this,arguments);const b=$('egoBtn');if(b&&!b.classList.contains('hide'))b.textContent='🎥 '+tl('Perspektive wechseln')+' (V)';return r}}
 function g66Btn(){const b=$('egoBtn');if(!b||b.classList.contains('hide'))return;const t='🎥 '+tl('Perspektive wechseln')+' (V)';if(b.textContent!==t&&!/…/.test(b.textContent))b.textContent=t;
   if(!b.dataset.g66o){b.dataset.g66o=1;new MutationObserver(()=>{const t2='🎥 '+tl('Perspektive wechseln')+' (V)';if(b.textContent!==t2&&!/…/.test(b.textContent))b.textContent=t2}).observe(b,{childList:true,characterData:true,subtree:true})}
-  const q=$('quitBtn'),r=q&&q.offsetParent!==null?q.getBoundingClientRect():null;
+  const q=$('quitBtn'),r=q&&getComputedStyle(q).display!=='none'&&getComputedStyle(q).visibility!=='hidden'?q.getBoundingClientRect():null;
   if(r&&r.width){const e=b.getBoundingClientRect();if(e.left<r.right&&e.right>r.left&&e.top<r.bottom&&e.bottom>r.top||b.dataset.g66){b.dataset.g66=1;b.style.top=r.top+'px';b.style.right=Math.max(8,innerWidth-r.left+8)+'px'}}
   else if(b.dataset.g66){delete b.dataset.g66;b.style.top='';b.style.right=''}}
 setInterval(()=>{try{g66Btn()}catch(_){}},250);
