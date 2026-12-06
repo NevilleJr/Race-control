@@ -6484,7 +6484,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.7';
+const GAMEVER='65.8';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16827,6 +16827,35 @@ g68Test=function(){const m=G68.tts;G68.tts=gpCfg().tts==='off'?'off':'all';g68Sa
 Object.assign(EN,{'natürlich':'natural','männlich':'male','weiblich':'female','Probe':'Test','Keine Stimme gefunden':'No voice found',
  'Tipp: Am natürlichsten klingt es in Microsoft Edge – dort gibt es kostenlose neuronale Stimmen wie „Conrad“ oder „Killian“. In Chrome ist „Google Deutsch“ besser als die Windows-Stimmen.':'Tip: Microsoft Edge sounds most natural – it has free neural voices like "Ryan" or "Guy". In Chrome, the Google voices beat the Windows voices.',
  'Radio-Check. Wir haben Regen in etwa zwei Runden, die Intermediates sind bereit. Box, box.':'Radio check. Rain in about two laps, the intermediates are ready. Box, box.'});
+
+/* =====================================================================
+   65.8 – Grand Prix realistischer: Feld zieht sich auseinander,
+          KI hält Abstand und lässt Platz, weniger doppelte Strafen
+   ===================================================================== */
+/* ---------- Tempo-Unterschiede wie in echt (≈ 2,5 % vom besten zum schlechtesten Team) ---------- */
+function g69Pace(){const g=G&&G.gp;if(!g)return;for(const e of g.ents){const tm=GP_T[e.tid],f=1-(1-tm.p)*.75-(1-(e.sk||.9))*.035;
+  if(e.me){if(e.base&&!e.base.g69){const fm=1-(1-tm.p)*.4;e.base.g*=fm;e.base.v*=Math.sqrt(fm);e.base.g69=1}continue}
+  if(e.vm0&&!e.g69){e.vm0*=Math.sqrt(f);e.c0*=f;e.g69=1;if(e.o){e.o.vm=e.vm0;e.o.c=e.c0}}}}
+{const st=gpStart;gpStart=function(){const r=st.apply(this,arguments);try{g69Pace()}catch(e){console.error(e)}return r}}
+{const ni=gpNetInit;gpNetInit=function(){const r=ni.apply(this,arguments);try{g69Pace()}catch(e){console.error(e)}return r}}
+/* ---------- KI: Abstand halten, nicht auffahren, Platz lassen ---------- */
+const g69Rel=(a,b)=>mod(b.dist-a.dist+T.L/2,T.L)-T.L/2;
+{const ai=scrAI;scrAI=function(o,dt,all){const g=G&&G.gp,e=o&&o.gp;
+  if(!g||!e||o.isSC||e.out||e.pit||e.spinT>0||e.fin!=null||g.flag==='sc'||g.flag==='scend'||e.rem)return ai.apply(this,arguments);
+  const R=G.scRace,cars=[G.sc,...R.opp].filter(c=>c&&c!==o&&!(c.gp&&(c.gp.out||c.gp.pit))&&!c.isSC);let cap=1e9,side=0;
+  for(const c of cars){const gp=g69Rel(o,c),dd=(c.d||0)-(o.d||0),ad=Math.abs(dd);
+    /* Vordermann in derselben Spur: Tempo anpassen statt auffahren */
+    if(gp>0&&gp<130&&ad<15){const want=c===G.sc?40:34;cap=Math.min(cap,Math.max(0,(c.v||0)+(gp-want)*1.8))}
+    /* Auto daneben: Platz lassen */
+    if(Math.abs(gp)<26&&ad<20){side+=(dd>0?-1:1)*(20-ad)*(c===G.sc?1.6:1)}}
+  const vm=o.vm;if(cap<o.vm)o.vm=Math.max(20,cap);
+  try{ai.apply(this,arguments)}finally{o.vm=vm}
+  if(side){o.d=clamp((o.d||0)+clamp(side,-14,14)*dt*2.2,-HALF+6,HALF-6)}}}
+/* ---------- Strafen: keine doppelten Untersuchungen, Track Limits nach Stufe ---------- */
+{const gi=gpInvestigate;gpInvestigate=function(e,sev,why,other){if((e&&e.me)||(other&&other.me)){if(/Auffahrunfall|Kollision/.test(why||''))return}return gi.apply(this,arguments)}}
+{const gr=gpRules;gpRules=function(dt){try{const g=G.gp,me=g.me,S=G.sc;if(G66&&G66.stw==='off'&&Math.abs(S.d||0)>HALF+5)me.tlOn=true}catch(_){}return gr.apply(this,arguments)}}
+{const gp=gpPen;gpPen=function(e,s,why){try{if(e&&e.me&&why==='Streckenbegrenzung mehrfach verletzt'){const L=(G66&&G66.stw)||'easy';
+  if(L==='off')return;if(L==='easy'&&!(e.tl>=7&&e.tl%6===1)){gpRc(`${tl('RENNLEITUNG')} · ${esc(e.code)} – ${tl('Streckenbegrenzung')}: ${tl('Verwarnung')} ${e.tl}`,'warn');return}}}catch(_){}return gp.apply(this,arguments)}}
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
