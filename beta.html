@@ -2141,6 +2141,11 @@ body.g70q #evePanel,body.g70q #scHud{display:none!important}
 .g70Row.r{transform:translateY(18px)}.g70Row i{font:800 16px/1 inherit;font-style:normal;text-align:right}.g70Row s{height:26px;border-radius:2px}.g70Row b{display:block;font-size:14px}.g70Row small{color:#9aa0ad;font-size:11px}
 .g70Row em{font:600 13px ui-monospace,monospace;font-style:normal;color:#c9cdd6}.g70Row.me{background:rgba(var(--accR),.28);border-left-color:var(--acc)}
 @media (max-width:620px){#g70Res .g70Grid{grid-template-columns:1fr}.g70Row.r{transform:none}#g70Hud{flex-wrap:wrap;white-space:normal;justify-content:center;width:calc(100vw - 30px)}}
+/* ---------- 66.0: kompakte Startampel hinter den Anzeigen ---------- */
+#scrLamps{z-index:30!important;padding:6px 8px!important;top:calc(var(--sat,0px) + 8px)!important;pointer-events:none}
+#scrLamps .lp5{gap:6px!important}#scrLamps .lp5 span{gap:4px!important;padding:4px!important}
+#scrLamps .lp5 i{width:20px!important;height:20px!important}
+@media (max-width:700px){#scrLamps .lp5 i{width:15px!important;height:15px!important}}
 </style>
 </head>
 <body>
@@ -6508,7 +6513,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='65.9';
+const GAMEVER='66.0';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16955,6 +16960,29 @@ Object.assign(EN,{'QUALIFYING':'QUALIFYING','Outlap':'Out lap','Outlap – Reife
   'POLE POSITION!':'POLE POSITION!','POLE POSITION':'POLE POSITION','Keine gültige Runde – du startest von':'No valid lap – you start from','keine Zeit':'no time',
   'Qualifying wiederholen':'Repeat qualifying','ZUM RENNEN':'TO THE RACE','ZUM QUALIFYING':'TO QUALIFYING','du startest von':'you start from','Qualifying fahren':'Drive qualifying',
   'STRATEGIE':'STRATEGY','jetzt':'now','BOX DIESE RUNDE':'BOX THIS LAP','Kein weiterer Stopp – bis ins Ziel':'No more stops – to the flag','Bisher':'So far'});
+
+/* =====================================================================
+   66.0 – Fehlerbehebungen: Lenkung beim Rennstart, Schaden aus dem
+          letzten Rennen, Startampel verdeckt Anzeigen
+   ===================================================================== */
+/* ---------- Lenkung: Loslassen einer Taste immer erfassen ---------- */
+function g71Keys(){for(const k in SCK)SCK[k]=false;try{EGO.steer=0}catch(_){}
+  try{document.querySelectorAll('[data-sk].on').forEach(b=>b.classList.remove('on'))}catch(_){}}
+addEventListener('keyup',e=>{const kk=(e.key||'').toLowerCase(),k='wasd'.split('').find(x=>(SETS['key_'+x]||x)===kk)||{arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'}[kk];if(k)SCK[k]=false},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)g71Keys()});
+/* ---------- Neues Rennen: alles frisch – Tasten, Lenkrad, Fahrzeugmodelle ohne alten Schaden ---------- */
+function g71Fresh(){g71Keys();
+  try{if(EGO.cars){for(const [id,m] of [...EGO.cars]){if(m.parent)m.parent.remove(m);try{egoDispose(m)}catch(_){}}EGO.cars.clear()}}catch(_){}
+  try{EGO.selfK=null;EGO.ikey=null}catch(_){}
+  try{const I=EGO.int;if(I){if(I.fwg)I.fwg.forEach(w=>w.visible=true);if(I.fw63)I.fw63.forEach(w=>{w.piv.rotation.z=0})}}catch(_){}}
+{const es=eveStart;eveStart=function(){g71Fresh();const r=es.apply(this,arguments);g71Keys();return r}}
+/* Sicherheitsnetz: in den ersten Sekunden vor dem Start keine gedrückten Lenktasten übernehmen, die vor dem Rennen gedrückt wurden */
+{let lastG=null;setInterval(()=>{try{if(G!==lastG){lastG=G;if(G)g71Keys()}}catch(_){}},100)}
+/* ---------- Startampel: kompakter, hinter den Anzeigen, sofort weg beim Start ---------- */
+scrLamps=function(){let el=$('scrLamps');const R=G&&G.scRace,on=!!(R&&!R.on&&!G.ended)&&!(typeof G70!=='undefined'&&G70.on);
+  if(el&&!el.querySelector('.lp5')){el.remove();el=null}
+  if(!el){if(!on)return;el=document.createElement('div');el.id='scrLamps';el.innerHTML='<div class="lp5">'+'<span><i></i><i></i></span>'.repeat(5)+'</div>';document.body.appendChild(el)}
+  el.classList.toggle('hide',!on);if(on)el.querySelectorAll('.lp5 span').forEach((x,i)=>x.classList.toggle('on',i<(R.lamp|0)))};
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
