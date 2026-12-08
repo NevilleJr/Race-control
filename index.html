@@ -1985,6 +1985,167 @@ a{color:var(--acc)}
 #lHome .hMini .hmr{height:calc(100% - 20px)!important;width:auto!important;max-width:100%;aspect-ratio:240/150;flex:none;border-radius:10px!important;border-color:rgba(255,255,255,.14)!important;background:#0e0e14!important}
 #lHome .hMini .hmr canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:none!important}
 #lHome .hMini .hmrN{font-size:11.5px;max-width:100%}
+/* =====================================================================
+   65 – Grand Prix: Menü mit Einzel/Online-Wahl, Regler, Schalter,
+        Strategie-Briefing, neue Schadens- und G-Anzeige
+   ===================================================================== */
+.gp65{max-width:980px;margin:0 auto}
+.gp65 h4{font:italic 900 12px 'Titillium Web',sans-serif;letter-spacing:.14em;color:#a9adba;margin:18px 0 8px}
+.g65Modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.g65M{position:relative;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.1);cursor:pointer;color:#fff;text-align:left;overflow:hidden;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%) 130% 0/260% 100% no-repeat,linear-gradient(160deg,#1f1f2b,#121219);transition:transform .3s cubic-bezier(.2,.8,.2,1),background-position .8s,border-color .3s,box-shadow .3s}
+.g65M:hover{transform:translateY(-2px);background-position:-60% 0,0 0}
+.g65M i{flex:none;width:64px;height:40px;color:#a9adba}.g65M i svg{width:100%;height:100%}
+.g65M b{display:block;font:italic 900 22px 'Titillium Web',sans-serif;letter-spacing:.04em}
+.g65M em{display:block;font:600 13px 'Titillium Web',sans-serif;font-style:normal;color:#a9adba}
+.g65M.on{border-color:rgba(var(--accR),.9);box-shadow:0 0 0 1px rgba(var(--accR),.6),0 10px 30px rgba(var(--accR),.22);background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%) 130% 0/260% 100% no-repeat,linear-gradient(160deg,rgba(var(--accR),.28),#15151d 70%)}
+.g65M.on i{color:var(--acc)}
+/* Streckenkarten */
+.g65Trk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.g65T{position:relative;padding:8px 8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#15151d;color:#fff;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}
+.g65T:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.g65T img{display:block;width:100%;aspect-ratio:220/130;border-radius:9px;background:#0e0e14}
+.g65T b{display:block;margin-top:6px;font:700 13px 'Titillium Web',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g65T span{font:600 11px 'Titillium Web',sans-serif;color:#8a8e9b}
+.g65T.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 6px 20px rgba(var(--accR),.25)}
+/* Einstellungen */
+.g65Grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.g65C{padding:4px 14px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.g65Laps{grid-column:1/-1}
+.g65LapV{display:flex;align-items:baseline;gap:12px}.g65LapV b{font:italic 900 40px/1 'Titillium Web',sans-serif;color:#fff}.g65LapV span{color:#a9adba;font-weight:600}
+/* Regler */
+.g65R{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;margin:12px 0 4px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--acc) 0 var(--p),rgba(255,255,255,.12) var(--p) 100%)}
+.g65R::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8dae2 60%,#9ea2ae);border:3px solid var(--acc);box-shadow:0 2px 10px rgba(0,0,0,.5),0 0 14px rgba(var(--accR),.5)}
+.g65R::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.g65Tk{display:flex;justify-content:space-between;font:600 11px 'Titillium Web',sans-serif;color:#6f7380}
+/* Schalter */
+.gp65 .g65seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#0d0d13;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.gp65 .g65seg span{flex:1 1 auto;text-align:center;padding:7px 12px;border-radius:999px;font:700 12.5px 'Titillium Web',sans-serif;color:#a9adba;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.gp65 .g65seg span:hover{color:#fff;background:rgba(255,255,255,.05)}
+.gp65 .g65seg span.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),var(--acc);box-shadow:0 2px 10px rgba(var(--accR),.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.g65Foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.g65Go{padding:14px 26px;border-radius:14px;border:0;cursor:pointer;color:#fff;font:italic 900 16px 'Titillium Web',sans-serif;letter-spacing:.06em;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),var(--acc);box-shadow:0 8px 24px rgba(var(--accR),.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.g65Go:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--accR),.55)}
+/* Online */
+.g65On{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:14px}
+.g65Host,.g65Join{padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:10px}
+.g65Host b,.g65Join>b{font:italic 900 18px 'Titillium Web',sans-serif}.g65Host span{color:#a9adba}.g65Host .g65Go{align-self:flex-start;margin-top:auto}
+.g65nL{display:flex;align-items:center;gap:12px}.g65nL b{font:italic 900 26px 'Titillium Web',sans-serif;min-width:36px}
+/* Briefing */
+.g65BH{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 35%,#15151d),#15151d 70%);border:1px solid rgba(255,255,255,.08)}
+.g65BH i{width:6px;align-self:stretch;border-radius:4px;background:var(--tc)}
+.g65BH small{display:block;font:800 11px 'Titillium Web',sans-serif;letter-spacing:.14em;color:#c9ccd6}.g65BH b{display:block;font:italic 900 24px 'Titillium Web',sans-serif}.g65BH span{color:#a9adba}
+.g65Eng{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:14px;background:#0f1622;border:1px solid rgba(143,180,255,.25)}
+.g65Eng>i{flex:none;display:flex;gap:3px;align-items:center;height:26px}.g65Eng>i s{display:block;width:4px;border-radius:2px;background:#8fb4ff;animation:g65w 1s ease-in-out infinite}
+.g65Eng>i s:nth-child(1){height:8px}.g65Eng>i s:nth-child(2){height:18px;animation-delay:-.2s}.g65Eng>i s:nth-child(3){height:26px;animation-delay:-.4s}.g65Eng>i s:nth-child(4){height:14px;animation-delay:-.6s}.g65Eng>i s:nth-child(5){height:9px;animation-delay:-.8s}
+@keyframes g65w{50%{transform:scaleY(.45)}}
+.g65Eng b{color:#8fb4ff;font:800 12px 'Titillium Web',sans-serif;letter-spacing:.1em;text-transform:uppercase}.g65Eng p{margin:4px 0 0;color:#e8ebf2}
+.g65Str{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.g65S{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#15151d;color:#fff;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.g65S:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.g65S.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 8px 24px rgba(var(--accR),.25)}
+.g65S em{position:absolute;top:-8px;right:10px;padding:2px 8px;border-radius:6px;background:#3ddc84;color:#05200f;font:900 10px 'Titillium Web',sans-serif;font-style:normal;letter-spacing:.1em}
+.g65S b{font:800 15px 'Titillium Web',sans-serif}.g65S>span{color:#a9adba;font-size:13px}.g65S small{color:#6f7380;font-weight:700}
+.g65St{display:flex;gap:3px;height:20px}.g65St i{display:flex;align-items:center;justify-content:center;border-radius:5px;background:color-mix(in srgb,var(--tc) 30%,#0d0d13);border:2px solid var(--tc);font:900 11px 'Titillium Web',sans-serif;font-style:normal;color:#fff;min-width:18px}
+.g65Tyres{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.g65TB{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#15151d;color:#fff;cursor:pointer;text-align:left}
+.g65TB i{grid-row:1/3;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#16161a;border:5px solid var(--tc);box-shadow:inset 0 0 0 3px #2b2b33;font:900 15px 'Titillium Web',sans-serif;font-style:normal}
+.g65TB b{font:800 14px 'Titillium Web',sans-serif}.g65TB span{color:#a9adba;font-size:12px}
+.g65TB.on{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc),0 6px 20px color-mix(in srgb,var(--tc) 30%,transparent)}
+.g65Warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,211,77,.08);border:1px solid rgba(255,211,77,.3);color:#ffe08a}
+.g65Ty{display:inline-block;padding:0 6px;border-radius:5px;border:2px solid var(--tc);font-weight:900}
+/* Schadens- und G-Anzeige */
+#phx63.g65P{width:320px!important;height:132px!important;right:186px!important;bottom:18px!important;padding:0!important;border-radius:14px!important;overflow:hidden;
+  background:linear-gradient(160deg,rgba(24,26,34,.86),rgba(10,11,15,.86))!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(6px)}
+#phx63.g65P canvas{display:block;width:320px!important;height:132px!important}
+#gpRadio.gr63{bottom:162px!important}
+@media (max-width:760px){.g65Modes,.g65On{grid-template-columns:1fr}.g65M{padding:14px}.g65M b{font-size:18px}#phx63.g65P{transform:scale(.72);transform-origin:right bottom;right:8px!important}}
+/* 65.3: Regler mit sichtbarer Schiene */
+.gp65 .g65R,.g65R{height:10px!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)!important;
+  background:linear-gradient(90deg,var(--acc) 0 var(--p),rgba(255,255,255,.22) var(--p) 100%)!important}
+/* Online-Lobby wie Einzelspieler */
+.g66Net .g65Grid{display:grid!important}.g66Net .g65C h4{margin-top:12px}
+/* Podium */
+#g66Pod{position:fixed;inset:0;z-index:300;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#2a2f45 0%,#0d0f18 55%,#05060a 100%);animation:g66In .6s ease both}
+#g66Pod.out{animation:g66Out .6s ease both}
+@keyframes g66In{from{opacity:0}}@keyframes g66Out{to{opacity:0}}
+#g66Pod canvas{position:absolute;inset:0;pointer-events:none;z-index:5}
+.g66L{position:absolute;top:-20%;width:34vw;height:140%;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 70%);filter:blur(8px);transform-origin:50% 0;mix-blend-mode:screen}
+.g66L1{left:8%;animation:g66Sw 6s ease-in-out infinite alternate}.g66L2{right:8%;animation:g66Sw 7s ease-in-out infinite alternate-reverse}
+@keyframes g66Sw{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
+.g66H{position:absolute;top:7%;left:0;right:0;text-align:center;animation:g66Up .8s .2s both}
+.g66H small{display:block;font:800 13px 'Titillium Web',sans-serif;letter-spacing:.2em;color:#a9adba}.g66H b{font:italic 900 clamp(30px,5vw,56px) 'Titillium Web',sans-serif;color:#fff;letter-spacing:.04em;text-shadow:0 0 30px rgba(var(--accR),.6)}
+.g66Stage{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:clamp(6px,1.5vw,18px)}
+.g66P{display:flex;flex-direction:column;align-items:center;width:clamp(110px,18vw,200px)}
+.g66Blk{width:100%;display:flex;justify-content:center;align-items:flex-start;padding-top:10px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#e9ebf2,#9ea3b3);box-shadow:inset 0 -12px 20px rgba(0,0,0,.25),0 0 40px rgba(255,255,255,.08);transform-origin:50% 100%;animation:g66Rise .9s cubic-bezier(.2,.9,.3,1.2) both}
+.g66Blk b{font:italic 900 clamp(32px,5vw,56px)/1 'Titillium Web',sans-serif;color:#1a1d27}
+.g66P1 .g66Blk{height:clamp(120px,22vh,200px);animation-delay:1.6s}.g66P2 .g66Blk{height:clamp(90px,16vh,150px);animation-delay:1s}.g66P3 .g66Blk{height:clamp(60px,11vh,105px);animation-delay:.6s}
+.g66P1 .g66Blk{background:linear-gradient(180deg,#ffe58a,#c99a1c)}
+@keyframes g66Rise{from{transform:scaleY(0)}}
+.g66Fig{width:clamp(56px,8vw,90px);animation:g66Walk 1s ease-out both}.g66P1 .g66Fig{animation-delay:2.5s}.g66P2 .g66Fig{animation-delay:1.9s}.g66P3 .g66Fig{animation-delay:1.5s}
+@keyframes g66Walk{from{opacity:0;transform:translateY(-60px)}}
+.g66Fig svg{display:block;width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.g66Arm{transform-origin:44px 40px;animation:g66Lift 1.2s ease-in-out infinite alternate}.g66P1 .g66Arm{animation-delay:3.4s}
+@keyframes g66Lift{from{transform:rotate(20deg)}to{transform:rotate(-12deg)}}
+.g66N{margin-top:8px;text-align:center;animation:g66Up .6s both}.g66P1 .g66N{animation-delay:2.8s}.g66P2 .g66N{animation-delay:2.2s}.g66P3 .g66N{animation-delay:1.8s}
+.g66N b{display:block;font:800 clamp(12px,1.5vw,16px) 'Titillium Web',sans-serif;color:#fff;white-space:nowrap}.g66N span{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:5px;background:var(--tc);color:#fff;font:700 11px 'Titillium Web',sans-serif;box-shadow:0 0 0 1px var(--t2)}
+@keyframes g66Up{from{opacity:0;transform:translateY(16px)}}
+.g66Skip{position:absolute;right:20px;bottom:20px;z-index:6}
+#gpRes.g66Wait{visibility:hidden}
+@media (max-width:700px){.g66Skip{bottom:auto;top:calc(var(--sat,0px) + 10px);right:10px;padding:8px 14px;font-size:13px}.g66H{top:12%}}
+/* 65.5: Fahrer-Funk, Mitschnitte, Funkmenü */
+#gpRadio.gr63.g67Drv{border-left-color:#fff!important;background:rgba(28,30,40,.96)!important}
+#gpRadio.gr63.g67Drv .grW s{background:#fff}#gpRadio.gr63.g67Drv .grT{font-style:italic}
+#gpRadio.gr63.g67Riv{border-left-color:var(--tc)!important;opacity:.92}#gpRadio.gr63.g67Riv .grW s{background:var(--tc)}#gpRadio.gr63.g67Riv .grT{font-style:italic;color:#d9dce5}
+#g67B{position:fixed;right:14px;bottom:calc(var(--sab,0px) + 170px);z-index:45;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(14,16,22,.82);color:#fff;font:800 13px 'Titillium Web',sans-serif;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#g67B kbd,#g67M kbd{display:inline-block;min-width:18px;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.12);font:800 11px 'Titillium Web',sans-serif;text-align:center}
+#g67M{position:fixed;right:14px;bottom:calc(var(--sab,0px) + 214px);z-index:46;width:250px;padding:10px;border-radius:14px;background:rgba(14,16,22,.94);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--acc);
+  box-shadow:0 12px 34px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:5px;animation:g67In .18s ease both}
+@keyframes g67In{from{opacity:0;transform:translateY(8px)}}
+#g67M .g67H{display:flex;align-items:center;gap:8px;margin-bottom:4px}#g67M .g67H b{flex:1;font:italic 900 13px 'Titillium Web',sans-serif;letter-spacing:.06em;color:#fff}
+#g67M .grW{display:inline-flex;gap:2px;align-items:center;height:14px}#g67M .grW s{display:block;width:3px;height:6px;border-radius:2px;background:var(--acc);animation:gr63W .7s ease-in-out infinite}
+#g67M button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.05);color:#fff;font:700 13.5px 'Titillium Web',sans-serif}
+#g67M button:hover{background:rgba(255,255,255,.12)}
+/* 65.6: Auswahl im Funkmenü leuchtet auf */
+#g67M.g68Pick button{transition:opacity .2s,background .2s,box-shadow .2s,transform .2s}
+#g67M.g68Pick button:not(.g68On){opacity:.35}
+#g67M button.g68On{background:rgba(var(--accR),.55)!important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 22px rgba(var(--accR),.75);transform:translateX(-4px) scale(1.03)}
+#g67M button.g68On kbd{background:#fff;color:#111}
+/* ---------- 65.9: Teamfunk unten, Qualifying, Strategie-Feld ---------- */
+#gpRadio.gr63{bottom:calc(var(--sab,0px) + 12px)!important;top:auto!important;left:clamp(326px,calc(50% - 270px),100vw)!important;right:auto!important;transform:none!important;width:min(540px,calc(100vw - 326px - 140px))!important;max-width:none!important;opacity:.94}
+#gpRadio.gr63 .grT{font-size:14px!important;line-height:1.35!important}
+#g70St{position:fixed;right:14px;bottom:calc(var(--sab,0px) + 214px);z-index:44;width:224px;padding:9px 11px;border-radius:0 10px 0 0;background:rgba(14,14,20,.93);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--acc);color:#fff;font:600 12px/1.3 inherit;pointer-events:none}
+#g70St .g70SH{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}#g70St .g70SH b{font-size:11px;letter-spacing:.12em}#g70St .g70SH span{font-size:10.5px;color:#9aa0ad;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#g70St .g70Now{display:flex;gap:8px;align-items:center;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:5px}#g70St .g70Now small{display:block;color:#9aa0ad;font-weight:500}
+#g70St .g70P{display:grid;grid-template-columns:auto auto 1fr auto;gap:7px;align-items:center;padding:3px 0;color:#c9cdd6}#g70St .g70P span{color:#9aa0ad;font-size:11px}#g70St .g70P em{font-style:normal;color:#9aa0ad;font-size:11px;text-align:right}
+#g70St .g70P.nx{color:#fff}#g70St .g70P.nx em{color:var(--acc)}#g70St .g70P.none{display:block;color:#9aa0ad;font-weight:500}
+#g70St .g70Box{margin:2px 0 5px;padding:4px 8px;border-radius:6px;background:rgba(var(--accR),.35);font-weight:800;letter-spacing:.05em;display:flex;gap:6px;align-items:center}
+#g70St .g70U{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:3px;align-items:center;flex-wrap:wrap;color:#9aa0ad;font-size:10.5px}#g70St .g70U s{text-decoration:none;opacity:.5}
+#g70St .gpTy{transform:scale(.9)}
+#g70Hud{position:fixed;top:calc(var(--sat,0px) + 12px);left:50%;transform:translateX(-50%);z-index:44;display:flex;gap:14px;align-items:center;padding:8px 14px;border-radius:0 10px 0 0;background:rgba(14,14,20,.93);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--acc);color:#fff;font:600 13px/1.2 inherit;white-space:nowrap}
+#g70Hud .g70T b{display:block;letter-spacing:.14em;font-size:13px}#g70Hud .g70T span{font-size:11px;color:#9aa0ad}
+#g70Hud .g70S{padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.07);font-size:12px}#g70Hud .g70S.bad{background:rgba(255,59,78,.35)}
+#g70Hud .g70N{display:flex;gap:12px}#g70Hud .g70N span{display:flex;flex-direction:column;font-size:10px;color:#9aa0ad;text-transform:uppercase;letter-spacing:.06em}#g70Hud .g70N b{font:800 16px/1.15 ui-monospace,monospace;color:#fff;letter-spacing:0;text-transform:none}#g70Hud .g70N b.ok{color:#c77dff}
+#g70Board{position:fixed;left:10px;top:calc(var(--sat,0px) + 70px);z-index:44;width:200px;padding:6px 0;border-radius:0 10px 0 0;background:rgba(14,14,20,.93);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--acc);color:#fff;font:600 12px/1.2 inherit}
+#g70Board .g70BH{display:flex;justify-content:space-between;padding:2px 10px 6px;border-bottom:1px solid rgba(255,255,255,.08)}#g70Board .g70BH b{letter-spacing:.12em;font-size:11px}#g70Board .g70BH span{color:#9aa0ad;font-size:11px}
+.g70R{display:grid;grid-template-columns:20px 4px 1fr auto;gap:7px;align-items:center;padding:3px 10px}.g70R i{font-style:normal;color:#9aa0ad;text-align:right}.g70R s{height:13px;border-radius:2px}.g70R em{font:600 11.5px ui-monospace,monospace;font-style:normal;color:#c9cdd6}.g70R.me{background:rgba(var(--accR),.3)}.g70R.mut{display:block;color:#9aa0ad}
+body.g70q #evePanel,body.g70q #scHud{display:none!important}
+#g70Res{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at top,rgba(30,32,44,.97),rgba(6,6,10,.98));overflow:auto}
+#g70Res .g70Card{width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;gap:14px}
+#g70Res .g70Head small{color:var(--acc);letter-spacing:.16em;font-weight:800}#g70Res .g70Head h2{margin:4px 0 6px;font-size:30px;letter-spacing:.04em}#g70Res .g70Head p{margin:0;color:#c9cdd6}#g70Res .g70Head .pole{color:#c77dff}
+#g70Res .g70Grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;overflow:auto;padding-right:4px}
+.g70Row{display:grid;grid-template-columns:28px 5px 1fr auto;gap:9px;align-items:center;padding:7px 10px;border-radius:0 8px 0 0;background:rgba(255,255,255,.05);border-left:2px solid transparent}
+.g70Row.r{transform:translateY(18px)}.g70Row i{font:800 16px/1 inherit;font-style:normal;text-align:right}.g70Row s{height:26px;border-radius:2px}.g70Row b{display:block;font-size:14px}.g70Row small{color:#9aa0ad;font-size:11px}
+.g70Row em{font:600 13px ui-monospace,monospace;font-style:normal;color:#c9cdd6}.g70Row.me{background:rgba(var(--accR),.28);border-left-color:var(--acc)}
+@media (max-width:620px){#g70Res .g70Grid{grid-template-columns:1fr}.g70Row.r{transform:none}#g70Hud{flex-wrap:wrap;white-space:normal;justify-content:center;width:calc(100vw - 30px)}}
+/* ---------- 66.0: kompakte Startampel hinter den Anzeigen ---------- */
+#scrLamps{z-index:30!important;padding:6px 8px!important;top:calc(var(--sat,0px) + 8px)!important;pointer-events:none}
+#scrLamps .lp5{gap:6px!important}#scrLamps .lp5 span{gap:4px!important;padding:4px!important}
+#scrLamps .lp5 i{width:20px!important;height:20px!important}
+@media (max-width:700px){#scrLamps .lp5 i{width:15px!important;height:15px!important}}
 </style>
 </head>
 <body>
@@ -6352,7 +6513,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='64.2';
+const GAMEVER='66.0';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -14768,18 +14929,19 @@ Object.assign(EN,{'SIMULATOR':'SIMULATOR','START IM COCKPIT':'START IN COCKPIT',
   'Leuchten, Farbabstimmung, Vignette und Kantenglättung':'Glow, colour grading, vignette and anti-aliasing','MINIMAP':'MINIMAP','An':'On','Aus':'Off'});
 /* =====================================================================
    UNDER INVESTIGATION 61.0 – Grand Prix als Fahrer
-   Ein ganzes Formel-1-Rennen: 20 Autos, Reifen und Verschleiß, Boxenstopps
+   Ein ganzes Formel-1-Rennen: 22 Autos, Reifen und Verschleiß, Boxenstopps
    mit Crew-Animation, Wetter, Unfälle, Gelb/VSC/Safety Car, Rennleitung mit
    Strafen (auch für dich), Zeitenturm und Endergebnis mit Punkten.
    Dazu: Ansichts-Sperre für Lobbies (nur Draufsicht / nur Ego / wechseln).
    ===================================================================== */
 const GP_T=[
-  {n:'Arcadia GP',c:'#0d1a3a',c2:'#ffd34d',p:1},{n:'Vanta Corse',c:'#c8102e',c2:'#ffffff',p:.997},
-  {n:'Helix Racing',c:'#ff8000',c2:'#111111',p:.998},{n:'Ostwind GP',c:'#00a19c',c2:'#111111',p:.994},
-  {n:'Meridian F1',c:'#0b5e3a',c2:'#c8f000',p:.986},{n:'Kronos Racing',c:'#1e5bff',c2:'#ff5fa2',p:.983},
-  {n:'Pioneer GP',c:'#f2f4f7',c2:'#e10600',p:.979},{n:'Titan Motorsport',c:'#111111',c2:'#c0c6cc',p:.977},
-  {n:'Aurora Racing',c:'#5b2bd6',c2:'#ffffff',p:.973},{n:'Solaris GP',c:'#ffd34d',c2:'#111111',p:.969}];
-const GP_NUM=[1,21,4,81,16,55,63,12,14,18,10,7,23,2,27,5,31,87,22,30];
+  {n:'McLaren',c:'#ff8000',c2:'#111111',liv:1,p:1},{n:'Mercedes',c:'#1b1d21',c2:'#00d2be',liv:1,p:.997},
+  {n:'Red Bull Racing',c:'#1e2a5a',c2:'#ffcc00',liv:3,p:.996},{n:'Ferrari',c:'#dc0000',c2:'#ffffff',liv:2,p:.995},
+  {n:'Williams',c:'#00205b',c2:'#00a0de',liv:1,p:.985},{n:'Racing Bulls',c:'#f2f4f7',c2:'#1634cb',liv:3,p:.983},
+  {n:'Aston Martin',c:'#00594f',c2:'#cedc00',liv:2,p:.98},{n:'Haas',c:'#f2f4f7',c2:'#e10600',liv:2,p:.978},
+  {n:'Audi',c:'#8e9297',c2:'#e3001b',liv:2,p:.975},{n:'Alpine',c:'#0090ff',c2:'#ff87bc',liv:3,p:.971},
+  {n:'Cadillac',c:'#141414',c2:'#e8e8e8',liv:2,p:.966}];
+const GP_NUM=[1,21,4,81,16,55,63,12,14,18,10,7,23,2,27,5,31,87,22,30,43,11];
 const GP_TY={S:{n:'Soft',c:'#e10600',life:.30,g:1},M:{n:'Medium',c:'#ffd34d',life:.48,g:.985},H:{n:'Hard',c:'#f2f4f7',life:.70,g:.97},
   I:{n:'Intermediate',c:'#3ddc84',life:.72,g:1},W:{n:'Regen',c:'#1e8bff',life:.9,g:1}};
 const GP_PTS=[25,18,15,12,10,8,6,4,2,1];
@@ -14797,7 +14959,7 @@ function gpSave(){try{localStorage.setItem('rc_gp61',JSON.stringify(gpCfg()))}ca
 function gpMyName(){return String(lsGet('rc_name')||tl('Du')).slice(0,16)}
 function gpMyCode(){const n=gpMyName().replace(/[^A-Za-zÄÖÜäöü]/g,'').toUpperCase();return n.slice(0,3)||'DU'}
 function gpNames(){const r=seedRng(61061),used=new Set(),out=[];
-  for(let i=0;i<20;i++){let f,l,c,k=0;do{f=FIRSTN[Math.floor(r()*FIRSTN.length)];l=LASTN[Math.floor(r()*LASTN.length)];c=l.slice(0,3).toUpperCase();k++}while(used.has(c)&&k<60);used.add(c);
+  for(let i=0;i<22;i++){let f,l,c,k=0;do{f=FIRSTN[Math.floor(r()*FIRSTN.length)];l=LASTN[Math.floor(r()*LASTN.length)];c=l.slice(0,3).toUpperCase();k++}while(used.has(c)&&k<60);used.add(c);
     out.push({n:f[0]+'. '+l,c,sk:.8+r()*.2,ag:.35+r()*.5})}return out}
 /* ---------- Start ---------- */
 function gpStart(){
@@ -14829,9 +14991,9 @@ function gpStart(){
       thr:.8+Math.random()*.17,wxo:(Math.random()-.5)*.1,spinT:0,slow:1,punct:false,retire:false,cd:{},pv:0,pd:null,stopLog:[]});
     e.used.push(e.tyre);
     if(e.me){e.o=S;S.gp=e;e.base=Object.assign({},GPSM);e.base.v*=.985+tm.p*.015;e.base.a*=.97+tm.p*.03;
-      G.scCar={s:Object.assign({},e.base),col:tm.c,id:'formel',mdl:'formel',S:{body:'f1',col:tm.c,c2:tm.c2,num:e.num,mdl:'formel'}};g.me=e}
+      G.scCar={s:Object.assign({},e.base),col:tm.c,id:'formel',mdl:'formel',S:{body:'f1',col:tm.c,c2:tm.c2,liv:tm.liv|0,num:e.num,mdl:'formel'}};g.me=e}
     else{const o=R.opp.find(x=>x.id==='ai'+e.aiIdx);if(!o)return;e.o=o;o.gp=e;
-      o.S={body:'f1',col:tm.c,c2:tm.c2,num:e.num,mdl:'formel'};o.mdl='formel';o.body='f1';o.col=tm.c;o.name=e.code;
+      o.S={body:'f1',col:tm.c,c2:tm.c2,liv:tm.liv|0,num:e.num,mdl:'formel'};o.mdl='formel';o.body='f1';o.col=tm.c;o.name=e.code;
       e.vm0=SC_VTOP*GPSM.v*Lv.v*(.97+tm.p*.03)*(.996+e.sk*.004);e.c0=Lv.c*Math.sqrt(GPSM.g)*(.94+tm.p*.06)*(.99+e.sk*.01);o.am=GPSM.a*(.97+tm.p*.03);o.vm=e.vm0;o.c=e.c0}});
   g.ents=ents.filter(e=>e.o);
   document.body.classList.add('gp61');
@@ -15198,7 +15360,7 @@ function gpOpen(){if(NET.role)netLeave();
   p.classList.remove('hide');gpRender();lShow('setup','GRAND PRIX');}
 function gpRender(){const p=$('lGp');if(!p)return;const c=gpCfg();
   const seg=(k,o)=>`<div class="seg">${o.map(x=>`<span data-gps="${k}:${x[0]}" class="${String(c[k])===String(x[0])?'on':''}">${tl(x[1])}</span>`).join('')}</div>`;
-  p.innerHTML=`<div class="fb gpS"><div class="gpIntro"><b>${tl('Ein ganzes Formel-1-Rennen aus dem Cockpit')}</b><span>${tl('20 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.')}</span></div>
+  p.innerHTML=`<div class="fb gpS"><div class="gpIntro"><b>${tl('Ein ganzes Formel-1-Rennen aus dem Cockpit')}</b><span>${tl('22 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.')}</span></div>
    <h4>${tl('DEIN TEAM')}</h4><div class="gpTeams">${GP_T.map((t,i)=>`<button class="gpTm ${c.team===i?'on':''}" data-gps="team:${i}" style="--c:${t.c};--c2:${t.c2}"><s></s><b>${esc(t.n)}</b><span>${'▮'.repeat(Math.round((t.p-.96)*125))}</span></button>`).join('')}</div>
    <div class="setGrid scrOpts"><div><h4>${tl('STRECKE')}</h4><select id="gpTrack">${TRACKS.map((t,i)=>`<option value="${i}" ${i===c.track?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
     <div><h4>${tl('RUNDEN')}</h4>${seg('laps',[[5,'5'],[10,'10'],[25,'25'],[50,'50']])}</div>
@@ -15332,7 +15494,7 @@ Object.assign(EN,{'Willkommen zum Grand Prix':'Welcome to the Grand Prix','Runde
  'Soft':'Soft','Medium':'Medium','Hard':'Hard','Intermediate':'Intermediate',
  'Ausfall':'DNF','Disqualifiziert (nur eine Reifenmischung)':'Disqualified (only one tyre compound)','Runde':'lap','DISQUALIFIZIERT':'DISQUALIFIED','SIEG!':'VICTORY!','Punkte':'points','Beste Runde':'Best lap','Strafen':'Penalties','Fahrer':'Driver','Team':'Team','Zeit / Abstand':'Time / gap','Pkt.':'Pts','Strafe':'penalty','Schnellste Runde':'Fastest lap',
  'Noch ein Grand Prix':'Another Grand Prix','Zum Hauptmenü':'Main menu','Ein ganzes F1-Rennen – du bist der Fahrer':'A full F1 race – you are the driver','Bis 50 Runden':'Up to 50 laps','Boxenstopps':'Pit stops','Wetter':'Weather','Safety Car':'Safety car','STARTEN':'START',
- 'Ein ganzes Formel-1-Rennen aus dem Cockpit':'A full Formula 1 race from the cockpit','20 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.':'20 cars, tyre strategy and wear, pit stops with crew, changing weather, crashes, yellow flags, VSC and safety car. Race control penalises everyone – you too.',
+ 'Ein ganzes Formel-1-Rennen aus dem Cockpit':'A full Formula 1 race from the cockpit','22 Autos, Reifenstrategie und Verschleiß, Boxenstopps mit Crew, wechselndes Wetter, Unfälle, Gelb, VSC und Safety Car. Die Rennleitung bestraft jeden – auch dich.':'22 cars, tyre strategy and wear, pit stops with crew, changing weather, crashes, yellow flags, VSC and safety car. Race control penalises everyone – you too.',
  'DEIN TEAM':'YOUR TEAM','STRECKE':'TRACK','RUNDEN':'LAPS','WETTER':'WEATHER','Trocken':'Dry','Wechselhaft':'Changeable','Zufall':'Random','UNFÄLLE':'CRASHES','Selten':'Rare','Normal':'Normal','Viele':'Many','STARTPLATZ':'GRID SLOT','Qualifying':'Qualifying','Letzter':'Last','Pole':'Pole',
  'STARTREIFEN':'STARTING TYRES','FAHRHILFE':'DRIVING AID','ANSICHT':'VIEW','Ansicht':'View','Wechseln':'Switchable','Nur Ego':'Cockpit only','Nur Draufsicht':'Top view only',
  'Steuerung: W/S/A/D fahren · P Box anfordern · 1–5 Reifen wählen (Soft, Medium, Hard, Intermediate, Regen) · V Ansicht wechseln. Pflicht im Trockenen: zwei verschiedene Reifenmischungen.':'Controls: W/S/A/D drive · P request pit stop · 1–5 choose tyres (soft, medium, hard, intermediate, wet) · V switch view. Dry races: two different compounds are mandatory.',
@@ -15780,7 +15942,7 @@ function gpLobRow(l){const full=l.pl>=l.max,old=l.v!==String(GAMEVER),nm=modName
 {const lr=lobRows;lobRows=function(kind){const A=acc42();if(!A||LOB.err||kind)return lr.apply(this,arguments);const all=LOB.list;let rest;LOB.list=all.filter(l=>!gpIsLob(l));try{rest=lr.apply(this,arguments)}finally{LOB.list=all}
   const gp=all.filter(l=>gpIsLob(l)&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
   return gp.length?`<div class="gpLobs">${gp.map(gpLobRow).join('')}</div>`+rest:rest}}
-{const oo=onlOpen;onlOpen=function(){const r=oo.apply(this,arguments);try{const n=document.querySelector('#lOnl .onNew');if(n&&!n.querySelector('.onGp'))n.insertAdjacentHTML('afterbegin',`<div class="onN onGp" data-gpn="host"><i class="onGpF"></i><span class="onGpL">F1</span><div><b>${tl('GRAND PRIX ONLINE')}</b><i>${tl('20 Autos, Boxenstopps, Wetter – gegen Freunde und KI')}</i></div><em>${tl('GP-Lobby eröffnen')}</em></div>`)}catch(e){console.error(e)}return r}}
+{const oo=onlOpen;onlOpen=function(){const r=oo.apply(this,arguments);try{const n=document.querySelector('#lOnl .onNew');if(n&&!n.querySelector('.onGp'))n.insertAdjacentHTML('afterbegin',`<div class="onN onGp" data-gpn="host"><i class="onGpF"></i><span class="onGpL">F1</span><div><b>${tl('GRAND PRIX ONLINE')}</b><i>${tl('22 Autos, Boxenstopps, Wetter – gegen Freunde und KI')}</i></div><em>${tl('GP-Lobby eröffnen')}</em></div>`)}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-gpn],[data-gpno]');if(!q)return;e.preventDefault();e.stopPropagation();
   if(q.dataset.gpn==='host'){gpNetHost();return}if(NET.role!=='host')return;const s=q.dataset.gpno,i=s.indexOf(':'),k=s.slice(0,i),v=s.slice(i+1);
   GPN.cfg=Object.assign(gpNetCfg(),{[k]:k==='laps'?+v:v});if(k==='view')SCM.cam=v;sclSend();sclRender()},true);
@@ -15798,7 +15960,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='gpnTrack'&&NE
   else{const c=SCM.view.gp,i=fb.querySelector('.sclInfo');if(i)i.innerHTML=`<div><span>${tl('Strecke')}</span><b>${esc(SCM.view.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('Wetter')}</span><b>${tl({dry:'Trocken',mixed:'Wechselhaft',rain:'Regen',random:'Zufall'}[c.wx]||'')}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div><div><span>${tl('Ansicht')}</span><b>${tl(gpViewName(c.view))}</b></div>`}
   }catch(e){console.error(e)}return r}}
 {const hg=scmHostGo;scmHostGo=function(){if(!SCM.gp)return hg.apply(this,arguments);if(NET.role!=='host'||G)return;
-  const c=gpNetCfg(),N=gpNames(),pl=NET.players.slice(0,20),tOrd=[...Array(10).keys()].sort(()=>Math.random()-.5),hs={};pl.forEach((p,i)=>{hs[tOrd[i%10]*2+(i<10?0:1)]=p});const ents=[];
+  const c=gpNetCfg(),N=gpNames(),pl=NET.players.slice(0,22),tOrd=[...Array(GP_T.length).keys()].sort(()=>Math.random()-.5),hs={};pl.forEach((p,i)=>{hs[tOrd[i%GP_T.length]*2+(i<GP_T.length?0:1)]=p});const ents=[];
   GP_T.forEach((tm,k)=>{for(let j=0;j<2;j++){const p=hs[k*2+j],dr=N[k*2+j];
     ents.push(p?{oid:p.id,hum:1,tid:k,seat:j,name:String(p.name||'?').slice(0,16),code:(String(p.name||'').replace(/[^A-Za-zÄÖÜäöü]/g,'').toUpperCase()+'XXX').slice(0,3),sk:.9,ag:.5,num:GP_NUM[k*2+j]}:{tid:k,seat:j,name:dr.n,code:dr.c,sk:dr.sk,ag:dr.ag,num:GP_NUM[k*2+j]})}});
   const order=ents.map(e=>({e,k:GP_T[e.tid].p*(.985+e.sk*.015)+(Math.random()-.5)*.012})).sort((a,b)=>b.k-a.k).map(x=>x.e),ai=[],grid=[];
@@ -15817,8 +15979,8 @@ function gpNetInit(d){const c=d.gp63.cfg,Lv=SCR_LVL[c.lvl]||SCR_LVL.mid,R=G.scRa
   ents.forEach(e=>{const tm=GP_T[e.tid];e.rem=!e.me&&(!!e.hum||!host);
     Object.assign(e,{tyre:st||(e.me?'M':(e.grid<=10?(Math.random()<.65?'M':'S'):(Math.random()<.5?'H':'M'))),wear:0,used:[],stops:0,pen:0,penTot:0,served:0,warns:0,tl:0,tlOn:false,dmg:0,pit:0,box:false,next:null,out:null,fin:null,lapsDone:0,lapT0:0,last:null,best:null,gap:0,m:-1,L:0,
       thr:.8+Math.random()*.17,wxo:(Math.random()-.5)*.1,spinT:0,slow:1,punct:false,retire:false,cd:{},pv:0,pd:null,stopLog:[]});e.used.push(e.tyre);
-    if(e.me){e.o=S;S.gp=e;e.base=Object.assign({},GPSM);e.base.v*=.985+tm.p*.015;e.base.a*=.97+tm.p*.03;G.scCar={s:Object.assign({},e.base),col:tm.c,id:'formel',mdl:'formel',S:{body:'f1',col:tm.c,c2:tm.c2,num:e.num,mdl:'formel'}};g.me=e}
-    else{const o=R.opp.find(x=>x.id===e.oid);if(!o)return;e.o=o;o.gp=e;o.S={body:'f1',col:tm.c,c2:tm.c2,num:e.num,mdl:'formel'};o.mdl='formel';o.body='f1';o.col=tm.c;o.name=e.code;
+    if(e.me){e.o=S;S.gp=e;e.base=Object.assign({},GPSM);e.base.v*=.985+tm.p*.015;e.base.a*=.97+tm.p*.03;G.scCar={s:Object.assign({},e.base),col:tm.c,id:'formel',mdl:'formel',S:{body:'f1',col:tm.c,c2:tm.c2,liv:tm.liv|0,num:e.num,mdl:'formel'}};g.me=e}
+    else{const o=R.opp.find(x=>x.id===e.oid);if(!o)return;e.o=o;o.gp=e;o.S={body:'f1',col:tm.c,c2:tm.c2,liv:tm.liv|0,num:e.num,mdl:'formel'};o.mdl='formel';o.body='f1';o.col=tm.c;o.name=e.code;
       e.vm0=SC_VTOP*GPSM.v*Lv.v*(.97+tm.p*.03)*(.996+e.sk*.004);e.c0=Lv.c*Math.sqrt(GPSM.g)*(.94+tm.p*.06)*(.99+e.sk*.01);if(!e.rem){o.am=GPSM.a*(.97+tm.p*.03);o.vm=e.vm0;o.c=e.c0}}});
   g.ents=ents.filter(e=>e.o);if(!g.me){G.gp=null;return}document.body.classList.add('gp61');
   gpRc(`${tl('Online-Grand-Prix')} · ${esc(T.name)} · ${g.laps} ${tl('Runden')} · ${g.ents.filter(e=>e.hum||e.oid==='host').length} ${tl('Spieler')}`,'info');
@@ -15879,7 +16041,7 @@ body #gpRc{top:calc(var(--sat,0px) + 318px)}
 .fb.scl.gpNet .gpNetHd i{width:26px;height:18px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/9px 9px}
 </style>`);
 Object.assign(EN,{'TEAM RADIO':'TEAM RADIO','Renningenieur':'Race engineer','Pause':'Pause','PAUSE':'PAUSE','Weiter':'Resume','Ansicht wechseln':'Change view','GRAND PRIX ONLINE':'GRAND PRIX ONLINE','GP-Lobby eröffnen':'Open GP lobby',
-  '20 Autos, Boxenstopps, Wetter – gegen Freunde und KI':'20 cars, pit stops, weather – against friends and AI','Ja, Box':'Yes, box','Noch eine Runde':'One more lap','Push!':'Push!','Reifen schonen':'Save tyres','Verstanden':'Copy','Nein, ich pushe':'No, I push',
+  '22 Autos, Boxenstopps, Wetter – gegen Freunde und KI':'22 cars, pit stops, weather – against friends and AI','Ja, Box':'Yes, box','Noch eine Runde':'One more lap','Push!':'Push!','Reifen schonen':'Save tyres','Verstanden':'Copy','Nein, ich pushe':'No, I push',
   'Box, diese Runde':'Box this lap','Wir bleiben draußen':'We stay out','Pflichtstopps nicht erfüllt':'Mandatory stops not completed'});
 
 /* =====================================================================
@@ -16097,6 +16259,730 @@ function gpDsq(e,why){if(!e||e.dsq||e.out)return;e.dsq=true;e.dsqWhy=why;e.out=w
 Object.assign(EN,{'SCHWARZE FLAGGE':'BLACK FLAG','disqualifiziert':'disqualified','Disqualifiziert':'Disqualified','DISQUALIFIZIERT – SCHWARZE FLAGGE':'DISQUALIFIED – BLACK FLAG',
  'Schwarze Flagge. Wir sind disqualifiziert – komm an die Box.':'Black flag. We are disqualified – box, box.','SAFETY CAR VORBEILASSEN!':'LET THE SAFETY CAR BY!',
  'Du bist vor dem Safety Car! Sofort zurückfallen lassen, sonst Disqualifikation!':'You are ahead of the safety car! Drop back now or you will be disqualified!'});
+
+/* =====================================================================
+   65 – Grand Prix: Strategie & Funk, Reifen, neues Menü mit Briefing,
+        Startaufstellung mit Crews, Frühstart, Strafen, G-Kräfte,
+        Schadensanzeige, synchroner Online-Start
+   ===================================================================== */
+const G65={};
+const g65t=()=>G&&G.scRace?G.scRace.t:0;
+/* ---------- Reifen: klare Unterschiede ---------- */
+Object.assign(GP_TY.S,{life:.24,g:1});Object.assign(GP_TY.M,{life:.44,g:.955});Object.assign(GP_TY.H,{life:.78,g:.915});
+const GP65_PACE={S:1,M:.988,H:.975,I:1,W:1};
+{const gg=gpGrip;gpGrip=function(e){let r=gg.apply(this,arguments);const w=gpWx(),t=e.tyre;
+  if(gpDry(t))r*=1-.3*Math.max(0,w-.12);          // Slicks auf Nässe: deutlich weniger Haftung
+  else if(t==='I'&&w>.22&&w<.8)r*=1.08;            // Intermediates sind auf feuchter Strecke klar besser
+  return r}}
+{const gp=gpPre;gpPre=function(dt){const r=gp.apply(this,arguments);try{const g=G.gp,t=g65t();for(const e of g.ents){if(e.out)continue;const p=GP65_PACE[e.tyre]||1;
+  if(e.me){G.scCar.s.v*=p}else if(!e.rem&&e.o){e.o.vm*=p*(e.yieldT>t?.9:1)}}}catch(_){}return r}}
+/* ---------- Strategien ---------- */
+function gp65Strats(L,wx){const r=[],st=(id,n,d,ts,stops,rec)=>r.push({id,n,d,ts,stops:stops.map(x=>clamp(Math.round(x),2,Math.max(2,L-2))),rec:!!rec});
+  if(wx==='rain'){st('wet','Regenreifen, später Intermediates','Voller Regen erwartet. Start auf Regenreifen, Wechsel auf Intermediates, wenn es nachlässt.',['W','I'],[L*.5],1);
+    st('int','Intermediate-Poker','Start auf Intermediates: schneller bei nachlassendem Regen, aber Dreher-Gefahr bei Wolkenbruch.',['I','M'],[L*.6],0);return r}
+  if(L<6){st('spr','Sprint auf Soft','Kurzes Rennen: maximaler Grip, kein Stopp.',['S'],[],1);st('med','Medium durchfahren','Konstant und ohne Risiko durch abbauende Reifen.',['M'],[],0);st('hard','Hard durchfahren','Langsamer am Start, dafür am Ende die besten Reifen.',['H'],[],0);return r}
+  if(L<25){st('mh','Ein Stopp: Medium → Hard','Der Klassiker. Stopp um Runde '+clamp(Math.round(L*.42),2,L-2)+', danach bis ins Ziel.',['M','H'],[L*.42],1);
+    st('sh','Ein Stopp: Soft → Hard','Angriff am Start, früher Stopp um Runde '+clamp(Math.round(L*.3),2,L-2)+'. Gut für den Undercut.',['S','H'],[L*.3],0);
+    if(L>=10)st('sms','Zwei Stopps: Soft → Medium → Soft','Aggressiv: immer frische Reifen, dafür ein Stopp mehr (≈ 21 s).',['S','M','S'],[L*.3,L*.66],0)}
+  else{st('mhm','Zwei Stopps: Medium → Hard → Medium','Ausgewogen. Stopps um Runde '+Math.round(L*.3)+' und '+Math.round(L*.66)+'.',['M','H','M'],[L*.3,L*.66],1);
+    st('shs','Zwei Stopps: Soft → Hard → Soft','Schneller Start, langer Hard-Stint in der Mitte, frische Softs zum Schluss.',['S','H','S'],[L*.22,L*.72],0);
+    st('hmh','Zwei Stopps: Hard → Medium → Soft','Ruhiger Start von hinten, dann immer schneller werden – stark, wenn vorne gekämpft wird.',['H','M','S'],[L*.42,L*.78],0);
+    if(L>=40)st('ssms','Drei Stopps: Soft-Sprint','Volles Risiko: vier kurze Stints auf frischen Reifen. Lohnt sich nur ohne Safety Car.',['S','M','S','S'],[L*.22,L*.48,L*.74],0)}
+  if(wx==='mixed')r.forEach(s=>s.d+=' Regen ist möglich – wir bleiben flexibel.');
+  return r}
+{const rc=gpRec;gpRec=function(e){const w=gpWx()+(e.wxo||0);if(e&&e.splan&&w<=.28){const t=e.splan[e.stops+1];if(t&&gpDry(t)){const left=G.gp.laps-e.lapsDone;
+  if(t==='S'&&left>G.gp.laps*.45)return 'M';return t}}return rc.apply(this,arguments)}}
+function gp65ApplyStrat(e,s,tyre){e.splan=s.ts.slice();e.plan=s.stops.slice();e.strat=s;const t=tyre||s.ts[0];if(t!==e.tyre&&(!G.wet||G.wet<.28||!gpDry(t))){e.tyre=t;e.used=[t]}e.splan[0]=e.tyre}
+function gp65AiStrats(){const g=G.gp,S=gp65Strats(g.laps,g.wx==='rain'?'rain':'dry');
+  for(const e of g.ents){if(e.me||e.rem)continue;const wts=S.map(s=>(s.rec?2.2:1)*(s.ts[0]==='S'?(.4+e.ag*1.4):s.ts[0]==='H'?(1.3-e.ag):1));let x=Math.random()*wts.reduce((a,b)=>a+b,0),k=0;while(k<S.length-1&&(x-=wts[k])>0)k++;
+    const s=S[k];e.splan=s.ts.slice();e.plan=s.stops.map(v=>clamp(v+Math.round((Math.random()-.5)*3),2,g.laps-2));e.strat=s;if(!(G.wet>.28)&&s.ts[0]!==e.tyre){e.tyre=s.ts[0];e.used=[e.tyre]}}}
+/* ---------- Menü: Einzelspieler / Online, Regler, Briefing ---------- */
+const G65_TRK=new Map();
+function g65TrkPrev(i){try{const k=i+':'+TRACKS[i].name;if(G65_TRK.has(k))return G65_TRK.get(k);const c=document.createElement('canvas');c.width=220;c.height=130;previewDraw(c.getContext('2d'),buildTrack(TRACKS[i]));const u=c.toDataURL();G65_TRK.set(k,u);return u}catch(_){return ''}}
+gpRender=function(){const p=$('lGp');if(!p)return;const c=gpCfg(),mode=c.mode==='online'?'online':'solo';
+  const seg=(k,o)=>`<div class="seg g65seg">${o.map(x=>`<span data-gps="${k}:${x[0]}" class="${String(c[k])===String(x[0])?'on':''}">${tl(x[1])}</span>`).join('')}</div>`;
+  const modeBtn=(m,t,s,ic)=>`<button class="g65M ${mode===m?'on':''}" data-g65="mode:${m}"><i>${ic}</i><span><b>${tl(t)}</b><em>${tl(s)}</em></span></button>`;
+  const IC1=`<svg viewBox="0 0 64 40"><path d="M4 26 L14 22 L34 20 L52 21 L60 25 L60 29 L8 30Z" fill="currentColor"/><circle cx="16" cy="30" r="6" fill="#0b0b10" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="30" r="6" fill="#0b0b10" stroke="currentColor" stroke-width="2"/><rect x="54" y="12" width="4" height="12" fill="currentColor"/></svg>`;
+  const IC2=`<svg viewBox="0 0 64 40"><circle cx="32" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 20h32M32 4c8 9 8 23 0 32M32 4c-8 9-8 23 0 32" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="4" fill="currentColor"/><circle cx="54" cy="31" r="4" fill="currentColor"/></svg>`;
+  let body='';
+  if(mode==='solo'){const lp=clamp(+c.laps||10,3,70),need=lp>=25?2:lp>=6?1:0;
+    body=`<h4>${tl('DEIN TEAM')}</h4><div class="gpTeams">${GP_T.map((t,i)=>`<button class="gpTm ${c.team===i?'on':''}" data-gps="team:${i}" style="--c:${t.c};--c2:${t.c2}"><s></s><b>${esc(t.n)}</b></button>`).join('')}</div>
+     <h4>${tl('STRECKE')}</h4><div class="g65Trk">${TRACKS.map((t,i)=>`<button class="g65T ${+c.track===i?'on':''}" data-gps="track:${i}"><img alt="" src="${g65TrkPrev(i)}"><b>${esc(t.name)}</b><span>${esc(String(t.km||'').replace('.',','))} km</span></button>`).join('')}</div>
+     <div class="g65Grid">
+      <div class="g65C g65Laps"><h4>${tl('RUNDEN')}</h4><div class="g65LapV"><b id="g65LapN">${lp}</b><span id="g65LapI">${need?need+' '+tl(need===1?'Pflichtstopp':'Pflichtstopps'):tl('kein Pflichtstopp')}</span></div>
+        <input type="range" min="3" max="70" step="1" value="${lp}" id="g65Laps" class="g65R" style="--p:${(lp-3)/67*100}%"><div class="g65Tk"><span>3</span><span>25</span><span>50</span><span>70</span></div></div>
+      <div class="g65C"><h4>${tl('WETTER')}</h4>${seg('wx',[['dry','Trocken'],['mixed','Wechselhaft'],['rain','Regen'],['random','Zufall']])}</div>
+      <div class="g65C"><h4>${tl('STÄRKE DER KI')}</h4>${seg('lvl',[['easy','Leicht'],['mid','Mittel'],['hard','Schwer'],['pro','Profi']])}</div>
+      <div class="g65C"><h4>${tl('UNFÄLLE')}</h4>${seg('chaos',[['calm','Selten'],['normal','Normal'],['wild','Viele']])}</div>
+      <div class="g65C"><h4>${tl('STARTPLATZ')}</h4>${seg('grid',[['quali','Qualifying fahren'],['rand','Zufall'],['back','Letzter'],['pole','Pole']])}</div>
+      <div class="g65C"><h4>${tl('FAHRHILFE')}</h4>${seg('as',[['none','Keine'],['light','Wenig'],['strong','Stark']])}</div>
+      <div class="g65C"><h4>${tl('ANSICHT')}</h4>${seg('view',GP_VIEWS)}</div>
+      <div class="g65C"><h4>${tl('RENNLEITUNG (STRAFEN)')}</h4>${seg('stw',[['off','Aus'],['easy','Locker'],['normal','Normal'],['strict','Streng']])}</div></div>
+     <p class="mut sm">${tl('Steuerung: W/S/A/D fahren · P Box · 1–5 Reifen · J/N Funk beantworten · V Ansicht · Esc Pause. Startreifen und Strategie legst du im nächsten Schritt mit deinem Team fest.')}</p>
+     <div class="g65Foot"><button class="btn" data-gps="back:">${tl('Zurück')}</button><button class="g65Go" data-g65="brief">${tl('WEITER: STRATEGIE-BRIEFING')} ▸</button></div>`}
+  else{body=`<div class="g65On"><div class="g65Host"><b>${tl('Eigene GP-Lobby')}</b><span>${tl('Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.')}</span><button class="g65Go" data-gpn="host">${tl('GP-LOBBY ERÖFFNEN')} ▸</button></div>
+     <div class="g65Join"><b>${tl('Offene Grand-Prix-Lobbies')}</b><div class="lobList" data-k="gp"></div></div></div>
+     <div class="g65Foot"><button class="btn" data-gps="back:">${tl('Zurück')}</button></div>`}
+  p.innerHTML=`<div class="fb gpS gp65"><div class="g65Modes">${modeBtn('solo','EINZELSPIELER','Gegen 21 KI-Fahrer',IC1)}${modeBtn('online','ONLINE','Mit Freunden in einer Lobby',IC2)}</div>${body}</div>`;
+  trAll&&trAll();if(mode==='online'){try{lobWatch();lobPaint()}catch(_){}}};
+{const lr=lobRows;lobRows=function(kind){if(kind!=='gp')return lr.apply(this,arguments);const A=acc42();if(!A)return `<p class="mut">${tl('Online-Lobbies gibt es nur mit Konto.')}</p>`;if(LOB.err)return `<p class="mut">${tl('Lobbies konnten nicht geladen werden.')}</p>`;
+  const gp=(LOB.list||[]).filter(l=>gpIsLob(l)&&Date.now()-l.ms<90000&&l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code));
+  return gp.length?`<div class="gpLobs">${gp.map(gpLobRow).join('')}</div>`:`<p class="mut g65Empty">${tl('Gerade ist keine Grand-Prix-Lobby offen. Eröffne selbst eine!')}</p>`}}
+document.addEventListener('input',e=>{const t=e.target;if(!t)return;
+  if(t.id==='g65Laps'){const v=+t.value,c=gpCfg();c.laps=v;gpSave();t.style.setProperty('--p',(v-3)/67*100+'%');const n=$('g65LapN'),i=$('g65LapI'),need=v>=25?2:v>=6?1:0;if(n)n.textContent=v;if(i)i.textContent=need?need+' '+tl(need===1?'Pflichtstopp':'Pflichtstopps'):tl('kein Pflichtstopp')}
+  if(t.id==='g65nLaps'&&NET.role==='host'){const v=+t.value;GPN.cfg=Object.assign(gpNetCfg(),{laps:v});t.style.setProperty('--p',(v-3)/37*100+'%');const n=$('g65nLapN');if(n)n.textContent=v;clearTimeout(G65.lt);G65.lt=setTimeout(()=>{try{sclSend();lobPub(true)}catch(_){}},400)}});
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g65]');if(!q)return;e.preventDefault();e.stopPropagation();
+  const s=q.dataset.g65,i=s.indexOf(':'),k=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1),c=gpCfg();
+  if(k==='mode'){c.mode=v;gpSave();gpRender();return}
+  if(k==='brief'){gpSave();g65Brief();return}
+  if(k==='strat'){c.strat=v;const S=gp65Strats(c.laps,g65Wx(c)).find(x=>x.id===v);if(S)c.tyre=S.ts[0];gpSave();g65Brief();return}
+  if(k==='tyre'){c.tyre=v;gpSave();g65Brief();return}
+  if(k==='bback'){gpRender();return}
+  if(k==='go'){gpSave();$('lGp')&&$('lGp').classList.add('hide');gpStart();return}},true);
+function g65Wx(c){if(c.wx==='random'){if(!G65.wxR||G65.wxR.k!==c.track+':'+c.laps)G65.wxR={k:c.track+':'+c.laps,v:pick(['dry','dry','mixed','mixed','mixed'])};return G65.wxR.v}return c.wx}
+function g65Brief(){const p=$('lGp');if(!p)return;const c=gpCfg(),wx=g65Wx(c),L=clamp(+c.laps||10,3,70),S=gp65Strats(L,wx);let cur=S.find(x=>x.id===c.strat)||S.find(x=>x.rec)||S[0];if(c.strat!==cur.id){c.strat=cur.id;c.tyre=cur.ts[0]}
+  const tm=GP_T[c.team]||GP_T[0],T0=TRACKS[clamp(+c.track||0,0,TRACKS.length-1)],tyre=c.tyre||cur.ts[0];
+  const wxTxt={dry:'Trocken, 0 % Regenwahrscheinlichkeit',mixed:'Wechselhaft – Schauer möglich',rain:'Regen – nasse Strecke beim Start'}[wx];
+  const chip=t=>`<span class="g65Ty" style="--tc:${GP_TY[t].c}">${t}</span>`;
+  const msg=wx==='rain'?'Es regnet. Wir starten auf '+tl(GP_TY[cur.ts[0]].n)+' – Slicks wären auf dieser Strecke lebensgefährlich.':
+    `${tl('Wir empfehlen')} „${cur.n}“. ${tl('Soft ist rund 0,5 s pro Runde schneller als Medium, hält aber nur gut halb so lange. Hard ist am langsamsten, hält dafür fast das ganze Rennen.')}`;
+  p.innerHTML=`<div class="fb gpS gp65 g65B"><div class="g65BH" style="--tc:${tm.c}"><i></i><div><small>${tl('STRATEGIE-BRIEFING')} · ${esc(tm.n)}</small><b>${esc(T0.name)} · ${L} ${tl('Runden')}</b><span>${tl(wxTxt)}</span></div></div>
+    <div class="g65Eng"><i class="grW"><s></s><s></s><s></s><s></s><s></s></i><div><b>${tl('Renningenieur')}</b><p>${esc(msg)}</p></div></div>
+    <h4>${tl('STRATEGIE WÄHLEN')}</h4><div class="g65Str">${S.map(s=>`<button class="g65S ${s.id===cur.id?'on':''}" data-g65="strat:${s.id}">${s.rec?`<em>${tl('EMPFOHLEN')}</em>`:''}<b>${esc(s.n)}</b>
+      <div class="g65St">${s.ts.map((t,i)=>{const a=i?s.stops[i-1]:0,b=i<s.stops.length?s.stops[i]:L;return `<i style="flex:${Math.max(1,b-a)};--tc:${GP_TY[t].c}" title="${tl(GP_TY[t].n)}">${t}</i>`}).join('')}</div>
+      <span>${esc(s.d)}</span><small>${s.stops.length?s.stops.map(x=>tl('Stopp R.')+' '+x).join(' · '):tl('Kein Stopp')}</small></button>`).join('')}</div>
+    <h4>${tl('STARTREIFEN')}</h4><div class="g65Tyres">${(wx==='rain'?['I','W']:['S','M','H']).map(t=>`<button class="g65TB ${tyre===t?'on':''}" data-g65="tyre:${t}" style="--tc:${GP_TY[t].c}"><i>${t}</i><b>${tl(GP_TY[t].n)}</b><span>${t==='S'?tl('schnellster Grip, kurze Haltbarkeit'):t==='M'?tl('Allrounder'):t==='H'?tl('langsamer, hält sehr lange'):t==='I'?tl('für feuchte Strecke'):tl('für starken Regen')}</span></button>`).join('')}</div>
+    ${tyre!==cur.ts[0]&&wx!=='rain'?`<p class="g65Warn">${tl('Abweichung vom Plan: Du startest auf')} ${chip(tyre)} ${tl('statt')} ${chip(cur.ts[0])}. ${tl('Die Stopps bleiben wie geplant.')}</p>`:''}
+    <div class="g65Foot"><button class="btn" data-g65="bback">${tl('Zurück')}</button><button class="g65Go" data-g65="go">${tl('ZUR STARTAUFSTELLUNG')} ▸</button></div></div>`;
+  G65.brief={wx,strat:cur,tyre};trAll&&trAll()}
+/* gpStart: Wetter aus dem Briefing, Strategie, Startaufstellung */
+{const gs=gpStart;gpStart=function(){const c=gpCfg(),b=G65.brief;let keep=null;if(c.wx==='random'&&b){keep=c.wx;c.wx=b.wx}
+  try{gs.apply(this,arguments)}finally{if(keep)c.wx=keep;G65.wxR=null}
+  try{const g=G&&G.gp;if(!g)return;const me=g.me,S=gp65Strats(g.laps,g.wx==='rain'?'rain':g.wx),s=S.find(x=>x.id===c.strat)||S.find(x=>x.rec)||S[0];
+    gp65ApplyStrat(me,s,g.wx==='rain'?null:c.tyre);gp65AiStrats();g65Grid();
+    const st=me.plan.length?me.plan.map(x=>tl('Runde')+' '+x).join(tl(' und ')):tl('kein Stopp');
+    gpRadio(`${tl('Strategie')}: ${s.n}. ${tl('Startreifen')} ${tl(GP_TY[me.tyre].n)}, ${tl('Stopps geplant in')} ${st}. ${tl('Wir passen das im Rennen an.')}`)}catch(e){console.error(e)}}}
+{const ni=gpNetInit;gpNetInit=function(d){const r=ni.apply(this,arguments);try{const g=G&&G.gp;if(!g)return r;const me=g.me,S=gp65Strats(g.laps,g.wx==='rain'?'rain':g.wx),a=S.find(x=>x.rec)||S[0],b=S.find(x=>x!==a);
+    gp65ApplyStrat(me,a);if(g.net==='host')gp65AiStrats();g65Grid();
+    gpRadio(`${tl('Strategie-Vorschlag')}: ${a.n}, ${tl('Start auf')} ${tl(GP_TY[me.tyre].n)}. ${tl('Einverstanden?')}`,{rep:[[tl('Ja, so machen wir es'),()=>{}],[b?b.n:tl('Nein'),()=>{if(b&&!G.scRace.on)gp65ApplyStrat(me,b)}]],urgent:1})}catch(e){console.error(e)}return r}}
+/* ---------- Startaufstellung: Autos stehen, Crews verlassen die Strecke ---------- */
+function g65Grid(){const g=G.gp,R=G.scRace;R.t5=-7.5;g.crew=g.ents.map((e,k)=>({e,p:[[-11,9.5,0],[-11,-9.5,0],[13,7,1],[16,-6,2]].map(([x,z,role])=>({x,z,role,s:.85+Math.random()*.4,ph:Math.random()*6,dl:Math.random()*.5}))}));
+  banner(tl('STARTAUFSTELLUNG'),'warn');gpRc(`${tl('STARTAUFSTELLUNG')} · ${tl('Die Crews verlassen die Strecke – gleich gehen die Lampen an')}`,'info')}
+function g65CrewPos(c,q){const R=G.scRace,o=c.e.o,k=clamp((R.t5+5.2-(q.dl||0))/3.6,0,1),side=Math.sign((o.d||0)+(q.z>0?.01:-.01))||1,edge=side*(HALF+34);
+  const d0=(o.d||0)+q.z,e=k*k*(3-2*k),dd=d0+(edge-d0)*Math.min(1,e*q.s+(k>=1?1:0)),x=q.x-k*6;return {dist:o.dist+x,d:clamp(dd,-HALF-40,HALF+40),k,walk:k>0&&k<1,side}}
+const g65GridOn=()=>{const R=G&&G.scRace,g=G&&G.gp;return !!(g&&g.crew&&R&&!R.on&&R.t5<-.6)};
+const g65Head=(q,P)=>P.walk?P.side*Math.PI/2:P.k>=1?-P.side*Math.PI/2:(q.x<0?0:Math.PI);
+{const dr=drawRoadCar;drawRoadCar=function(){const r=dr.apply(this,arguments);try{if(g65GridOn()&&!G65.dr){G65.dr=1;requestAnimationFrame(()=>G65.dr=0);g65Crew2D()}}catch(e){console.error(e)}return r}}
+/* 2D: Figur von oben – Schatten, Beine, Arme, Schultern, Kopf mit Teamkappe */
+function g65Crew2D(){const c=ctx,g=G.gp,now=performance.now()/1000;
+  for(const cr of g.crew){const tm=GP_T[cr.e.tid];for(const q of cr.p){const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d),w=P.walk?Math.sin(now*9+q.ph):0;
+    c.save();c.translate(p.x,p.y);c.rotate(p.a+g65Head(q,P));
+    c.fillStyle='rgba(0,0,0,.32)';c.beginPath();c.ellipse(1,1,3.4,2.6,0,0,TAU);c.fill();
+    c.fillStyle='#1d2026';for(const s of [-1,1]){c.beginPath();c.ellipse(w*s*1.6,s*.9,1.3,.65,0,0,TAU);c.fill()}
+    c.fillStyle=tm.c;for(const s of [-1,1]){c.beginPath();c.ellipse(-w*s*1.2+.2,s*2.25,1.1,.6,0,0,TAU);c.fill()}
+    c.beginPath();c.ellipse(0,0,1.35,2.2,0,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=.35;c.stroke();
+    c.fillStyle=tm.c2;c.fillRect(-.25,-2.05,.5,4.1);
+    if(q.role===2){c.fillStyle=tm.c;c.globalAlpha=.85;c.beginPath();c.arc(.9,0,3.6,0,TAU);c.fill();c.globalAlpha=1;c.strokeStyle=tm.c2;c.lineWidth=.5;c.stroke();for(let i=0;i<8;i++){c.beginPath();c.moveTo(.9,0);c.lineTo(.9+Math.cos(i*TAU/8)*3.6,Math.sin(i*TAU/8)*3.6);c.stroke()}}
+    else{c.fillStyle='#e9c4a0';c.beginPath();c.arc(0,0,.95,0,TAU);c.fill();c.fillStyle=tm.c;c.beginPath();c.arc(-.1,0,.85,Math.PI*.55,Math.PI*1.45+Math.PI,false);c.fill();c.fillRect(.4,-.45,.6,.9)}
+    c.restore()}}}
+{const ec=egoCars;egoCars=function(){const r=ec.apply(this,arguments);try{g65Crew3D()}catch(e){console.error(e)}return r}}
+/* 3D: Mechaniker mit Gelenken (Hüfte, Knie, Schulter, Ellbogen), Teamoverall mit Streifen, Kappe, Gehörschutz, Schirmträger */
+function g65Mk(){const K={},cap=(r,l)=>THREE.CapsuleGeometry?new THREE.CapsuleGeometry(r,l,4,10):new THREE.CylinderGeometry(r,r,l+2*r,10);
+  K.thigh=cap(.078,.34);K.shin=cap(.062,.34);K.uarm=cap(.052,.24);K.farm=cap(.046,.22);K.torso=cap(.17,.3);K.pelv=cap(.15,.08);
+  K.band=new THREE.CylinderGeometry(.176,.176,.06,14);K.neck=new THREE.CylinderGeometry(.05,.055,.08,8);K.head=new THREE.SphereGeometry(.112,16,12);
+  K.cap=new THREE.SphereGeometry(.118,16,8,0,TAU,0,Math.PI/2);K.brim=new THREE.BoxGeometry(.12,.015,.16);K.ear=new THREE.CylinderGeometry(.045,.045,.04,12);K.band2=new THREE.TorusGeometry(.125,.012,6,16,Math.PI);
+  K.hand=new THREE.SphereGeometry(.05,10,8);K.shoe=new THREE.BoxGeometry(.27,.09,.11);K.pole=new THREE.CylinderGeometry(.015,.015,1.05,6);K.umb=new THREE.ConeGeometry(.95,.32,12,1,true);return K}
+function g65Hum(K,M,role){const P=new THREE.Group(),add=(par,geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;par.add(m);return m},J={};
+  const body=new THREE.Group();P.add(body);J.body=body;
+  for(const s of [-1,1]){const hip=new THREE.Group();hip.position.set(0,.95,s*.1);body.add(hip);add(hip,K.thigh,M.pants,0,-.22,0);
+    const knee=new THREE.Group();knee.position.y=-.46;hip.add(knee);add(knee,K.shin,M.pants,0,-.22,0);add(knee,K.shoe,M.shoe,.05,-.47,0);J[s<0?'hl':'hr']=hip;J[s<0?'kl':'kr']=knee}
+  add(body,K.pelv,M.pants,0,1.0,0).scale.set(1,1,.8);const tor=add(body,K.torso,M.suit,0,1.28,0);tor.scale.set(.95,1,.72);add(body,K.band,M.str,0,1.2,0).scale.set(.96,1,.73);add(body,K.band,M.str,0,1.42,0).scale.set(.9,.6,.7);
+  add(body,K.neck,M.skin,0,1.55,0);const hd=new THREE.Group();hd.position.y=1.66;body.add(hd);J.head=hd;add(hd,K.head,M.skin);add(hd,K.cap,M.suit,0,.02,0);add(hd,K.brim,M.suit,.11,.03,0);
+  for(const s of [-1,1])add(hd,K.ear,M.dark,0,-.01,s*.112).rotation.x=Math.PI/2;add(hd,K.band2,M.dark,0,0,0).rotation.y=Math.PI/2;
+  for(const s of [-1,1]){const sh=new THREE.Group();sh.position.set(0,1.45,s*.215);body.add(sh);add(sh,K.uarm,M.suit,0,-.16,0);
+    const el=new THREE.Group();el.position.y=-.32;sh.add(el);add(el,K.farm,M.suit,0,-.14,0);add(el,K.hand,M.dark,0,-.3,0);J[s<0?'sl':'sr']=sh;J[s<0?'el':'er']=el}
+  if(role===2){const u=new THREE.Group();u.position.set(.32,1.2,-.2);body.add(u);add(u,K.pole,M.dark,0,.5,0);const um=add(u,K.umb,M.suit,0,1.05,0);um.material=M.umb;add(u,K.umb,M.str,0,1.04,0).scale.set(1.02,.15,1.02);J.umb=u}
+  P.userData.J=J;P.userData.role=role;P.scale.setScalar(3.7);return P}
+function g65Pose(m,P,t,q){const J=m.userData.J,ph=t*8.5+q.ph,w=P.walk?1:0,s=Math.sin(ph);
+  J.hl.rotation.z=w*s*.55;J.hr.rotation.z=-w*s*.55;J.kl.rotation.z=-w*Math.max(0,Math.sin(ph+1.7))*.9;J.kr.rotation.z=-w*Math.max(0,Math.sin(ph+1.7+Math.PI))*.9;
+  J.body.position.y=w*Math.abs(Math.cos(ph))*.035;J.body.rotation.x=w?0:Math.sin(t*1.3+q.ph)*.025;J.head.rotation.y=w?0:Math.sin(t*.7+q.ph)*.5;
+  if(m.userData.role===2){J.sr.rotation.z=1.15;J.er.rotation.z=.4}else{J.sr.rotation.z=-w*s*.45+(1-w)*.08;J.er.rotation.z=.25+w*.3}
+  J.sl.rotation.z=w*s*.45+(1-w)*.08;J.el.rotation.z=.25+w*.3;J.sl.rotation.x=-.08;J.sr.rotation.x=.08}
+function g65Crew3D(){const W=EGO.W;if(!W)return;const on=g65GridOn();
+  if(!on){if(EGO.c65){EGO.c65.parent&&EGO.c65.parent.remove(EGO.c65);EGO.c65=null}return}
+  if(!EGO.c65||EGO.c65W!==W){EGO.c65W=W;const grp=new THREE.Group(),K=g65Mk(),SM=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.8,metalness:0},o)),
+    base={skin:SM({color:0xe2b48c,roughness:.65}),pants:SM({color:0x1f232b}),shoe:SM({color:0x0d0e11,roughness:.5}),dark:SM({color:0x15171c,roughness:.5})},mats=new Map();
+    for(const cr of G.gp.crew){const tm=GP_T[cr.e.tid];if(!mats.has(cr.e.tid))mats.set(cr.e.tid,Object.assign({},base,{suit:SM({color:tm.c}),str:SM({color:tm.c2}),umb:SM({color:tm.c,side:THREE.DoubleSide})}));
+      cr.m=cr.p.map(q=>{const h=g65Hum(K,mats.get(cr.e.tid),q.role);grp.add(h);return h})}
+    W.scene.add(grp);EGO.c65=grp}
+  const t=performance.now()/1000,me=G.sc;for(const cr of G.gp.crew){if(!cr.m)continue;const near=Math.abs(mod(cr.e.o.dist-me.dist+T.L/2,T.L)-T.L/2)<480;
+    cr.p.forEach((q,i)=>{const m=cr.m[i];m.visible=near;if(!near)return;const P=g65CrewPos(cr,q),p=posAt(P.dist,P.d);let y=0;try{y=egoPose(p.x,p.y,P.dist,p.a).y}catch(_){}
+      m.position.set(p.x,y,p.y);m.rotation.y=-(p.a+g65Head(q,P));g65Pose(m,P,t,q)})}}
+/* „Leertaste: Lichter aus“ gehört nicht in den Grand Prix */
+{const bn=banner;banner=function(txt){if(G&&(G.gp||G.scRace)&&typeof txt==='string'&&/LEERTASTE|SPACE: LIGHTS/i.test(txt))return;return bn.apply(this,arguments)}}
+/* ---------- Start: Frühstart, Startphase ---------- */
+{const sd=scDriveStep;scDriveStep=function(dt,tg){const g=G&&G.gp,R=G&&G.scRace;
+  if(R&&R.sync&&!R.on)g65SyncStep(dt);
+  const was=R&&R.on;const r=sd.apply(this,arguments);
+  try{if(g&&R){const me=g.me,S=G.sc;
+    if(!R.on){if(R.t5>=1&&!me.js&&scInput().w){me.js=1;banner(tl('FRÜHSTART!'),'red');try{beep(220,.25,'square',.05)}catch(_){}}
+      if(me.js&&scInput().w)S.dist+=dt*5;
+      if(R.t5<-.6&&R.t5>-7.4&&!g.gridSaid){g.gridSaid=1;gpRadio(tl('Wir sind in der Startaufstellung. Bleib ruhig, Gas erst wenn die Lampen ausgehen.'))}}
+    if(R.on&&!was){if(me.js&&!me.jsPen){me.jsPen=1;gpPen(me,5,'Frühstart')}
+      if(g.net!=='client')for(const e of g.ents)if(!e.me&&!e.rem&&Math.random()<.012){gpPen(e,5,'Frühstart')}}}}catch(e){console.error(e)}
+  return r}}
+/* ---------- Synchroner Online-Start ---------- */
+{const sg=scmGo;scmGo=function(d){const r=sg.apply(this,arguments);try{const R=G&&G.scRace;if(R&&d&&!d.solo&&NET.role){R.sync=1;
+  if(NET.role==='host'){R.wait=true;R.rdy=new Set();R.waitT=0;R.syncT=0}else{R.got=false;const g0=G;[1200,3500].forEach(ms=>setTimeout(()=>{if(G===g0)try{netSend({t:'scrdy'})}catch(_){}},ms))}}}catch(e){console.error(e)}return r}}
+function g65SyncStep(dt){const R=G.scRace;
+  if(NET.role==='host'){if(R.wait){R.waitT+=dt;const need=(NET.players||[]).filter(p=>p.id!=='host'&&p.id!==NET.myId);if(need.every(p=>R.rdy.has(p.id))||R.waitT>15){R.wait=false}else{R.t5-=dt;if(!R.waitSaid){R.waitSaid=1;banner(tl('WARTE AUF ALLE SPIELER …'),'warn')}}}
+    R.syncT-=dt;if(R.syncT<=0){R.syncT=.25;try{netAll({t:'sclt',t5:R.t5,w:R.wait?1:0})}catch(_){}}}
+  else if(!R.got)R.t5-=dt}
+{const hm=hostMsg;hostMsg=function(conn,d){if(d&&d.t==='scrdy'){const R=G&&G.scRace;if(R&&R.rdy&&conn.pid)R.rdy.add(conn.pid);return}return hm(conn,d)}}
+{const cm=clientMsg;clientMsg=function(d){const R=G&&G.scRace;
+  if(d&&d.t==='sclt'){if(R&&!R.on&&isFinite(+d.t5)){R.got=true;const t=+d.t5+.05;if(Math.abs((R.t5||0)-t)>.08)R.t5=t}return}
+  if(d&&d.t==='sclgo'){if(R&&!R.on){R.got=true;R.t5=6+(R.dl||0)+.001}return}
+  return cm(d)}}
+{const sd=scDriveStep;scDriveStep=function(dt,tg){const R=G&&G.scRace,was=R&&R.on;const r=sd.apply(this,arguments);try{if(R&&R.sync&&!was&&R.on&&NET.role==='host')netAll({t:'sclgo'})}catch(_){}return r}}
+/* ---------- Strafen: Abdrängen zählt nicht als Track Limit ---------- */
+{const gr=gpRules;gpRules=function(dt){try{const g=G.gp,S=G.sc,me=g.me,t=g65t();if(!me.out&&!me.pit&&me.fin==null&&Math.abs(S.d||0)>HALF+5&&!me.tlOn){
+    const hit=t-(S.hitByT||-99)<2.5,side=g.ents.some(e=>!e.me&&e.o&&gpOnTrack(e)&&Math.abs(mod(e.o.dist-S.dist+T.L/2,T.L)-T.L/2)<16&&Math.abs((e.o.d||0)-(S.d||0))<26&&Math.abs(e.o.d||0)<Math.abs(S.d||0)&&Math.sign(e.o.d||0)===Math.sign(S.d||0));
+    if(hit||side){me.tlOn=true;if(t-(me.tlEx||-99)>12){me.tlEx=t;gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} ${tl('neben der Strecke')} – ${tl(hit?'nach Kontakt abgedrängt, keine Strafe':'Ausweichmanöver, keine Strafe')}`,'info')}}}}catch(_){}
+  return gr.apply(this,arguments)}}
+/* ---------- Nässe: Dreher auf Slicks, auch für dich ---------- */
+{const core=scDriveCore;scDriveCore=function(dt){const r=core.apply(this,arguments);try{const g=G&&G.gp,R=G.scRace;if(!g||!R||!R.on)return r;const me=g.me,S=G.sc,w=gpWx();
+  if(me.out||me.pit||G.scCrash)return r;const t=g65t(),k=scInput(),s=mod(S.dist,T.L),kc=Math.abs(scKAt(s)),v=S.v||0;
+  const risk=gpDry(me.tyre)?Math.max(0,w-.22)*1.6:me.tyre==='I'&&w>.8?(w-.8)*1.2:0;
+  if(risk>0&&t-(me.spinT65||-99)>7&&v>25){const lat=v*v*kc/(190*cq('g')*scGrip(s,v)),snap=k.w&&v<150&&kc>.003?.9:0,p=(Math.max(0,lat-.78)*3+snap)*risk*dt*2.2;
+    if(Math.random()<p){me.spinT65=t;const sg=(Math.random()<.5?-1:1);S.wr=(S.wr||0)+sg*(2.4+risk*2);S.v*=.8;banner(tl('DREHER!'),'red');gpYellow(S.dist,10);
+      if(t-(me.wetSaid||-99)>40){me.wetSaid=t;gpRadio(gpDry(me.tyre)?tl('Die Slicks haben keinen Grip auf dem Wasser! Intermediates? Komm rein.'):tl('Aquaplaning! Vorsicht, nimm etwas Tempo raus.'),gpDry(me.tyre)?{rep:[[tl('Box für Inter'),()=>{me.next='I';if(!me.box)gpBoxToggle();me.next='I'}],[tl('Ich bleibe draußen'),()=>{}]]}:undefined)}}}}catch(e){console.error(e)}return r}}
+/* ---------- G-Kräfte: realistische Werte ---------- */
+const G65G={lat:0,lon:0,y:0,v:0};
+{const core=scDriveCore;scDriveCore=function(dt){const S=G&&G.sc,v0=S?S.v||0:0,y0=S?(S.yaw||0)+(S.sy||0):0;const r=core.apply(this,arguments);try{if(!S||!dt||!phOn())return r;
+  const v=S.v||0,s=mod(S.dist,T.L),kc=scKAt(s),dy=((S.yaw||0)+(S.sy||0)-y0)/dt,lat=v*(v*kc+clamp(dy,-3,3)),aL=(v-v0)/dt,b=G.scCar&&G.scCar.S&&G.scCar.S.body;
+  const pk=b==='f1'?{l:3.1,b:4.6,a:1.5}:b==='proto'?{l:2.4,b:3.2,a:1.2}:b==='gt'||b==='hyper'||b==='wedge'?{l:1.5,b:1.5,a:.9}:{l:1.05,b:1.05,a:.55};
+  const latG=clamp(lat/(190*cq('g'))*pk.l*(G.wet>.3?.85:1),-6.5,6.5),lonG=aL<0?clamp(aL/(200*cq('b'))*pk.b,-6.5,0):clamp(aL/(78*cq('a'))*pk.a,0,2.5);
+  const f=Math.min(1,dt*7);G65G.lat+=(latG-G65G.lat)*f;G65G.lon+=(lonG-G65G.lon)*f;if(G.scCrash){G65G.lat=G65G.lon=0}}catch(_){}return r}}
+/* ---------- Anzeige: G-Kräfte + skizzierte Schadensansicht ---------- */
+function g65Col(v){return v<.08?'#3ddc84':v<.3?'#b5e655':v<.55?'#ffd34d':v<.8?'#ff8a00':'#ff3b4e'}
+phHud=function(){let el=$('phx63');const on=phOn()&&!G.ended&&!document.body.classList.contains('hl62on');
+  if(!on){if(el)el.classList.add('hide');return}
+  if(!el){el=document.createElement('div');el.id='phx63';document.body.appendChild(el)}
+  if(!el.querySelector('canvas.g65')){el.innerHTML='<canvas class="g65" width="640" height="264"></canvas>';el.classList.add('g65P')}el.classList.remove('hide');
+  const cv=el.firstChild,c=cv.getContext('2d'),W=320,H=132,S=G.sc,d=S.dz,z=d?d.z:{fl:0,fr:0,rl:0,rr:0,l:0,r:0},eng=d?d.eng:0,acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#e10600';
+  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+  /* G-Meter */
+  const cx=58,cy=60,R=44;c.lineWidth=1;for(const [r,a] of [[R,.22],[R*2/3,.12],[R/3,.12]]){c.strokeStyle=`rgba(255,255,255,${a})`;c.beginPath();c.arc(cx,cy,r,0,TAU);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.1)';c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.moveTo(cx,cy-R);c.lineTo(cx,cy+R);c.stroke();
+  c.fillStyle='rgba(255,255,255,.35)';c.font="600 8px 'Titillium Web',sans-serif";c.textAlign='center';c.fillText('2',cx+R/3+5,cy-2);c.fillText('4',cx+R*2/3+5,cy-2);c.fillText('6',cx+R+5,cy-2);
+  const gx=-clamp(G65G.lat/6,-1,1)*R,gy=clamp(G65G.lon/6,-1,1)*R;G65G.tr=(G65G.tr||[]);G65G.tr.push([gx,gy]);if(G65G.tr.length>26)G65G.tr.shift();
+  c.strokeStyle=acc;c.globalAlpha=.35;c.lineWidth=2;c.beginPath();G65G.tr.forEach(([x,y],i)=>i?c.lineTo(cx+x,cy+y):c.moveTo(cx+x,cy+y));c.stroke();c.globalAlpha=1;
+  c.fillStyle=acc;c.shadowColor=acc;c.shadowBlur=8;c.beginPath();c.arc(cx+gx,cy+gy,5.5,0,TAU);c.fill();c.shadowBlur=0;
+  const tot=Math.hypot(G65G.lat,G65G.lon);c.fillStyle='#fff';c.font="italic 900 16px 'Titillium Web',sans-serif";c.textAlign='center';c.fillText(tot.toFixed(1).replace('.',',')+' G',cx,H-6);
+  c.font="700 8px 'Titillium Web',sans-serif";c.fillStyle='#a9adba';c.textAlign='left';c.fillText(tl('QUER')+' '+Math.abs(G65G.lat).toFixed(1).replace('.',','),4,10);c.textAlign='right';c.fillText((G65G.lon<0?tl('BREMS'):tl('BESCHL'))+' '+Math.abs(G65G.lon).toFixed(1).replace('.',','),116,10);
+  /* Auto von oben, skizziert */
+  const ox=170,oy=8,f1=(G.scCar&&G.scCar.S&&G.scCar.S.body)==='f1';c.lineJoin='round';
+  const part=(v,path,fill)=>{c.beginPath();path();c.fillStyle=fill||g65Col(v);c.globalAlpha=v<.08?.28:.5+Math.min(.45,v*.6);c.fill();c.globalAlpha=1;c.strokeStyle='rgba(235,238,245,.85)';c.lineWidth=1.1;c.stroke();
+    c.save();c.translate(.7,.5);c.strokeStyle='rgba(235,238,245,.25)';c.lineWidth=.7;c.stroke();c.restore()};
+  const rr=(x,y,w,h,r)=>()=>{c.roundRect?c.roundRect(ox+x,oy+y,w,h,r):c.rect(ox+x,oy+y,w,h)};
+  if(f1){part(z.fl,rr(-30,0,29,7,2));part(z.fr,rr(1,0,29,7,2));
+    part(Math.max(z.fl,z.fr)*.6,()=>{c.moveTo(ox-5,oy+7);c.lineTo(ox+5,oy+7);c.lineTo(ox+8,oy+40);c.lineTo(ox-8,oy+40);c.closePath()});
+    part(z.fl,rr(-31,14,11,21,3));part(z.fr,rr(20,14,11,21,3));
+    c.strokeStyle='rgba(235,238,245,.5)';c.lineWidth=.8;c.beginPath();c.moveTo(ox-20,oy+20);c.lineTo(ox-7,oy+26);c.moveTo(ox-20,oy+30);c.lineTo(ox-8,oy+33);c.moveTo(ox+20,oy+20);c.lineTo(ox+7,oy+26);c.moveTo(ox+20,oy+30);c.lineTo(ox+8,oy+33);c.stroke();
+    part(z.l,()=>{c.moveTo(ox-9,oy+46);c.lineTo(ox-22,oy+52);c.lineTo(ox-21,oy+84);c.lineTo(ox-9,oy+92);c.closePath()});part(z.r,()=>{c.moveTo(ox+9,oy+46);c.lineTo(ox+22,oy+52);c.lineTo(ox+21,oy+84);c.lineTo(ox+9,oy+92);c.closePath()});
+    part(eng,()=>{c.moveTo(ox-8,oy+40);c.lineTo(ox+8,oy+40);c.lineTo(ox+9,oy+92);c.lineTo(ox+4,oy+104);c.lineTo(ox-4,oy+104);c.lineTo(ox-9,oy+92);c.closePath()},d&&d.fail?'#ff3b4e':null);
+    c.strokeStyle='rgba(235,238,245,.9)';c.lineWidth=1.1;c.beginPath();c.ellipse(ox,oy+46,5,8,0,0,TAU);c.stroke();c.beginPath();c.moveTo(ox-7,oy+40);c.quadraticCurveTo(ox,oy+33,ox+7,oy+40);c.stroke();
+    part(z.rl,rr(-33,84,13,24,3));part(z.rr,rr(20,84,13,24,3));part(z.rl,rr(-25,110,24,8,2));part(z.rr,rr(1,110,24,8,2))}
+  else{part(Math.max(z.fl,z.fr)*.5,rr(-22,2,44,112,14),'#3a404c');part(z.fl,rr(-22,2,21,22,10));part(z.fr,rr(1,2,21,22,10));part(z.l,rr(-24,30,8,56,3));part(z.r,rr(16,30,8,56,3));
+    part(eng,rr(-12,6,24,18,5),d&&d.fail?'#ff3b4e':null);part(0,rr(-14,34,28,44,7),'#1b2230');part(z.rl,rr(-22,92,21,22,10));part(z.rr,rr(1,92,21,22,10));
+    for(const [x,y] of [[-27,12],[22,12],[-27,90],[22,90]]){c.fillStyle='#0c0d10';c.strokeStyle='rgba(235,238,245,.7)';c.beginPath();rr(x,y,5,16,2)();c.fill();c.stroke()}}
+  /* Werte */
+  const g=G.gp,me=g&&g.me,rows=[[tl('Frontflügel / VL·VR'),Math.max(z.fl,z.fr),`${Math.round(z.fl*100)}·${Math.round(z.fr*100)}`],[tl('Seiten L·R'),Math.max(z.l,z.r),`${Math.round(z.l*100)}·${Math.round(z.r*100)}`],
+    [tl('Heck / HL·HR'),Math.max(z.rl,z.rr),`${Math.round(z.rl*100)}·${Math.round(z.rr*100)}`],[d&&d.fail?tl('MOTOR DEFEKT'):tl('Motor'),eng,d&&d.fail?'✕':Math.round(eng*100)+' %']];
+  if(me&&me.tyre)rows.push([tl('Reifen')+' '+tl(GP_TY[me.tyre].n),me.wear,Math.round(Math.max(0,1-me.wear)*100)+' %']);
+  c.textAlign='left';rows.forEach(([n,v,t],i)=>{const y=14+i*23;c.fillStyle='#a9adba';c.font="700 8.5px 'Titillium Web',sans-serif";c.fillText(n.toUpperCase(),222,y);
+    c.fillStyle='rgba(255,255,255,.08)';c.fillRect(222,y+4,64,4);c.fillStyle=g65Col(i===4?Math.max(0,v-.2):v);c.fillRect(222,y+4,64*clamp(i===4?1-v:v,0,1),4);c.fillStyle='#fff';c.font="900 10px 'Titillium Web',sans-serif";c.textAlign='right';c.fillText(t,316,y+9);c.textAlign='left'})}
+/* ---------- KI: Strafen, Funk der Gegner ---------- */
+function g65AiTick(){const g=G.gp,R=G.scRace,t=R.t;if(!R.on||g.chk||g.net==='client')return;
+  for(const e of g.ents){if(e.me||e.rem||!gpOnTrack(e))continue;
+    if(Math.random()<.0014*(.4+e.ag)*(g.flag==='green'?1:.2)){e.tlw=(e.tlw||0)+1;if(e.tlw===3)gpRc(`${tl('SCHWARZ-WEISSE FLAGGE')} · ${esc(e.code)} – ${tl('letzte Warnung wegen Streckenbegrenzung')}`,'warn');else if(e.tlw>=4&&(e.tlw-4)%3===0)gpPen(e,5,'Streckenbegrenzung mehrfach verletzt')}
+    if(e.pit===1&&!e.pit65){e.pit65=1;if(Math.random()<.02)gpPen(e,5,'Zu schnell in der Boxengasse')}if(e.pit===0)e.pit65=0;
+    if(gpDry(e.tyre)&&gpWx()>.3&&Math.random()<(gpWx()-.25)*.03&&!(e.spinT>0)){gpSpin(e);gpRc(`${tl('DREHER')} · ${esc(e.code)} ${tl('auf Slicks im Nassen')}`,'warn')}
+    if(e.wear>.82&&!e.radW&&Math.random()<.2){e.radW=1;gpRc(`${tl('FUNK')} · ${esc(e.code)}: „${tl(pick(['Meine Reifen sind am Ende!','Die Hinterreifen sind weg, ich habe keinen Grip.','Wie lange noch auf diesen Reifen?']))}“`,'radio')}
+    if(e.wear<.2)e.radW=0;
+    if(e.pit===1&&!e.radB&&Math.random()<.25){e.radB=1;gpRc(`${tl('FUNK')} · ${esc(e.code)}: „${tl('Box, box.')}“ – ${tl('Plan')}: ${e.splan&&e.splan[e.stops+1]?tl(GP_TY[e.splan[e.stops+1]].n):tl(GP_TY[gpRec(e)].n)}`,'radio')}if(e.pit===0)e.radB=0}}
+/* ---------- Funk: Strategie, Gegner, Teamkollege ---------- */
+function g65Est(e){const g=G.gp;const left=Math.max(0,(e.plan?e.plan.length:gpNeed())-e.stops);return (e.gap||0)+left*21+(e.pen||0)}
+function g65Talk(){const g=G.gp,me=g.me,R=G.scRace,t=R.t;if(!R.on||me.out||me.fin!=null||g.chk||me.pit)return;g.tt=g.tt||{};
+  const O=gpOrder(),P=O.indexOf(me)+1,ah=O[P-2],bh=O[P],rl=g.laps-me.lapsDone,cd=(k,s)=>t-(g.tt[k]||-999)>=s,say=(k,txt,o)=>{g.tt[k]=t;gpRadio(txt,o)};
+  const busy=g.rad||(g.radq&&g.radq.length)||t-(g.talkT||-99)<9;
+  /* Gegner-Stopps (außer direkt vor/hinter dir – das macht der Renningenieur sofort) */
+  for(const e of O.slice(0,12)){if(e.me||e===ah||e===bh)continue;if(e.s65==null)e.s65=e.stops;if(e.stops>e.s65){e.s65=e.stops;if(!busy&&cd('rstop',14)){const left=(e.plan?e.plan.length:1)-e.stops;
+    say('rstop',`${e.code} (P${O.indexOf(e)+1}) ${tl('war an der Box: jetzt')} ${tl(GP_TY[e.tyre].n)}. `+(left<=0?tl('Das sieht nach dem letzten Stopp aus.'):`${tl('Wir erwarten noch')} ${left} ${tl(left===1?'Stopp':'Stopps')}.`));return}}}
+  if(busy)return;
+  if(me.lapsDone>=1&&!g.st65){g.st65=1;const top=O.slice(0,8).filter(e=>!e.me),cnt={};top.forEach(e=>cnt[e.tyre]=(cnt[e.tyre]||0)+1);const main=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    say('st',`${tl('Startreifen vorne')}: ${top.slice(0,5).map(e=>e.code+' '+e.tyre).join(', ')}. ${tl('Die meisten fahren')} ${tl(GP_TY[main].n)} – `+(main==='S'?tl('wir rechnen mit frühen Stopps.'):main==='H'?tl('die wollen lange draußen bleiben.'):tl('das deutet auf ähnliche Strategien wie unsere hin.')));return}
+  /* Gegner vor dir baut ab → Undercut oder Overcut */
+  if(ah&&!ah.pit&&ah.wear>.62&&ah.plan&&ah.stops<ah.plan.length&&Math.max(0,me.gap-ah.gap)<4.5&&rl>4&&!me.box&&cd('pred',60)){
+    say('pred',`${ah.code} ${tl('baut ab – seine Reifen haben nur noch')} ${Math.round((1-ah.wear)*100)} %. ${tl('Wir erwarten seinen Stopp in 1–2 Runden. Undercut jetzt oder Overcut?')}`,{rep:[[tl('Undercut: Box'),()=>{if(!me.box)gpBoxToggle()}],[tl('Overcut: draußen'),()=>{g.mode='push';if(me.plan&&me.plan[me.stops]!=null)me.plan[me.stops]=Math.min(g.laps-2,me.plan[me.stops]+2)}]]});return}
+  /* Teamkollege */
+  const mate=g.ents.find(e=>!e.me&&e.tid===me.tid&&e.o&&gpOnTrack(e));
+  if(mate&&ah===mate&&!mate.rem&&Math.max(0,me.gap-mate.gap)<1.3&&me.last&&mate.last&&me.last<mate.last-.15&&cd('mate',80)){
+    say('mate',`${mate.code} ${tl('ist vor dir, aber du bist')} ${f1s(mate.last-me.last)} s ${tl('pro Runde schneller. Sollen wir ihn anweisen, dich vorbeizulassen?')}`,{rep:[[tl('Ja, Teamorder'),()=>{mate.yieldT=g65t()+7;gpRc(`${tl('FUNK')} · ${esc(mate.code)}: „${tl('Verstanden, ich lasse ihn vorbei.')}“`,'radio')}],[tl('Nein, ich schaffe das'),()=>{}]]});return}
+  if(mate&&cd('mateI',150)&&me.lapsDone>=3){const mp=O.indexOf(mate)+1;say('mateI',`${tl('Info')}: ${mate.code} ${tl('liegt auf')} P${mp}, ${mate.strat?tl('Strategie')+': '+mate.strat.n:tl(GP_TY[mate.tyre].n)}.`);return}
+  /* Verlängern, wenn die Reifen noch gut sind */
+  const pl=me.plan&&me.plan[me.stops];
+  if(pl&&me.lapsDone+1>=pl-1&&me.wear<.45&&rl>6&&cd('ext',120)&&!(g.ext65||{})[me.stops]){(g.ext65=g.ext65||{})[me.stops]=1;
+    say('ext',`${tl('Deine Reifen sind noch gut')} (${Math.round((1-me.wear)*100)} %). ${tl('Sollen wir den Stint um drei Runden verlängern? Das gibt dir am Ende frischere Reifen.')}`,{rep:[[tl('Ja, verlängern'),()=>{me.plan[me.stops]=Math.min(g.laps-2,pl+3)}],[tl('Nach Plan'),()=>{}]]});return}
+  /* Strategie-Prognose */
+  if(me.lapsDone>=2&&cd('prog',75)&&rl>3){const mine=g65Est(me),others=O.filter(e=>!e.me&&!e.out).map(g65Est),est=1+others.filter(x=>x<mine).length,left=Math.max(0,(me.plan?me.plan.length:0)-me.stops);
+    const nx=left&&me.plan?me.plan[me.stops]:null;say('prog',`${tl('Strategie-Update')}: P${P}. `+(nx?`${tl('Stopp in Runde')} ${nx} ${tl('auf')} ${tl(GP_TY[gpRec(me)].n)}. `:tl('Kein Stopp mehr geplant. '))+`${tl('Nach allen Stopps rechnen wir mit')} P${est}.`+(est<P?' '+tl('Die anderen müssen noch rein!'):est>P?' '+tl('Wir müssen Zeit gutmachen.'):''));return}
+  /* Strategie eines Gegners */
+  if(cd('rstrat',95)&&me.lapsDone>=2){const cand=O.slice(Math.max(0,P-4),P+3).filter(e=>!e.me&&e.strat&&!e.rem);const e=cand[Math.floor(Math.random()*cand.length)];
+    if(e){const left=Math.max(0,e.plan.length-e.stops);say('rstrat',`${tl('Info zu')} ${e.code} (P${O.indexOf(e)+1}): ${tl('auf')} ${tl(GP_TY[e.tyre].n)}, `+(left?`${tl('muss noch')} ${left}× ${tl('an die Box')}${e.plan[e.stops]?' ('+tl('etwa Runde')+' '+e.plan[e.stops]+')':''}.`:tl('kein Stopp mehr geplant.')));return}}}
+{const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g65AiTick()}catch(e){console.error(e)}try{g65Talk()}catch(e){console.error(e)}return r}}
+/* RC-Box: Funk-Mitschnitte der Gegner anders einfärben */
+document.head.insertAdjacentHTML('beforeend',`<style>#gpRc .radio{border-left-color:#8fb4ff!important}</style>`);
+/* ---------- Online-Lobby: Rundenregler ---------- */
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl');if(!p||!SCM.gp||NET.role!=='host')return r;const s=p.querySelector('[data-gpno^="laps:"]');if(!s)return r;const box=s.closest('.seg'),v=clamp(+gpNetCfg().laps||10,3,40);
+  box.outerHTML=`<div class="g65nL"><b id="g65nLapN">${v}</b><input type="range" min="3" max="40" step="1" value="${v}" id="g65nLaps" class="g65R" style="--p:${(v-3)/37*100}%"></div>`}catch(e){console.error(e)}return r}}
+{const nh=gpNetHost;gpNetHost=function(){const r=nh.apply(this,arguments);try{GPN.cfg.laps=clamp(+gpCfg().laps||10,3,40);sclSend();sclRender()}catch(_){}return r}}
+Object.assign(EN,{'EINZELSPIELER':'SINGLE PLAYER','Gegen 21 KI-Fahrer':'Against 21 AI drivers','ONLINE':'ONLINE','Mit Freunden in einer Lobby':'With friends in a lobby','Pflichtstopp':'mandatory stop','Pflichtstopps':'mandatory stops','kein Pflichtstopp':'no mandatory stop',
+ 'WEITER: STRATEGIE-BRIEFING':'NEXT: STRATEGY BRIEFING','Eigene GP-Lobby':'Your own GP lobby','GP-LOBBY ERÖFFNEN':'OPEN GP LOBBY','Offene Grand-Prix-Lobbies':'Open Grand Prix lobbies','Gerade ist keine Grand-Prix-Lobby offen. Eröffne selbst eine!':'No Grand Prix lobby is open right now. Open one yourself!',
+ 'Du legst Strecke, Runden und Wetter fest. Freunde treten bei, freie Cockpits fahren KI-Piloten.':'You choose track, laps and weather. Friends join, free seats are driven by AI.','STRATEGIE-BRIEFING':'STRATEGY BRIEFING','STRATEGIE WÄHLEN':'CHOOSE STRATEGY','EMPFOHLEN':'RECOMMENDED','ZUR STARTAUFSTELLUNG':'TO THE GRID',
+ 'STARTAUFSTELLUNG':'STARTING GRID','FRÜHSTART!':'JUMP START!','Frühstart':'jump start','DREHER!':'SPIN!','QUER':'LAT','BREMS':'BRAKE','BESCHL':'ACCEL','Frontflügel / VL·VR':'Front wing / FL·FR','Seiten L·R':'Sides L·R','Heck / HL·HR':'Rear / RL·RR','Motor':'Engine','Reifen':'Tyres',
+ 'WARTE AUF ALLE SPIELER …':'WAITING FOR ALL PLAYERS …','FUNK':'RADIO','nach Kontakt abgedrängt, keine Strafe':'forced off after contact, no penalty','Ausweichmanöver, keine Strafe':'avoiding action, no penalty','neben der Strecke':'off track','Zu schnell in der Boxengasse':'speeding in the pit lane',
+ 'Renningenieur':'Race engineer','Wir empfehlen':'We recommend','Abweichung vom Plan: Du startest auf':'Off plan: you start on','statt':'instead of','Die Stopps bleiben wie geplant.':'Stops stay as planned.','Stopp R.':'Stop L','Kein Stopp':'No stop'});
+
+/* =====================================================================
+   65.3 – Grand Prix: echte Fahrer, strengere Rennleitung (Kollisionen,
+          Abkürzen, Blockieren), Ansichtsknopf, Online-Menü wie Einzel,
+          Wetter für alle gleich, Podium-Zeremonie
+   ===================================================================== */
+const G66={q:[]};
+/* Rennleitung: Aus / Locker / Normal / Streng */
+const G66L={off:{col:0,blk:0,cut:0,give:0},easy:{col:1,rv:32,lat:11,max:5,dsq:0,blk:0,cut:0,give:1},normal:{col:1,rv:20,lat:7,max:10,dsq:4,blk:1,cut:1,give:1},strict:{col:1,rv:12,lat:4,max:10,dsq:3,blk:1,cut:1,give:1}};
+const g66L=()=>G66L[G66.stw]||G66L.easy;
+/* ---------- Echte Fahrer (Reihenfolge = Teams in GP_T, je zwei) ---------- */
+const GP_DRV=[['L. Norris','NOR',1,.96,.6],['O. Piastri','PIA',81,.95,.55],['G. Russell','RUS',63,.95,.6],['K. Antonelli','ANT',12,.9,.7],
+  ['M. Verstappen','VER',3,1,.8],['I. Hadjar','HAD',6,.89,.65],['C. Leclerc','LEC',16,.96,.65],['L. Hamilton','HAM',44,.95,.55],
+  ['A. Albon','ALB',23,.92,.5],['C. Sainz','SAI',55,.93,.55],['L. Lawson','LAW',30,.88,.75],['A. Lindblad','LIN',41,.86,.7],
+  ['F. Alonso','ALO',14,.94,.7],['L. Stroll','STR',18,.85,.6],['E. Ocon','OCO',31,.89,.6],['O. Bearman','BEA',87,.88,.65],
+  ['N. Hülkenberg','HUL',27,.9,.5],['G. Bortoleto','BOR',5,.87,.6],['P. Gasly','GAS',10,.9,.6],['F. Colapinto','COL',43,.86,.75],
+  ['S. Pérez','PER',11,.9,.55],['V. Bottas','BOT',77,.89,.45]];
+gpNames=function(){return GP_DRV.map(d=>({n:d[0],c:d[1],sk:d[3],ag:d[4]}))};
+GP_NUM.length=0;GP_DRV.forEach(d=>GP_NUM.push(d[2]));
+/* ---------- Ansichtsknopf: „Perspektive wechseln“, nicht über „Beenden“ ---------- */
+{const eu=egoUi;egoUi=function(){const r=eu.apply(this,arguments);const b=$('egoBtn');if(b&&!b.classList.contains('hide'))b.textContent='🎥 '+tl('Perspektive wechseln')+' (V)';return r}}
+function g66Btn(){const b=$('egoBtn');if(!b||b.classList.contains('hide'))return;const t='🎥 '+tl('Perspektive wechseln')+' (V)';if(b.textContent!==t&&!/…/.test(b.textContent))b.textContent=t;
+  if(!b.dataset.g66o){b.dataset.g66o=1;new MutationObserver(()=>{const t2='🎥 '+tl('Perspektive wechseln')+' (V)';if(b.textContent!==t2&&!/…/.test(b.textContent))b.textContent=t2}).observe(b,{childList:true,characterData:true,subtree:true})}
+  const q=$('quitBtn'),r=q&&getComputedStyle(q).display!=='none'&&getComputedStyle(q).visibility!=='hidden'?q.getBoundingClientRect():null;
+  if(r&&r.width){const e=b.getBoundingClientRect();if(e.left<r.right&&e.right>r.left&&e.top<r.bottom&&e.bottom>r.top||b.dataset.g66){b.dataset.g66=1;b.style.top=r.top+'px';b.style.right=Math.max(8,innerWidth-r.left+8)+'px'}}
+  else if(b.dataset.g66){delete b.dataset.g66;b.style.top='';b.style.right=''}}
+setInterval(()=>{try{g66Btn()}catch(_){}},250);
+/* ---------- Mess-Hilfen: Querbewegung von dir und den Gegnern ---------- */
+{const core=scDriveCore;scDriveCore=function(dt){const S=G&&G.sc,d0=S?S.d||0:0;const r=core.apply(this,arguments);try{const g=G.gp,R=G.scRace;if(!g||!R||!dt)return r;
+  G66.latV=((S.d||0)-d0)/dt;for(const o of R.opp){const pd=o._pd66==null?o.d||0:o._pd66;o.latV=((o.d||0)-pd)/dt;o._pd66=o.d||0}
+  if(R.on&&!g.me.out&&!g.me.pit&&g.me.fin==null)g66Block(dt)}catch(e){console.error(e)}return r}}
+const g66Rel=e=>mod(e.o.dist-G.sc.dist+T.L/2,T.L)-T.L/2;
+/* ---------- Kollisionen: Rennleitung entscheidet nach Schuld ---------- */
+{const pp=phPair;phPair=function(a,b,dx){try{const S=G&&G.sc,g=G&&G.gp,R=G&&G.scRace;if(g&&R&&R.on&&S&&(a===S||b===S)){const o=a===S?b:a;if(o&&o.gp&&!o.gp.out){
+  const A=phBox(a,a.dist),B=phBox(b,a.dist+dx);if(phSAT(A,B))g66Contact(o,a===S?dx:-dx,a===S?(b.d||0)-(a.d||0):(a.d||0)-(b.d||0))}}}catch(e){console.error(e)}return pp.apply(this,arguments)}}
+function g66Contact(o,gx,gy){const L=g66L(),g=G.gp,me=g.me,S=G.sc,e=o.gp,t=G.scRace.t;G66.cd=G66.cd||{};if(t-(G66.cd[o.id]||-9)<3)return;G66.cd[o.id]=t;me.invT=t;
+  let fault=null,sev=0,why='';
+  if(Math.abs(gx)>Math.abs(gy)*1.6){const rear=gx>0?S:o,rv=(rear.v||0)-((rear===S?o:S).v||0),early=t<10;if(rear===S?rv>L.rv:rv>(early?45:25)){fault=rear===S?me:e;sev=rv;why='Auffahrunfall verursacht'}}
+  else{const sg=Math.sign(gy)||1,lat=x=>(x.v||0)*Math.sin(x.yaw||0)+(x.vd||0),vS=lat(S)*sg,vO=-lat(o)*sg;if(vS>L.lat&&vS>vO+3){fault=me;sev=vS*2.2;why='Kollision verursacht'}else if(vO>8&&vO>vS+4&&t>=10){fault=e;sev=vO*2.2;why='Kollision verursacht'}}
+  if(fault===me&&!L.col)fault=null;
+  if(!fault){if(t-(G66.ri||-99)>15){G66.ri=t;gpRc(`${tl('RENNLEITUNG')} · ${tl('Berührung')} ${esc(me.code)} / ${esc(e.code)} – ${tl('Rennunfall, keine Strafe')}`,'info')}return}
+  if(fault!==me){S.hitByT=t;banner(tl('KONTAKT!'),'red')}else{if(t-(G66.myF||-99)<2.5)return;G66.myF=t;banner(tl('KONTAKT – DEINE SCHULD'),'red');me.ram66=(me.ram66||[]).filter(x=>t-x<90);if(sev>=25)me.ram66.push(t)}
+  const other=fault===me?e:me;gpRc(`${tl('RENNLEITUNG')} · ${tl('Vorfall')} ${esc(fault.code)} / ${esc(other.code)} – ${tl(why)} – ${tl('wird untersucht')}`,'warn');
+  G66.q.push({e:fault,s:sev>45&&L.max>5?10:5,why,t:t+rnd(4,8),dsq:fault===me&&L.dsq&&sev>=25&&me.ram66.length>=L.dsq})}
+function g66Verdicts(){const g=G.gp,R=G.scRace;for(let i=G66.q.length-1;i>=0;i--){const v=G66.q[i];if(v.t>R.t)continue;G66.q.splice(i,1);if(v.e.out&&!v.e.me)continue;
+  if(v.dsq){gpDsq(v.e,'Absichtliche Kollisionen');continue}gpPen(v.e,v.s,v.why);
+  if(v.e.me&&(v.e.ram66||[]).length===2&&!v.w66&&!(v.w66=1))gpRadio(tl('Die Rennleitung beobachtet dich. Noch eine absichtliche Kollision und wir werden disqualifiziert!'),{urgent:1})}}
+/* ---------- Abkürzen & Überholen neben der Strecke ---------- */
+{const gr=gpRules;gpRules=function(dt){try{g66Cut(dt)}catch(e){console.error(e)}return gr.apply(this,arguments)}}
+function g66Cut(dt){const g=G.gp,S=G.sc,me=g.me,R=G.scRace,t=R.t;if(!R.on||me.out||me.pit||me.fin!=null||g.done)return;const ad=Math.abs(S.d||0),O=gpOrder(),rank=O.indexOf(me);
+  if(!G66.ex&&ad>HALF+5&&S.v>40)G66.ex={t,dist:S.dist,v:S.v,rank,kc:0,ex:t-(S.hitByT||-99)<2.5};
+  const x=G66.ex;if(x){x.kc=Math.max(x.kc,Math.abs(scKAt(mod(S.dist,T.L))));if(t-(S.hitByT||-99)<2.5)x.ex=true;
+    if(ad<HALF){G66.ex=null;if(x.ex)return;const len=S.dist-x.dist,gain=x.rank-rank;
+      if(gain>0&&g66L().give){me.give66={t:t+10,rank:x.rank};gpRadio(`${tl('Du hast neben der Strecke überholt! Gib die Position zurück, sonst gibt es eine Strafe.')}`,{urgent:1});banner(tl('POSITION ZURÜCKGEBEN!'),'warn')}
+      else if(g66L().cut&&len>45&&x.kc>.006&&S.v>=x.v*.85){gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Kurve abgekürzt, Vorteil verschafft')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Kurve abgekürzt',t:t+rnd(3,6)})}}}
+  const gv=me.give66;if(gv){if(rank>=gv.rank){me.give66=null;gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} ${tl('hat die Position zurückgegeben – keine Strafe')}`,'info')}else if(t>gv.t){me.give66=null;gpPen(me,5,'Vorteil neben der Strecke')}}}
+/* ---------- Blockieren: mehrfacher Richtungswechsel vor einem Gegner ---------- */
+function g66Block(dt){const g=G.gp,S=G.sc,me=g.me,t=G.scRace.t,lv=G66.latV||0;
+  const beh=g.ents.some(e=>!e.me&&e.o&&gpOnTrack(e)&&(()=>{const r=g66Rel(e);return r<0&&r>-50})());
+  if(!beh||S.v<70){G66.rev=[];G66.ls=0;return}
+  if(Math.abs(lv)>9){const sg=Math.sign(lv);if(G66.ls&&sg!==G66.ls){G66.rev=(G66.rev||[]).filter(x=>t-x<3.5);G66.rev.push(t)}G66.ls=sg}
+  if((G66.rev||[]).length>=2&&t-(me.blk66T||-99)>6){me.blk66T=t;G66.rev=[];me.blk66=(me.blk66||0)+1;
+    if(me.blk66===1||!g66L().blk){gpRc(`${tl('SCHWARZ-WEISSE FLAGGE')} · ${esc(me.code)} – ${tl('Blockieren: nur ein Richtungswechsel erlaubt')}`,'warn');banner(tl('SCHWARZ-WEISSE FLAGGE'),'warn')}
+    else{gpRc(`${tl('RENNLEITUNG')} · ${esc(me.code)} – ${tl('Blockieren')} – ${tl('wird untersucht')}`,'warn');G66.q.push({e:me,s:5,why:'Blockieren (mehrfacher Richtungswechsel)',t:t+rnd(3,6)})}}}
+{const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g66Verdicts()}catch(e){console.error(e)}return r}}
+{const st=gpStart;gpStart=function(){G66.stw=gpCfg().stw||'easy';G66.q=[];G66.ex=null;G66.cd={};return st.apply(this,arguments)}}
+{const ni=gpNetInit;gpNetInit=function(d){try{G66.stw=(d&&d.gp63&&d.gp63.cfg&&d.gp63.cfg.stw)||'easy'}catch(_){}G66.q=[];G66.ex=null;G66.cd={};return ni.apply(this,arguments)}}
+/* ---------- Wetter: der Host gibt es für alle vor ---------- */
+{const na=netAll;netAll=function(m){try{if(m&&m.t==='gps'&&G&&G.gp)m.wx=[+(G.wet||0).toFixed(3),G.rainOn?1:0,+(G.cov||0).toFixed(3)]}catch(_){}return na.apply(this,arguments)}}
+{const cm=clientMsg;clientMsg=function(d){try{if(d&&d.t==='gps'&&Array.isArray(d.wx)&&G&&G.gp){G66.wx=d.wx;G.wet=+d.wx[0]||0;G.rainOn=!!d.wx[1];G.cov=+d.wx[2]||0}}catch(_){}return cm.apply(this,arguments)}}
+{const ws=weatherStep;weatherStep=function(dt){const r=ws.apply(this,arguments);try{if(G&&G.gp&&G.gp.net==='client'&&G66.wx){G.wet=+G66.wx[0]||0;G.rainOn=!!G66.wx[1];G.cov=+G66.wx[2]||0}}catch(_){}return r}}
+/* ---------- Online-Lobby sieht aus wie das Einzelspieler-Menü ---------- */
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl'),fb=p&&p.querySelector('.fb.scl.gpNet');if(!fb)return r;fb.classList.add('gp65','g66Net');
+  const o=fb.querySelector('.gpnOpts');if(o&&!o.dataset.g66){o.dataset.g66=1;o.classList.add('g65Grid');o.classList.remove('setGrid');
+    [...o.children].forEach(c=>{c.classList.add('g65C');const s=c.querySelector('.seg');if(s)s.classList.add('g65seg')});
+    const sel=o.querySelector('#gpnTrack');if(sel){const box=sel.closest('.g65C');box.classList.add('g65Laps');box.innerHTML=`<h4>${tl('STRECKE')}</h4><div class="g65Trk">${TRACKS.map((t,i)=>`<button class="g65T ${i===SCM.track?'on':''}" data-g66t="${i}"><img alt="" src="${g65TrkPrev(i)}"><b>${esc(t.name)}</b><span>${String(t.km||'').replace('.',',')} km</span></button>`).join('')}</div>`}
+    const lp=o.querySelector('.g65nL');if(lp){const c=lp.closest('.g65C');if(c)c.classList.add('g65Laps')}}}catch(e){console.error(e)}return r}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g66t]');if(!q||NET.role!=='host')return;e.preventDefault();e.stopPropagation();SCM.track=+q.dataset.g66t;EVE.track=SCM.track;sclSend();sclRender()},true);
+/* Beim Wechsel auf „Einzelspieler“ die Online-Liste wirklich schließen */
+{const gr=gpRender;gpRender=function(){try{if(gpCfg().mode!=='online'){if(LOB.unsub){try{LOB.unsub()}catch(_){}LOB.unsub=null}document.querySelectorAll('#lGp .lobList,#lGp .g65On').forEach(x=>x.remove())}}catch(_){}return gr.apply(this,arguments)}}
+/* ---------- Podium-Zeremonie ---------- */
+{const rs=gpResults;gpResults=function(){const g=G&&G.gp;const fresh=g&&!g.resShown;const r=rs.apply(this,arguments);try{if(fresh)g66Podium()}catch(e){console.error(e)}return r}}
+function g66Top3(){const el=$('gpRes');if(!el)return [];const rows=[...el.querySelectorAll('.gpTr.ok')].slice(0,3),g=G.gp;
+  return rows.map(r=>{const nm=(r.querySelector('b')||{}).textContent||'';const e=g.ents.find(x=>nm.trim().startsWith(x.name))||null;return e}).filter(Boolean)}
+function g66Podium(){const top=g66Top3();if(top.length<3)return;const res=$('gpRes');res.classList.add('g66Wait');
+  const fig=(e,i)=>{const tm=GP_T[e.tid];return `<div class="g66P g66P${i+1}" style="--tc:${tm.c};--t2:${tm.c2}">
+    <div class="g66Fig"><svg viewBox="0 0 60 110"><g class="g66Arm"><path d="M44 40 L56 14" stroke="var(--tc)" stroke-width="8" stroke-linecap="round"/>${i===0?'<path d="M50 2 h12 v10 a6 6 0 0 1 -12 0z" fill="#ffd34d"/><rect x="53" y="12" width="6" height="6" fill="#ffd34d"/>':'<rect x="51" y="0" width="9" height="14" rx="3" fill="#ffd34d"/>'}</g>
+      <path d="M16 40 L6 62" stroke="var(--tc)" stroke-width="8" stroke-linecap="round"/><rect x="14" y="34" width="32" height="40" rx="10" fill="var(--tc)" stroke="var(--t2)" stroke-width="2"/>
+      <rect x="18" y="72" width="10" height="34" rx="4" fill="var(--tc)"/><rect x="32" y="72" width="10" height="34" rx="4" fill="var(--tc)"/><circle cx="30" cy="22" r="11" fill="#f0d2b4"/><path d="M19 20 a11 11 0 0 1 22 0z" fill="var(--t2)"/></svg></div>
+    <div class="g66Blk"><b>${i+1}</b></div><div class="g66N"><b>${esc(e.name)}${e.me?' ('+tl('Du')+')':''}</b><span>${esc(tm.n)}</span></div></div>`};
+  const o=document.createElement('div');o.id='g66Pod';o.innerHTML=`<canvas></canvas><div class="g66L g66L1"></div><div class="g66L g66L2"></div>
+    <div class="g66H"><small>GRAND PRIX · ${esc(T.name)}</small><b>${tl('SIEGEREHRUNG')}</b></div>
+    <div class="g66Stage">${fig(top[1],1)}${fig(top[0],0)}${fig(top[2],2)}</div>
+    <button class="g65Go g66Skip">${tl('ZUM ERGEBNIS')} ▸</button>`;document.body.appendChild(o);
+  const done=()=>{if(!o.isConnected)return;o.classList.add('out');setTimeout(()=>o.remove(),600);res.classList.remove('g66Wait');cancelAnimationFrame(G66.raf)};
+  o.querySelector('.g66Skip').onclick=e=>{e.stopPropagation();done()};setTimeout(done,16000);
+  [[523,.18],[659,.18],[784,.18],[1047,.5]].reduce((d,[f,l])=>{setTimeout(()=>{try{beep(f,l,'triangle',.05)}catch(_){}},d);return d+l*800},2400);
+  /* Champagner & Konfetti */
+  const cv=o.querySelector('canvas'),c=cv.getContext('2d'),P=[],cols=top.flatMap(e=>[GP_T[e.tid].c,GP_T[e.tid].c2]).concat(['#ffd34d','#fff']);let t0=performance.now();
+  const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();
+  const step=now=>{const t=(now-t0)/1000;c.clearRect(0,0,cv.width,cv.height);
+    if(t>1.2&&P.length<420)for(let i=0;i<4;i++)P.push({x:Math.random()*cv.width,y:-10,vx:(Math.random()-.5)*40,vy:60+Math.random()*90,r:Math.random()*6,a:Math.random()*6,col:cols[Math.floor(Math.random()*cols.length)],k:0});
+    if(t>5.2&&t<10){const stg=o.querySelectorAll('.g66Fig');stg.forEach((f,i)=>{const b=f.getBoundingClientRect();const x=b.left+b.width*.93,y=b.top+b.height*.05,dir=i===1?(Math.sin(t*3)*.6):(i===0?.5:-.5);
+      for(let k=0;k<5;k++)P.push({x,y,vx:(dir*180+(Math.random()-.5)*120),vy:-260-Math.random()*200,r:2+Math.random()*2,col:'rgba(255,240,190,.9)',k:1})})}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx/60;p.y+=p.vy/60;if(p.k){p.vy+=9;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
+      else{p.a+=.08;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.col;c.fillRect(-p.r,-p.r/2.5,p.r*2,p.r/1.2);c.restore()}if(p.y>cv.height+20)P.splice(i,1)}
+    G66.raf=requestAnimationFrame(step)};G66.raf=requestAnimationFrame(step)}
+Object.assign(EN,{'Perspektive wechseln':'Change view','KONTAKT – DEINE SCHULD':'CONTACT – YOUR FAULT','Auffahrunfall verursacht':'caused a rear-end collision','Kollision verursacht':'caused a collision','Rennunfall, keine Strafe':'racing incident, no penalty',
+ 'Absichtliche Kollisionen':'deliberate collisions','Die Rennleitung beobachtet dich. Noch eine absichtliche Kollision und wir werden disqualifiziert!':'The stewards are watching you. One more deliberate collision and we are disqualified!',
+ 'Du hast neben der Strecke überholt! Gib die Position zurück, sonst gibt es eine Strafe.':'You overtook off track! Give the position back or you get a penalty.','POSITION ZURÜCKGEBEN!':'GIVE THE POSITION BACK!',
+ 'Kurve abgekürzt, Vorteil verschafft':'corner cut, advantage gained','Kurve abgekürzt':'corner cut','hat die Position zurückgegeben – keine Strafe':'gave the position back – no penalty','Vorteil neben der Strecke':'advantage off track',
+ 'Blockieren: nur ein Richtungswechsel erlaubt':'Blocking: only one change of direction allowed','Blockieren':'Blocking','Blockieren (mehrfacher Richtungswechsel)':'blocking (multiple changes of direction)',
+ 'SIEGEREHRUNG':'PODIUM CEREMONY','ZUM ERGEBNIS':'TO THE RESULTS','Du':'You'});
+
+/* =====================================================================
+   65.5 – Grand Prix: kein Regen direkt zum Start, Wetter-Radar per Funk,
+          Fahrer-Funk, mehr Antworten, Funkmenü (T)
+   ===================================================================== */
+const G67={};
+const g67T=()=>G.scRace?G.scRace.t:0;
+const g67Lap=()=>{const me=G.gp.me;return Math.max(40,me.last||me.best||90)};
+const g67Min=s=>s<75?tl('etwa')+' '+Math.max(10,Math.round(s/10)*10)+' s':tl('etwa')+' '+(s/60).toFixed(1).replace('.',',').replace(',0','')+' '+tl('Minuten');
+const g67Laps=s=>{const n=s/g67Lap();return n<1?tl('noch in dieser Runde'):n<1.6?tl('in etwa einer Runde'):tl('in etwa')+' '+Math.round(n)+' '+tl('Runden')};
+/* ---------- Kein Regen direkt zum Start ---------- */
+function g67WxStart(){if(!G||!G.gp||G.wxMode==='rain')return;try{if(!G.wxC)wxInit();G.cells=[];
+  if(G.wxMode==='mixed'){G.cells.push(cellArr(rnd(200,330),rnd(.8,1.1),rnd(.75,1)));if(Math.random()<.5)G.cells.push(cellArr(rnd(480,640),rnd(.55,.9),rnd(.6,.9)))}
+  else if(Math.random()<.5)G.cells.push(cellMiss());G.wet=0;G.rainOn=false;G.cov=0;G.wxSp=rnd(150,220)}catch(e){console.error(e)}}
+{const st=gpStart;gpStart=function(){const r=st.apply(this,arguments);g67WxStart();G67.st={};return r}}
+{const ni=gpNetInit;gpNetInit=function(){const r=ni.apply(this,arguments);if(G&&G.gp&&G.gp.net!=='client')g67WxStart();G67.st={};return r}}
+{const ws=weatherStep;weatherStep=function(dt){const r=ws.apply(this,arguments);try{const g=G&&G.gp,R=G&&G.scRace;
+  if(g&&G.wxMode!=='rain'&&g.net!=='client'&&(!R||!R.on||R.t<100||g.me.lapsDone<1)){G.wet=0;G.rainOn=false}}catch(_){}return r}}
+/* ---------- Radar-Vorhersage ---------- */
+function g67Fc(){if(G.gp&&G.gp.net==='client')return G67.wf||null;try{if(!G.wxPts||!G.cells)return null;let rainIn=-1,stopIn=-1,pk=0;
+  if(!G.rainOn){for(let t=10;t<=420;t+=10){const c=wxCov(t);if(c>.22){rainIn=t;break}}if(rainIn>=0)for(let t=rainIn;t<=rainIn+150;t+=15)pk=Math.max(pk,wxCov(t))}
+  else{for(let t=10;t<=420;t+=10){if(wxCov(t)<.15){stopIn=t;break}}pk=G.cov||0}
+  const R=G.scRace,g=G.gp;if(R&&R.on&&R.t<100&&g.me.lapsDone<1&&rainIn>=0)rainIn=Math.max(rainIn,100-R.t);return {rainIn,stopIn,pk}}catch(_){return null}}
+{const na=netAll;netAll=function(m){try{if(m&&m.t==='gps'&&G&&G.gp){const f=g67Fc();if(f)m.wf=[f.rainIn,f.stopIn,+f.pk.toFixed(2)]}}catch(_){}return na.apply(this,arguments)}}
+{const cm=clientMsg;clientMsg=function(d){try{if(d&&d.t==='gps'&&Array.isArray(d.wf))G67.wf={rainIn:+d.wf[0],stopIn:+d.wf[1],pk:+d.wf[2]}}catch(_){}return cm.apply(this,arguments)}}
+const g67Int=pk=>pk>.68?tl('stark'):pk>.42?tl('mittel'):tl('leicht');
+function g67Wx(){const g=G.gp,me=g.me,R=G.scRace,t=R.t,st=G67.st=G67.st||{};if(me.out||me.fin!=null)return;const f=g67Fc();if(!f)return;
+  const busy=g.rad&&g.rad.rep&&!g.rad.ans;
+  if(!G.rainOn){st.stop=0;
+    if(f.rainIn<0){if(st.rain&&t-(st.rainT||0)>40){st.rain=0;gpRadio(tl('Update vom Radar: Die Regenfront zieht an uns vorbei. Wir bleiben auf Slicks.'))}return}
+    const typ=f.pk>.66?'W':'I',tyN=tl(GP_TY[typ].n);
+    if((st.rain||0)<1&&f.rainIn<=330&&!busy){st.rain=1;st.rainT=t;
+      gpRadio(`${tl('Wetter-Info')}: ${tl('Das Radar zeigt Regen')} ${tl('in')} ${g67Min(f.rainIn)} – ${g67Laps(f.rainIn)}. ${tl('Intensität')}: ${g67Int(f.pk)}. ${tl('Wir bereiten')} ${tyN} ${tl('vor.')}`,
+        {rep:[[tl('Reifen bereithalten'),()=>{me.wxPrep=typ},tl('Verstanden. Haltet die')+' '+tyN+' '+tl('bereit.')],[tl('Wie sicher ist das?'),()=>{setTimeout(()=>gpRadio(`${tl('Ziemlich sicher. Die Front kommt mit dem Wind direkt auf uns zu, Kurve')} ${1+Math.floor(Math.random()*5)} ${tl('wird zuerst nass.')}`),1500)},tl('Wie sicher ist das?')],[tl('Ich bleibe auf Slicks'),()=>{me.wxPrep=null},tl('Ich bleibe so lange wie möglich auf Slicks.')]]});return}
+    if((st.rain||0)<2&&f.rainIn<=130&&!busy){st.rain=2;
+      gpRadio(`${tl('Regen in')} ${g67Min(f.rainIn)}, ${g67Laps(f.rainIn)}. ${tl('Sollen wir dich reinholen, sobald es richtig nass wird?')}`,
+        {rep:[[tl('Ja, Box wenn nass'),()=>{me.wxAuto=typ},tl('Ja, holt mich rein, sobald es nass wird.')],[tl('Ich entscheide selbst'),()=>{me.wxAuto=null},tl('Ich sage Bescheid, wann ich komme.')],[tl('Gleich Regenreifen'),()=>{me.wxAuto='W'},tl('Wenn wir kommen, dann gleich auf Regenreifen.')]],urgent:1});return}
+    if((st.rain||0)<3&&f.rainIn<=40){st.rain=3;gpRadio(`${tl('Achtung, erste Tropfen in')} ${g67Min(f.rainIn)}. ${tl('Vorsicht beim Bremsen, die Strecke wird schnell rutschig.')}`,{urgent:1});return}}
+  else{if((st.rain||0)<4){st.rain=4;g67Drv(pick([tl('Es fängt an zu regnen!'),tl('Regen in Kurve 1, es wird rutschig.'),tl('Die Strecke wird nass, ich spüre es schon.')]),600)}
+    if(f.stopIn>0&&f.stopIn<=180&&(st.stop||0)<1&&!busy){st.stop=1;const dryIn=f.stopIn+g67Lap()*1.2;
+      gpRadio(`${tl('Gute Nachrichten: Der Regen hört in')} ${g67Min(f.stopIn)} ${tl('auf. Die Ideallinie trocknet dann')} ${g67Laps(dryIn)} ${tl('ab. Rechtzeitig zurück auf Slicks?')}`,
+        {rep:[[tl('Ja, Slicks sobald trocken'),()=>{me.wxDry=true},tl('Ja, sagt mir, wann Slicks schneller sind.')],[tl('Auf Inters bleiben'),()=>{me.wxDry=false},tl('Ich bleibe erstmal auf Inters.')]]});return}}
+  /* automatische Stopps nach Absprache */
+  if(!me.pit&&!me.box&&g.laps-me.lapsDone>1){
+    if(me.wxAuto&&gpDry(me.tyre)&&gpWx()>.3){const ty=me.wxAuto==='W'||gpWx()>.68?'W':'I';me.next=ty;gpBoxToggle();me.next=ty;me.wxAuto=null;gpRadio(`${tl('Box, box! Es ist nass genug.')} ${tl(GP_TY[ty].n)} ${tl('sind bereit.')}`,{urgent:1})}
+    else if(me.wxDry&&!gpDry(me.tyre)&&gpWx()<.24){const ty=gpRec(me);me.next=gpDry(ty)?ty:'M';gpBoxToggle();me.next=gpDry(ty)?ty:'M';me.wxDry=false;gpRadio(`${tl('Box, box! Slicks sind jetzt schneller.')} ${tl(GP_TY[me.next].n)} ${tl('sind bereit.')}`,{urgent:1})}}}
+/* ---------- Funk-Anzeige: Ingenieur, Fahrer, Mitschnitte, bis zu drei Antworten ---------- */
+{const gr=gpRadio;gpRadio=function(txt,o){o=o||{};const r=gr.call(this,txt,o);try{const g=G&&G.gp,q=g&&g.radq;if(q){const m=o.urgent?q[0]:q[q.length-1];if(m&&m.txt===txt){if(o.who)m.who=o.who;if(o.who&&!o.rep)m.dur=Math.max(4200,2200+txt.length*50)}}}catch(_){}return r}}
+function g67Drv(txt,delay){setTimeout(()=>{if(G&&G.gp)gpRadio(txt,{who:'me'})},delay||0)}
+function g67Rival(e,txt){if(G&&G.gp)gpRadio(txt,{who:e})}
+gpRadioHud=function(g,now){const ra=gpEl('gpRadio');ra.classList.add('gr63');let m=g.rad;if(m&&now-m.at>m.dur){g.rad=null;m=null}
+  if(!m&&g.radq&&g.radq.length){m=g.rad=g.radq.shift();m.at=now;try{beep(1180,.05,'sine',.035);setTimeout(()=>{try{beep(1480,.05,'sine',.03)}catch(_){}},90)}catch(_){}}
+  ra.classList.toggle('hide',!m);if(!m)return;const me=g.me,tm=GP_T[me.tid]||GP_T[0],w=m.who,rv=w&&w!=='me'?w:null,tc=rv?GP_T[rv.tid]:tm;ra.style.setProperty('--tc',tc.c);
+  ra.classList.toggle('g67Drv',w==='me');ra.classList.toggle('g67Riv',!!rv);
+  const k=m.id+'|'+(m.ans||'');if(ra.dataset.k===k)return;ra.dataset.k=k;
+  const hd=w==='me'?`<b>${tl('FAHRER-FUNK')}</b><span>${esc(me.name)} · ${esc(tm.n)}</span>`:rv?`<b>${tl('FUNK-MITSCHNITT')}</b><span>${esc(rv.name)} · ${esc(tc.n)}</span>`:`<b>${tl('TEAM RADIO')}</b><span>${esc(tm.n)} · ${tl('Renningenieur')}</span>`;
+  ra.innerHTML=`<div class="grH"><i class="grW"><s></s><s></s><s></s><s></s><s></s></i>${hd}</div><div class="grT">${w?'„'+esc(m.txt)+'“':esc(m.txt)}</div>`+
+    (m.ans?`<div class="grA"><b>${esc(me.code)}:</b> „${esc(m.ans)}“</div>`:m.rep?`<div class="grR">${m.rep.map((r,i)=>`<button data-grr="${i}"><kbd>${['J','N','K'][i]||i+1}</kbd>${esc(r[0])}</button>`).join('')}</div>`:'')+
+    `<i class="grP" style="animation-duration:${m.ans?2500:Math.max(500,m.dur-(now-m.at))}ms"></i>`};
+gpAnswer=function(i){const g=G&&G.gp,m=g&&g.rad;if(!m||!m.rep||m.ans||!m.rep[i])return;m.ans=m.rep[i][2]||m.rep[i][0];try{m.rep[i][1]&&m.rep[i][1]()}catch(e){console.error(e)}m.dur=performance.now()-m.at+2600;
+  try{gpRadioHud(g,performance.now())}catch(_){}};
+addEventListener('keydown',e=>{const g=G&&G.gp;if(!g||!g.rad||!g.rad.rep||g.rad.ans||G67.menu)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.key||'').toLowerCase()==='k'&&g.rad.rep[2]){e.preventDefault();e.stopImmediatePropagation();gpAnswer(2)}},true);
+/* ---------- Ereignisse: Fahrer meldet sich, Ingenieur antwortet ---------- */
+function g67Events(){const g=G.gp,me=g.me,S=G.sc,R=G.scRace,t=R.t,E=G67.ev=G67.ev||{};if(!R.on)return;
+  if(me.fin!=null){if(!E.fin){E.fin=1;const O=gpOrder(),P=O.indexOf(me)+1;
+      if(P===1){gpRadio(tl('JAAA! Du hast gewonnen! Was für ein Rennen! Sieg!'),{urgent:1});g67Drv(tl('Jaaaa! Danke Leute, unglaubliche Arbeit! Wir haben es geschafft!'),2500)}
+      else if(P<=3){gpRadio(`P${P}! ${tl('Podium! Großartige Arbeit, wirklich stark gefahren.')}`,{urgent:1});g67Drv(tl('Danke Jungs! Podium – das haben wir uns verdient!'),2500)}
+      else if(P<=10){gpRadio(`${tl('Das ist')} P${P}, ${tl('wir holen Punkte. Gut gemacht.')}`,{urgent:1});g67Drv(tl('Okay, Punkte sind Punkte. Danke an alle.'),2500)}
+      else{gpRadio(`P${P}. ${tl('Schwieriger Tag. Wir schauen uns das gemeinsam an.')}`,{urgent:1});g67Drv(tl('Sorry Leute. Da war heute nicht mehr drin.'),2500)}}return}
+  if(me.out)return;
+  if(me.lapsDone===1&&!E.l1){E.l1=1;const P=gpOrder().indexOf(me)+1;gpRadio(`${tl('Gute erste Runde, du bist auf')} P${P}. ${tl('Reifen sind auf Temperatur, jetzt in den Rhythmus finden.')}`)}
+  if(g.laps-me.lapsDone===1&&!E.last){E.last=1;gpRadio(tl('Letzte Runde! Bring es nach Hause, keine Risiken mehr.'),{urgent:1})}
+  if(g.fl&&g.fl.e===me&&E.fl!==g.fl.t&&me.lapsDone>2){E.fl=g.fl.t;gpRadio(`${tl('Schnellste Runde! Lila Sektoren.')} ${gpFmt(g.fl.t)}.`)}
+  if(S.hitByT&&S.hitByT!==E.hit&&t-S.hitByT<1){E.hit=S.hitByT;g67Drv(pick([tl('Er hat mich einfach abgeschossen!'),tl('Hast du das gesehen?! Der ist mir reingefahren!'),tl('Was macht der denn?! Ich wurde von der Strecke gedrückt!')]));setTimeout(()=>gpRadio(tl('Haben wir gesehen, die Rennleitung untersucht das.')),2600)}
+  if(me.spinT65&&me.spinT65!==E.spin){E.spin=me.spinT65;g67Drv(pick([tl('Mist, ich habe mich gedreht!'),tl('Kein Grip, ich bin rumgegangen!')]));setTimeout(()=>gpRadio(tl('Kein Problem, ruhig bleiben. Auto ist okay, weiter geht es.')),2600)}
+  if(me.penTot>(E.pen||0)){E.pen=me.penTot;g67Drv(pick([tl('Was? Dafür eine Strafe?!'),tl('Das ist doch lächerlich!'),tl('Ernsthaft? Das war nie im Leben eine Strafe.')]),3200)}
+  if(me.wear>.74&&E.wear!==me.stops&&!me.box&&!me.pit){E.wear=me.stops;g67Drv(tl('Die Reifen sind fast am Ende, ich habe hinten keinen Grip mehr.'));
+    setTimeout(()=>{if(!G.gp)return;const rl=g.laps-me.lapsDone;gpRadio(rl<=2?tl('Nur noch wenige Runden – halte durch, schone die Hinterreifen.'):tl('Verstanden. Sollen wir dich diese Runde reinholen?'),rl<=2?{}:{rep:[[tl('Ja, Box'),()=>{if(!me.box)gpBoxToggle()},tl('Ja, Box diese Runde.')],[tl('Noch eine Runde'),()=>{},tl('Eine Runde geht noch.')],[tl('Bis zum Plan'),()=>{},tl('Ich halte bis zum Plan durch.')]]})},2600)}
+  const P=gpOrder().indexOf(me)+1;if(E.pos&&P<E.pos&&t-(E.posT||0)>25&&Math.random()<.5){E.posT=t;g67Drv(pick([tl('Ja! Vorbei!'),tl('Den hab ich!'),tl('Das war sauber, eins weiter!')]));if(Math.random()<.6)setTimeout(()=>gpRadio(`${tl('Schöner Move! Du bist jetzt')} P${P}.`),2200)}E.pos=P;
+  /* Funk-Mitschnitte der Gegner in der Nähe */
+  if(t-(E.riv||0)>70&&!g.rad&&!(g.radq&&g.radq.length)){const near=gpOrder().filter(e=>!e.me&&e.o&&gpOnTrack(e)&&Math.abs(mod(e.o.dist-S.dist+T.L/2,T.L)-T.L/2)<600);const e=near[Math.floor(Math.random()*near.length)];
+    if(e){E.riv=t;g67Rival(e,e.wear>.6?pick([tl('Meine Reifen sind komplett weg!'),tl('Wie viele Runden noch auf diesen Reifen?')]):G.rainOn?pick([tl('Es ist zu nass für Slicks!'),tl('Ich sehe nichts, die Gischt ist brutal.')]):pick([tl('Der Wagen untersteuert in den langsamen Kurven.'),tl('Wie ist der Abstand nach hinten?'),tl('Ich bin schneller, lasst mich pushen!'),tl('Die Bremsen werden heiß.')]))}}}
+{const gs=gpStrat;gpStrat=function(){const r=gs.apply(this,arguments);try{g67Wx()}catch(e){console.error(e)}try{g67Events()}catch(e){console.error(e)}return r}}
+{const st=gpStart;gpStart=function(){G67.ev={};G67.menu=0;return st.apply(this,arguments)}}
+{const ni=gpNetInit;gpNetInit=function(){G67.ev={};G67.menu=0;G67.wf=null;return ni.apply(this,arguments)}}
+/* ---------- Funkmenü (T): selbst beim Ingenieur nachfragen ---------- */
+const G67Q=[
+ ['Abstände?',()=>{const O=gpOrder(),me=G.gp.me,P=O.indexOf(me),a=O[P-1],b=O[P+1],gp=(x,y)=>f1s(Math.max(0,(x.gap||0)-(y.gap||0)));
+   return `P${P+1}. `+(a?`${tl('Vor dir')} ${a.code}, +${gp(me,a)} s. `:tl('Du führst! ')) + (b?`${tl('Hinter dir')} ${b.code}, ${gp(b,me)} s.`:'')}],
+ ['Reifen?',()=>{const me=G.gp.me,left=Math.max(0,1-me.wear),laps=Math.max(0,Math.round(left/Math.max(.01,1/Math.max(2,Math.max(G.gp.laps,20)*GP_TY[me.tyre].life))*.8));
+   return `${tl(GP_TY[me.tyre].n)} ${tl('bei')} ${Math.round(left*100)} %. ${laps>0?tl('Die halten noch etwa')+' '+laps+' '+tl('Runden.'):tl('Die sind am Ende – komm rein!')}`}],
+ ['Wetter?',()=>{const f=g67Fc();if(!f)return tl('Keine Daten vom Radar.');if(G.rainOn)return f.stopIn>0?`${tl('Der Regen hört in')} ${g67Min(f.stopIn)} ${tl('auf.')}`:tl('Der Regen hält vorerst an.');
+   return f.rainIn>=0?`${tl('Regen in')} ${g67Min(f.rainIn)}, ${g67Laps(f.rainIn)}. ${tl('Intensität')}: ${g67Int(f.pk)}.`:tl('Kein Regen in Sicht, trocken bis zum Ende.')}],
+ ['Box diese Runde!',()=>{const me=G.gp.me;if(me.pit)return tl('Du bist schon in der Box.');if(!me.box)gpBoxToggle();return null}],
+ ['Plan B?',()=>{const me=G.gp.me,g=G.gp,left=(me.plan||[]).length-me.stops,rl=g.laps-me.lapsDone;
+   if(left>1){const nx=me.plan[me.stops+1];return [`${tl('Plan B: ein Stopp weniger. Wir lassen den Stopp in Runde')} ${me.plan[me.stops]} ${tl('weg und fahren bis Runde')} ${nx}. ${tl('Riskant für die Reifen. Machen?')}`,()=>{me.plan.splice(me.stops,1)}]}
+   if(rl>8){const at=me.lapsDone+Math.max(2,Math.round(rl*.45));return [`${tl('Plan B: ein zusätzlicher Stopp in Runde')} ${at} ${tl('auf frischen Soft. Kostet etwa 21 s, dafür am Ende deutlich schneller. Machen?')}`,()=>{me.plan=(me.plan||[]).slice(0,me.stops).concat([at]).concat((me.plan||[]).slice(me.stops)).sort((a,b)=>a-b)}]}
+   return tl('Kein Plan B mehr – wir fahren das so zu Ende.')}],
+ ['Push / Reifen schonen',()=>{const g=G.gp;g.mode=g.mode==='push'?'save':'push';return g.mode==='push'?tl('Push-Modus aktiv. Gib alles, aber achte auf die Reifen.'):tl('Verstanden, Reifen schonen. Lift and Coast vor den Bremszonen.')}]];
+const G67D=['Wie sind die Abstände?','Wie geht es den Reifen?','Was sagt das Radar?','Box, box, ich komme rein!','Was ist unser Plan B?','Ich will pushen – oder schonen wir?'];
+function g67Menu(on){const g=G&&G.gp;if(!g)return;G67.menu=on==null?!G67.menu:on;let el=$('g67M');
+  if(!G67.menu){if(el)el.remove();return}if(g.me.out||g.me.fin!=null){G67.menu=0;return}
+  if(!el){el=document.createElement('div');el.id='g67M';document.body.appendChild(el)}
+  el.innerHTML=`<div class="g67H"><i class="grW"><s></s><s></s><s></s></i><b>${tl('FUNK AN DEN INGENIEUR')}</b><kbd>T</kbd></div>`+G67Q.map((q,i)=>`<button data-g67q="${i}"><kbd>${i+1}</kbd>${tl(q[0])}</button>`).join('')}
+function g67Ask(i){const q=G67Q[i],g=G&&G.gp;if(!q||!g)return;g67Menu(false);g67Drv(tl(G67D[i]));
+  setTimeout(()=>{if(!G.gp)return;const a=q[1]();if(a==null)return;if(Array.isArray(a))gpRadio(a[0],{rep:[[tl('Ja, machen'),a[1],tl('Ja, machen wir.')],[tl('Nein'),()=>{},tl('Nein, wir bleiben beim Plan.')]]});else gpRadio(a)},1700)}
+addEventListener('keydown',e=>{const g=G&&G.gp;if(!g||G.ended)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=(e.key||'').toLowerCase();
+  if(k==='t'){e.preventDefault();g67Menu();return}
+  if(G67.menu){if(/^[1-6]$/.test(k)){e.preventDefault();e.stopImmediatePropagation();g67Ask(+k-1)}else if(k==='escape'){e.preventDefault();e.stopImmediatePropagation();g67Menu(false)}}},true);
+{const pk=gpPick;gpPick=function(t){if(G67.menu){const i='SMHIW'.indexOf(t);if(i>=0){g67Ask(i);return}}return pk.apply(this,arguments)}}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g67q],#g67B');if(!q)return;e.preventDefault();e.stopPropagation();if(q.id==='g67B')g67Menu();else g67Ask(+q.dataset.g67q)},true);
+setInterval(()=>{const on=!!(G&&G.gp&&!G.ended&&G.scRace&&G.scRace.on&&!G.gp.me.out&&G.gp.me.fin==null);let b=$('g67B');
+  if(!on){if(b)b.remove();if(G67.menu)g67Menu(false);return}if(!b){b=document.createElement('button');b.id='g67B';b.innerHTML=`📻 ${tl('Funk')} <kbd>T</kbd>`;document.body.appendChild(b)}},500);
+{const tm=toMenu;toMenu=function(){['g67M','g67B'].forEach(id=>{const e=$(id);if(e)e.remove()});G67.menu=0;return tm.apply(this,arguments)}}
+Object.assign(EN,{'etwa':'about','Minuten':'minutes','noch in dieser Runde':'within this lap','in etwa einer Runde':'in about one lap','in etwa':'in about','Runden':'laps','stark':'heavy','mittel':'moderate','leicht':'light',
+ 'Wetter-Info':'Weather info','Das Radar zeigt Regen':'The radar shows rain','in':'in','Intensität':'Intensity','Wir bereiten':'We are preparing','vor.':'.','Reifen bereithalten':'Keep tyres ready','Wie sicher ist das?':'How sure is that?','Ich bleibe auf Slicks':'I stay on slicks',
+ 'Regen in':'Rain in','Sollen wir dich reinholen, sobald es richtig nass wird?':'Shall we box you as soon as it gets properly wet?','Ja, Box wenn nass':'Yes, box when wet','Ich entscheide selbst':'I decide myself','Gleich Regenreifen':'Straight to wets',
+ 'FAHRER-FUNK':'DRIVER RADIO','FUNK-MITSCHNITT':'RADIO INTERCEPT','FUNK AN DEN INGENIEUR':'RADIO TO ENGINEER','Funk':'Radio','Abstände?':'Gaps?','Reifen?':'Tyres?','Wetter?':'Weather?','Box diese Runde!':'Box this lap!','Plan B?':'Plan B?','Push / Reifen schonen':'Push / save tyres',
+ 'Ja, machen':'Yes, do it','Nein':'No','Box, box! Es ist nass genug.':'Box, box! It is wet enough.','sind bereit.':'are ready.','Box, box! Slicks sind jetzt schneller.':'Box, box! Slicks are faster now.',
+ 'Letzte Runde! Bring es nach Hause, keine Risiken mehr.':'Last lap! Bring it home, no more risks.','Schnellste Runde! Lila Sektoren.':'Fastest lap! Purple sectors.'});
+
+/* =====================================================================
+   65.6/65.9 – Grand Prix: Funkmenü leuchtet bei der Auswahl auf,
+          Rennleitung einstellbar (Vorlesen in 65.9 entfernt)
+   ===================================================================== */
+const G68={id:0,ans:''};
+{const c=gpCfg();if(!c.stw)c.stw='easy';delete c.tts;delete c.voice}
+try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}
+/* ---------- Funkmenü: gewählte Zeile leuchtet auf ---------- */
+{const ask=g67Ask;g67Ask=function(i){const el=$('g67M'),b=el&&el.querySelector(`[data-g67q="${i}"]`);if(!b||G68.lock)return ask.apply(this,arguments);
+  G68.lock=1;el.classList.add('g68Pick');b.classList.add('g68On');try{beep(1320,.05,'sine',.03)}catch(_){}
+  setTimeout(()=>{G68.lock=0;ask.call(this,i)},650)}}
+/* ---------- Online: Rennleitung & Vorlesen auch in der Lobby ---------- */
+{const nh=gpNetHost;gpNetHost=function(){const r=nh.apply(this,arguments);try{GPN.cfg.stw=gpCfg().stw||'easy';sclSend();sclRender()}catch(_){}return r}}
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl'),fb=p&&p.querySelector('.fb.scl.gpNet');if(!fb)return r;
+  if(NET.role==='host'){const o=fb.querySelector('.gpnOpts');if(o&&!o.querySelector('[data-gpno^="stw:"]')){const c=gpNetCfg(),v=c.stw||'easy';
+    o.insertAdjacentHTML('beforeend',`<div class="g65C"><h4>${tl('RENNLEITUNG (STRAFEN)')}</h4><div class="seg g65seg">${[['off','Aus'],['easy','Locker'],['normal','Normal'],['strict','Streng']].map(x=>`<span data-gpno="stw:${x[0]}" class="${v===x[0]?'on':''}">${tl(x[1])}</span>`).join('')}</div></div>`)}}
+  else{const i=fb.querySelector('.sclInfo'),c=SCM.view&&SCM.view.gp;if(i&&c&&!i.querySelector('.g68Stw'))i.insertAdjacentHTML('beforeend',`<div class="g68Stw"><span>${tl('Rennleitung')}</span><b>${tl({off:'Aus',easy:'Locker',normal:'Normal',strict:'Streng'}[c.stw||'easy'])}</b></div>`)}
+  }catch(e){console.error(e)}return r}}
+Object.assign(EN,{'RENNLEITUNG (STRAFEN)':'STEWARDS (PENALTIES)','Aus':'Off','Locker':'Lenient','Normal':'Normal','Streng':'Strict','Ingenieur':'Engineer','Alle':'All','nur für dich':'only for you','Rennleitung':'Stewards','Radio-Check. Hörst du mich?':'Radio check. Do you copy?'});
+
+/* =====================================================================
+   65.8 – Grand Prix realistischer: Feld zieht sich auseinander,
+          KI hält Abstand und lässt Platz, weniger doppelte Strafen
+   ===================================================================== */
+/* ---------- Tempo-Unterschiede wie in echt (≈ 2,5 % vom besten zum schlechtesten Team) ---------- */
+function g69Pace(){const g=G&&G.gp;if(!g)return;for(const e of g.ents){const tm=GP_T[e.tid],f=1-(1-tm.p)*.75-(1-(e.sk||.9))*.035;
+  if(e.me){if(e.base&&!e.base.g69){const fm=1-(1-tm.p)*.4;e.base.g*=fm;e.base.v*=Math.sqrt(fm);e.base.g69=1}continue}
+  if(e.vm0&&!e.g69){e.vm0*=Math.sqrt(f);e.c0*=f;e.g69=1;if(e.o){e.o.vm=e.vm0;e.o.c=e.c0}}}}
+{const st=gpStart;gpStart=function(){const r=st.apply(this,arguments);try{g69Pace()}catch(e){console.error(e)}return r}}
+{const ni=gpNetInit;gpNetInit=function(){const r=ni.apply(this,arguments);try{g69Pace()}catch(e){console.error(e)}return r}}
+/* ---------- KI: Abstand halten, nicht auffahren, Platz lassen ---------- */
+const g69Rel=(a,b)=>mod(b.dist-a.dist+T.L/2,T.L)-T.L/2;
+{const ai=scrAI;scrAI=function(o,dt,all){const g=G&&G.gp,e=o&&o.gp;
+  if(!g||!e||o.isSC||e.out||e.pit||e.spinT>0||e.fin!=null||g.flag==='sc'||g.flag==='scend'||e.rem)return ai.apply(this,arguments);
+  const R=G.scRace,cars=[G.sc,...R.opp].filter(c=>c&&c!==o&&!(c.gp&&(c.gp.out||c.gp.pit))&&!c.isSC);let cap=1e9,side=0;
+  for(const c of cars){const gp=g69Rel(o,c),dd=(c.d||0)-(o.d||0),ad=Math.abs(dd);
+    /* Vordermann in derselben Spur: Tempo anpassen statt auffahren */
+    if(gp>0&&gp<130&&ad<15){const want=c===G.sc?40:34;cap=Math.min(cap,Math.max(0,(c.v||0)+(gp-want)*1.8))}
+    /* Auto daneben: Platz lassen */
+    if(Math.abs(gp)<26&&ad<20){side+=(dd>0?-1:1)*(20-ad)*(c===G.sc?1.6:1)}}
+  const vm=o.vm;if(cap<o.vm)o.vm=Math.max(20,cap);
+  try{ai.apply(this,arguments)}finally{o.vm=vm}
+  if(side){o.d=clamp((o.d||0)+clamp(side,-14,14)*dt*2.2,-HALF+6,HALF-6)}}}
+/* ---------- Strafen: keine doppelten Untersuchungen, Track Limits nach Stufe ---------- */
+{const gi=gpInvestigate;gpInvestigate=function(e,sev,why,other){if((e&&e.me)||(other&&other.me)){if(/Auffahrunfall|Kollision/.test(why||''))return}return gi.apply(this,arguments)}}
+{const gr=gpRules;gpRules=function(dt){try{const g=G.gp,me=g.me,S=G.sc;if(G66&&G66.stw==='off'&&Math.abs(S.d||0)>HALF+5)me.tlOn=true}catch(_){}return gr.apply(this,arguments)}}
+{const gp=gpPen;gpPen=function(e,s,why){try{if(e&&e.me&&why==='Streckenbegrenzung mehrfach verletzt'){const L=(G66&&G66.stw)||'easy';
+  if(L==='off')return;if(L==='easy'&&!(e.tl>=7&&e.tl%6===1)){gpRc(`${tl('RENNLEITUNG')} · ${esc(e.code)} – ${tl('Streckenbegrenzung')}: ${tl('Verwarnung')} ${e.tl}`,'warn');return}}}catch(_){}return gp.apply(this,arguments)}}
+
+/* =====================================================================
+   65.9 – Grand Prix: echtes Qualifying mit eigener Ansicht,
+          Teamfunk weiter unten, Strategie-Feld im Rennen
+   ===================================================================== */
+const G70={on:false,go:false,order:null,res:null,q:null};
+const G70_FLY=2;                                   // gezeitete Runden nach der Outlap
+/* ---------- Teilnehmer wie in gpStart ---------- */
+function g70Ents(P){const N=gpNames(),out=[];
+  GP_T.forEach((tm,k)=>{for(let j=0;j<2;j++){const me=k===P.team&&j===0,dr=N[k*2+j];
+    out.push({me,tid:k,seat:j,key:k+':'+j,name:me?gpMyName():dr.n,code:me?gpMyCode():dr.c,sk:me?.9:dr.sk,num:GP_NUM[k*2+j]})}});return out}
+/* Rundenzeit eines KI-Autos ohne Verkehr – gleiche Fahrlogik wie im Rennen */
+function g70Sim(vm,c,am){const o={dist:0,v:vm*.5,d:0},dt=1/30,L=T.L;let t=0,t0=null;
+  for(let i=0;i<30*600;i++){const s=mod(o.dist,L),vt=Math.min(vm,scCornerV(s,o.v)*c);
+    let acc=o.v<vt?78*am*Math.max(0,1-(o.v/Math.max(SC_VTOP,vm*1.06))**2):-clamp((o.v-vt)*4,8,170);acc=Math.min(acc,(vt-o.v)/dt);
+    const tg=clamp(idealD(s+40)*.75,-HALF+12,HALF-12);o.v=Math.max(0,o.v+acc*dt-SC_GRAV*scSlope(s)*dt*.6);
+    const dd=clamp((tg-o.d)*1.6,-30,30)*Math.min(1,o.v/40);o.d+=dd*dt;o.dist+=o.v*dt/scMetric(o.dist,o.d);t+=dt;
+    if(t0==null&&o.dist>=L)t0=t-(o.dist-L)/Math.max(o.v,1);
+    else if(t0!=null&&o.dist>=2*L)return t-(o.dist-2*L)/Math.max(o.v,1)-t0}
+  return null}
+function g70AiTimes(P,ents,wet){const Lv=SCR_LVL[P.lvl]||SCR_LVL.mid,cache={};
+  for(const e of ents){if(e.me)continue;const tm=GP_T[e.tid],f=1-(1-tm.p)*.75-(1-(e.sk||.9))*.035;
+    const vm=SC_VTOP*GPSM.v*Lv.v*(.97+tm.p*.03)*(.996+e.sk*.004)*Math.sqrt(f)*(wet?.9:1),c=Lv.c*Math.sqrt(GPSM.g)*(.94+tm.p*.06)*(.99+e.sk*.01)*f*(wet?.8:1),am=GPSM.a*(.97+tm.p*.03);
+    const k=[vm,c,am].map(x=>x.toFixed(4)).join();if(!(k in cache))cache[k]=g70Sim(vm,c,am);const b=cache[k];
+    if(b==null){e.qt=null;continue}
+    /* beste von zwei Versuchen, kleine Fehler und Tagesform */
+    const a1=b*(1+Math.random()*.006+(Math.random()<.12?.01:0)),a2=b*(1+Math.random()*.006+(Math.random()<.12?.01:0));
+    e.qt=Math.min(a1,a2);e.qAt=.25+Math.random()*.75}}
+/* ---------- Session starten ---------- */
+function g70Start(){const P=gpCfg();gpSave();if(NET.role)netLeave();
+  const ti=clamp(+P.track||0,0,TRACKS.length-1),b=G65.brief,wx=b&&b.wx||(P.wx==='random'?'dry':P.wx),wet=wx==='rain';
+  $('lGp')&&$('lGp').classList.add('hide');g70Hide();
+  EVE.track=ti;SCM.track=ti;
+  scmGo({t:'scgo',solo:true,trk:ti,def:null,laps:20,as:P.as,ai:[],grid:['host'],pl:[{id:'host',name:gpMyName(),col:GP_T[P.team].c}],cars:'sc',perf:'same',gp:1,cam:P.view});
+  if(!G||!G.scRace)return;
+  const R=G.scRace,tm=GP_T[P.team];R.f1chk=1;R.t5=5.9;LT.on=false;
+  G.scAs=['none','light','strong'].includes(P.as)?P.as:'light';G.camLock=['ego','top','chase'].includes(P.view)?P.view:null;
+  G.wxMode=wet?'rain':'dry';G.opts.wx=G.wxMode;G.cells=null;try{wxInit()}catch(_){}G.wet=wet?.82:0;G.rainOn=wet;
+  const base=Object.assign({},GPSM);base.v*=.985+tm.p*.015;base.a*=.97+tm.p*.03;const fm=1-(1-tm.p)*.4;base.g*=fm;base.v*=Math.sqrt(fm);
+  if(wet){base.g*=.8;base.v*=.93}
+  G.scCar={s:Object.assign({},base),col:tm.c,id:'formel',mdl:'formel',S:{body:'f1',col:tm.c,c2:tm.c2,liv:tm.liv|0,num:GP_NUM[P.team*2],mdl:'formel'}};
+  const ents=g70Ents(P);g70AiTimes(P,ents,wet);
+  const est=ents.filter(e=>e.qt).reduce((a,e)=>a+e.qt,0)/Math.max(1,ents.filter(e=>e.qt).length);
+  G70.q={P,ents,wet,est,g:G,lap:0,t0:null,cur:null,valid:true,best:null,laps:[],done:false,t:0};G70.on=true;G70.res=null;G70.order=null;
+  document.body.classList.add('g70q');
+  banner(tl('QUALIFYING')+' – '+tl('Outlap'),'warn');g70Hud(true)}
+/* Zeitnahme: jede Ziellinien-Überfahrt */
+{const sd=scDriveStep;scDriveStep=function(dt,tg){const r=sd.apply(this,arguments);try{const q=G70.q;if(!G70.on||!q||q.g!==G||!G.scRace||q.done)return r;
+  const R=G.scRace,S=G.sc,L=T.L,lap=Math.floor(S.dist/L);q.t=R.t;
+  if(R.on&&q.lap>=2&&(Math.abs(S.d||0)>HALF+6||R.hold>0)&&q.valid){q.valid=false;banner(tl('RUNDE GESTRICHEN – TRACK LIMITS'),'red')}
+  if(lap>q.lap){const tc=R.t-(S.dist-lap*L)/Math.max(S.v,1);
+    if(q.lap>=2&&q.t0!=null){const lt=tc-q.t0;q.laps.push({t:lt,ok:q.valid});
+      if(q.valid&&(q.best==null||lt<q.best)){q.best=lt;banner(`${tl('PERSÖNLICHE BESTZEIT')} ${gpFmt(lt)} · P${g70Pos(lt)}`,'good')}
+      else if(!q.valid)banner(`${gpFmt(lt)} · ${tl('gestrichen')}`,'red');else banner(`${gpFmt(lt)} · ${tl('keine Verbesserung')}`,'warn')}
+    q.lap=lap;q.t0=tc;q.valid=true;
+    if(lap>=2+G70_FLY){q.done=true;banner(tl('ENDE DES QUALIFYINGS'),'good');const g0=G;setTimeout(()=>{if(G===g0)g70End()},1600)}
+    else if(lap>=2)banner(`${tl('FLIEGENDE RUNDE')} ${lap-1}/${G70_FLY}`,'good')}
+  if(q.lap>=2&&q.t0!=null)q.cur=R.t-q.t0}catch(e){console.error(e)}return r}}
+function g70Pos(t){const q=G70.q;return 1+q.ents.filter(e=>!e.me&&e.qt!=null&&e.qt<t).length}
+/* ---------- Anzeige während der Session ---------- */
+function g70Hide(){['g70Hud','g70Board'].forEach(id=>{const e=$(id);if(e)e.remove()})}
+function g70Hud(force){const q=G70.q;if(!G70.on||!q||q.g!==G||!G){if(G70.on&&(!G||q.g!==G)){G70.on=false;document.body.classList.remove('g70q');g70Hide()}return}
+  let h=$('g70Hud');if(!h){h=document.createElement('div');h.id='g70Hud';document.body.appendChild(h)}
+  let b=$('g70Board');if(!b){b=document.createElement('div');b.id='g70Board';document.body.appendChild(b)}
+  const st=q.done?tl('Session beendet'):q.lap<2?tl('Outlap – Reifen aufwärmen'):`${tl('Fliegende Runde')} ${q.lap-1}/${G70_FLY}`;
+  h.innerHTML=`<div class="g70T"><b>${tl('QUALIFYING')}</b><span>${esc(T.name)}</span></div>
+    <div class="g70S ${q.lap>=2&&!q.valid?'bad':''}">${q.lap>=2&&!q.valid?tl('Runde gestrichen (Track Limits)'):st}</div>
+    <div class="g70N"><span>${tl('Aktuell')}<b>${q.lap>=2&&q.cur!=null?gpFmt(q.cur):'–'}</b></span><span>${tl('Bestzeit')}<b class="${q.best!=null?'ok':''}">${gpFmt(q.best)}</b></span><span>${tl('Position')}<b>${q.best!=null?'P'+g70Pos(q.best):'–'}</b></span></div>
+    <button class="btn sm" data-g70="end">${tl('Session beenden')}</button>`;
+  /* Zeitentabelle: KI-Zeiten erscheinen nach und nach */
+  const span=q.est*(1+G70_FLY)+5,vis=q.ents.filter(e=>!e.me&&e.qt!=null&&(q.done||q.t>=e.qAt*span)).map(e=>({e,t:e.qt}));
+  const me=q.ents.find(e=>e.me);if(q.best!=null)vis.push({e:me,t:q.best});vis.sort((a,c)=>a.t-c.t);
+  const top=vis.length?vis[0].t:null;let rows=vis.map((x,i)=>({x,i})).filter(r=>r.i<10||r.x.e.me);
+  b.innerHTML=`<div class="g70BH"><b>${tl('ZEITEN')}</b><span>${vis.length}/${q.ents.length}</span></div>`+(rows.length?rows.map(({x,i})=>`<div class="g70R ${x.e.me?'me':''}"><i>${i+1}</i><s style="background:${GP_T[x.e.tid].c}"></s><b>${esc(x.e.code)}</b><em>${i?'+'+(x.t-top).toFixed(3).replace('.',','):gpFmt(x.t)}</em></div>`).join(''):`<div class="g70R mut"><em>${tl('Noch keine Zeiten')}</em></div>`)}
+setInterval(()=>{try{if(G70.on)g70Hud()}catch(e){console.error(e)}},120);
+/* ---------- Ergebnis & Startaufstellung ---------- */
+function g70End(){const q=G70.q;if(!q)return;G70.on=false;document.body.classList.remove('g70q');g70Hide();
+  const me=q.ents.find(e=>e.me);me.qt=q.best;
+  const L=q.ents.slice().sort((a,b)=>(a.qt==null?1e9:a.qt)-(b.qt==null?1e9:b.qt));G70.order=L.map(e=>e.key);G70.res=L;
+  try{toMenu()}catch(_){}
+  setTimeout(g70ResShow,60)}
+function g70ResShow(){const L=G70.res;if(!L)return;let el=$('g70Res');if(el)el.remove();el=document.createElement('div');el.id='g70Res';
+  const top=L[0].qt,mp=L.findIndex(e=>e.me)+1,me=L[mp-1];
+  el.innerHTML=`<div class="g70Card"><div class="g70Head"><small>${tl('QUALIFYING')} · ${esc(T.name)}</small><h2>${tl('STARTAUFSTELLUNG')}</h2>
+      <p>${me.qt!=null?`${tl('Du startest von')} <b>P${mp}</b> · ${gpFmt(me.qt)}${mp>1?` · +${(me.qt-top).toFixed(3).replace('.',',')} ${tl('auf die Pole')}`:` · <b class="pole">${tl('POLE POSITION!')}</b>`}`:`${tl('Keine gültige Runde – du startest von')} <b>P${mp}</b>`}</p></div>
+    <div class="g70Grid">${L.map((e,i)=>`<div class="g70Row ${e.me?'me':''} ${i%2?'r':'l'}"><i>${i+1}</i><s style="background:${GP_T[e.tid].c}"></s><div><b>${esc(e.name)}</b><small>${esc(GP_T[e.tid].n)}</small></div><em>${e.qt==null?tl('keine Zeit'):i?'+'+(e.qt-top).toFixed(3).replace('.',','):gpFmt(e.qt)}</em></div>`).join('')}</div>
+    <div class="g65Foot"><button class="btn" data-g70="again">${tl('Qualifying wiederholen')}</button><button class="g65Go" data-g70="race">${tl('ZUM RENNEN')} ▸</button></div></div>`;
+  document.body.appendChild(el);trAll&&trAll()}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g70]');if(!q)return;e.preventDefault();e.stopPropagation();const k=q.dataset.g70;
+  if(k==='end'){const s=G70.q;if(s&&!s.done){s.done=true;g70End()}return}
+  if(k==='again'){const r=$('g70Res');if(r)r.remove();g70Start();return}
+  if(k==='race'){const r=$('g70Res');if(r)r.remove();G70.go=true;try{gpStart()}finally{G70.go=false}}},true);
+/* gpStart: erst Qualifying, danach Startplätze nach Zeiten */
+{const gs=gpStart;gpStart=function(){const P=gpCfg();
+  if(P.grid==='quali'&&!G70.go)return g70Start();
+  const r=gs.apply(this,arguments);
+  try{const g=G&&G.gp,O=G70.order;if(g&&P.grid==='quali'&&O){const slot=i=>T.L-50-i*40,lane=i=>(i%2?1:-1)*HALF*.38;
+    for(const e of g.ents){const k=O.indexOf(e.tid+':'+e.seat);if(k<0)continue;e.grid=k+1;const o=e.me?G.sc:e.o;o.dist=slot(k);o.d=lane(k);if(!e.me){o.tdist=o.dist;o.td=o.d}}
+    LT.n=Math.floor(G.sc.dist/T.L);const pole=G70.res&&G70.res[0];
+    if(pole&&pole.qt)gpRc(`${tl('POLE POSITION')} · ${esc(pole.code)} ${gpFmt(pole.qt)} · ${tl('du startest von')} P${g.me.grid}`,'info')}}catch(e){console.error(e)}
+  G70.order=null;return r}}
+/* Briefing-Knopf sagt, was als Nächstes kommt */
+{const br=g65Brief;g65Brief=function(){const r=br.apply(this,arguments);try{if(gpCfg().grid==='quali'){const b=document.querySelector('#lGp [data-g65="go"]');if(b)b.textContent=tl('ZUM QUALIFYING')+' ▸'}}catch(_){}return r}}
+{const tm=toMenu;toMenu=function(){if(G70.on){G70.on=false;document.body.classList.remove('g70q');g70Hide()}return tm.apply(this,arguments)}}
+/* ---------- Strategie-Feld im Rennen ---------- */
+function g70Strat(){const g=G&&G.gp;let el=$('g70St');if(!g||G.ended||!g.me){if(el)el.remove();return}
+  const me=g.me,plan=me.plan||[],sp=me.splan||[],lap=me.lapsDone+1,k=[lap,me.stops,me.tyre,me.box,me.next,plan.join(),sp.join(),Math.round(me.wear*20),me.pit,me.out,me.fin].join();
+  if(!el){el=document.createElement('div');el.id='g70St';document.body.appendChild(el)}if(el.dataset.k===k)return;el.dataset.k=k;
+  const rows=[];for(let i=me.stops;i<plan.length;i++){const t=(i===me.stops&&me.next)?me.next:sp[i+1]||gpRec(me),inL=plan[i]-me.lapsDone;
+    rows.push(`<div class="g70P ${i===me.stops?'nx':''}"><span>${tl('Stopp')} ${i+1}</span><b>${tl('Rd.')} ${plan[i]}</b><em>${inL>0?tl('in')+' '+inL+' '+tl(inL===1?'Runde':'Runden'):tl('jetzt')}</em>${gpTy(t)}</div>`)}
+  const done=me.used.map((t,i)=>gpTy(t)).join('<s>›</s>');
+  el.innerHTML=`<div class="g70SH"><b>${tl('STRATEGIE')}</b><span>${me.strat?esc(tl(me.strat.n)):''}</span></div>
+    <div class="g70Now">${gpTy(me.tyre)}<div><b>${tl(GP_TY[me.tyre].n)}</b><small>${clamp(100-Math.round(me.wear*100),0,100)} % ${tl('Profil')} · ${me.stops} ${tl(me.stops===1?'Stopp':'Stopps')}</small></div></div>
+    ${me.box&&!me.pit?`<div class="g70Box">${tl('BOX DIESE RUNDE')} → ${gpTy(me.next||gpRec(me))}</div>`:''}
+    ${rows.length?rows.join(''):`<div class="g70P none">${tl('Kein weiterer Stopp – bis ins Ziel')}</div>`}
+    <div class="g70U">${tl('Bisher')}: ${done}</div>`}
+{const h=gpHud;gpHud=function(){const r=h.apply(this,arguments);try{g70Strat()}catch(e){console.error(e)}return r}}
+setInterval(()=>{try{if(!(G&&G.gp)){const e=$('g70St');if(e)e.remove()}}catch(_){}},500);
+Object.assign(EN,{'QUALIFYING':'QUALIFYING','Outlap':'Out lap','Outlap – Reifen aufwärmen':'Out lap – warm up the tyres','Fliegende Runde':'Flying lap','FLIEGENDE RUNDE':'FLYING LAP',
+  'Session beendet':'Session over','Runde gestrichen (Track Limits)':'Lap deleted (track limits)','RUNDE GESTRICHEN – TRACK LIMITS':'LAP DELETED – TRACK LIMITS','gestrichen':'deleted',
+  'PERSÖNLICHE BESTZEIT':'PERSONAL BEST','keine Verbesserung':'no improvement','ENDE DES QUALIFYINGS':'END OF QUALIFYING','Aktuell':'Current','Bestzeit':'Best','Position':'Position',
+  'Session beenden':'End session','ZEITEN':'TIMES','Noch keine Zeiten':'No times yet','STARTAUFSTELLUNG':'STARTING GRID','Du startest von':'You start from','auf die Pole':'to pole',
+  'POLE POSITION!':'POLE POSITION!','POLE POSITION':'POLE POSITION','Keine gültige Runde – du startest von':'No valid lap – you start from','keine Zeit':'no time',
+  'Qualifying wiederholen':'Repeat qualifying','ZUM RENNEN':'TO THE RACE','ZUM QUALIFYING':'TO QUALIFYING','du startest von':'you start from','Qualifying fahren':'Drive qualifying',
+  'STRATEGIE':'STRATEGY','jetzt':'now','BOX DIESE RUNDE':'BOX THIS LAP','Kein weiterer Stopp – bis ins Ziel':'No more stops – to the flag','Bisher':'So far'});
+
+/* =====================================================================
+   66.0 – Fehlerbehebungen: Lenkung beim Rennstart, Schaden aus dem
+          letzten Rennen, Startampel verdeckt Anzeigen
+   ===================================================================== */
+/* ---------- Lenkung: Loslassen einer Taste immer erfassen ---------- */
+function g71Keys(){for(const k in SCK)SCK[k]=false;try{EGO.steer=0}catch(_){}
+  try{document.querySelectorAll('[data-sk].on').forEach(b=>b.classList.remove('on'))}catch(_){}}
+addEventListener('keyup',e=>{const kk=(e.key||'').toLowerCase(),k='wasd'.split('').find(x=>(SETS['key_'+x]||x)===kk)||{arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'}[kk];if(k)SCK[k]=false},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)g71Keys()});
+/* ---------- Neues Rennen: alles frisch – Tasten, Lenkrad, Fahrzeugmodelle ohne alten Schaden ---------- */
+function g71Fresh(){g71Keys();
+  try{if(EGO.cars){for(const [id,m] of [...EGO.cars]){if(m.parent)m.parent.remove(m);try{egoDispose(m)}catch(_){}}EGO.cars.clear()}}catch(_){}
+  try{EGO.selfK=null;EGO.ikey=null}catch(_){}
+  try{const I=EGO.int;if(I){if(I.fwg)I.fwg.forEach(w=>w.visible=true);if(I.fw63)I.fw63.forEach(w=>{w.piv.rotation.z=0})}}catch(_){}}
+{const es=eveStart;eveStart=function(){g71Fresh();const r=es.apply(this,arguments);g71Keys();return r}}
+/* Sicherheitsnetz: in den ersten Sekunden vor dem Start keine gedrückten Lenktasten übernehmen, die vor dem Rennen gedrückt wurden */
+{let lastG=null;setInterval(()=>{try{if(G!==lastG){lastG=G;if(G)g71Keys()}}catch(_){}},100)}
+/* ---------- Startampel: kompakter, hinter den Anzeigen, sofort weg beim Start ---------- */
+scrLamps=function(){let el=$('scrLamps');const R=G&&G.scRace,on=!!(R&&!R.on&&!G.ended)&&!(typeof G70!=='undefined'&&G70.on);
+  if(el&&!el.querySelector('.lp5')){el.remove();el=null}
+  if(!el){if(!on)return;el=document.createElement('div');el.id='scrLamps';el.innerHTML='<div class="lp5">'+'<span><i></i><i></i></span>'.repeat(5)+'</div>';document.body.appendChild(el)}
+  el.classList.toggle('hide',!on);if(on)el.querySelectorAll('.lp5 span').forEach((x,i)=>x.classList.toggle('on',i<(R.lamp|0)))};
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
