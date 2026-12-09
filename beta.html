@@ -2185,6 +2185,62 @@ body.mob .sbxTouch{position:absolute;left:12px;right:230px;bottom:calc(var(--sab
 .hSbx .hTx{position:relative;z-index:1}.hSbx .hT{font-size:clamp(22px,2.2vw,32px);font-weight:900;letter-spacing:.06em}
 @media (min-width:901px) and (min-height:521px){#menu.lst #lHome.hgrid{grid-template-areas:"c c c c c c c c r r r r r r r o o o o o" "c c c c c c c c e e e e e e e o o o o o" "g g g g g g g g g g g g g g g x x x x x" "w w w w w w w w t t t t t l l l l l l l" "h h h h u u u u s s s s a a a a f f f f"!important}}
 @media (max-width:900px),(max-height:520px){#menu.lst #lHome.hgrid{grid-template-areas:"c c c c c c" "r r r r r r" "g g g g g g" "x x x x x x" "o o o e e e" "l l l l l l" "w w w w w w" "t t t t t t" "h h h u u u" "s s s a a a" "f f f f f f"!important}.hSbx{min-height:120px}}
+/* =====================================================================
+   66.2 – Startbildschirm: einheitliche Kacheln (groß / mittel / klein)
+   ===================================================================== */
+#lHome.h73>.hm{position:relative!important;overflow:hidden!important;min-width:0!important;min-height:0!important;margin:0!important;box-sizing:border-box;
+  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;
+  padding:16px 18px!important;border-radius:14px!important;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01) 60%),#11141b!important;
+  border:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 3px 0 0 var(--h73c,#e10600)!important;transform:none!important}
+#lHome.h73>.hm:hover{border-color:color-mix(in srgb,var(--h73c) 55%,transparent)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--h73c) 14%,transparent),rgba(255,255,255,.01) 65%),#11141b!important}
+#lHome.h73>.hm::before,#lHome.h73>.hm::after{display:none!important}
+/* alte Bilder ausblenden */
+#lHome.h73>.hm>svg.hArt,#lHome.h73 .hHalf>svg.hArt,#lHome.h73 .sbxArt,#lHome.h73 .hI,#lHome.h73 .hMini,#lHome.h73 .gpArt{display:none!important}
+/* Piktogramm */
+#lHome.h73 .h73i{position:absolute;top:14px;right:16px;color:var(--h73c);opacity:.9;pointer-events:none;transition:transform .35s,opacity .35s}
+#lHome.h73 .h73i svg{width:100%;height:100%;display:block}#lHome.h73 .h73i svg *{vector-effect:non-scaling-stroke}
+#lHome.h73>.hm:hover .h73i{transform:translateY(-3px) scale(1.04);opacity:1}
+/* Texte */
+#lHome.h73 .hTx{position:relative!important;inset:auto!important;transform:none!important;z-index:1;min-width:0;max-width:100%}
+#lHome.h73 .hT{font:900 clamp(17px,1.5vw,24px)/1.05 'Barlow Condensed',sans-serif!important;letter-spacing:.06em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important}
+#lHome.h73 .hS,#lHome.h73 .hSub>div:not(.big){font-size:12.5px!important;color:#aab0bd!important;margin-top:3px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0!important}
+/* GROSS */
+#lHome.h73 .h73B .h73i{width:auto;height:min(46%,150px);aspect-ratio:1}
+#lHome.h73 .h73B .hT{font-size:clamp(24px,2.5vw,40px)!important}
+#lHome.h73 .h73B .hS{font-size:13px!important;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#lHome.h73 .hSub{margin-top:4px!important}#lHome.h73 .hSub .big{font:900 clamp(15px,1.3vw,20px)/1.1 'Barlow Condensed',sans-serif!important;color:var(--h73c)!important;letter-spacing:.08em}
+#menu #lHome.h73>.hm .hGo{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;align-self:flex-start;margin-top:10px!important;display:inline-flex!important;gap:8px;align-items:center;z-index:1}
+#lHome.h73 .hGo b{padding:6px 12px;border-radius:8px;background:var(--h73c);color:#111;font-size:12.5px;letter-spacing:.06em}
+#lHome.h73 .hCareer .hGo b{color:#111}#lHome.h73 .hGp .hGo b{color:#fff}
+#lHome.h73 .hGpL{gap:4px!important;margin-top:7px!important;max-height:46px;overflow:hidden}#lHome.h73 .hGpL span{font-size:10.5px!important;padding:2px 7px!important}
+#lHome.h73 .hDay{display:inline-block;margin-top:7px;font-size:11px;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--h73c) 22%,transparent);border:1px solid color-mix(in srgb,var(--h73c) 50%,transparent);position:static!important}
+/* MITTEL */
+#lHome.h73 .h73M{padding:12px 14px!important}
+#lHome.h73 .h73M .h73i{width:auto;height:min(44%,54px);aspect-ratio:1;top:12px;right:14px}
+#lHome.h73 .h73M .hT{font-size:clamp(16px,1.3vw,21px)!important}
+#lHome.h73 .hRace{flex-direction:row!important;padding:0!important}
+#lHome.h73 .hRace .hHalf{position:relative!important;flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;justify-content:flex-end;padding:12px 14px!important;inset:auto!important;width:auto!important;height:auto!important;border:0!important;background:none!important;cursor:pointer}
+#lHome.h73 .hRace .hHalf+.hHalf{border-left:1px solid rgba(255,255,255,.07)!important}
+#lHome.h73 .hRace .hHalf:hover{background:rgba(255,255,255,.04)!important}
+#lHome.h73 .hRace .h73i{width:auto;height:min(44%,52px);aspect-ratio:1;top:12px;right:14px}
+#lHome.h73 .hWk{justify-content:flex-end!important}#lHome.h73 .hWk .wkE{display:flex;flex-direction:column;gap:3px;position:relative;z-index:1}
+#lHome.h73 .hWk .wkE b{font:900 clamp(16px,1.3vw,21px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:.06em}#lHome.h73 .hWk .wkE span{font-size:12px;color:#aab0bd}
+#lHome.h73 .hWk canvas{max-height:46%!important;max-width:60%!important;position:absolute;right:12px;top:10px}
+#lHome.h73 .hWk.off .h73i{opacity:.55}
+/* KLEIN */
+#lHome.h73 .h73S{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px;padding:8px 12px!important}
+#lHome.h73 .h73S .h73i{position:static;width:24px;height:24px;flex:none}
+#lHome.h73 .h73S>div{min-width:0;flex:1}
+#lHome.h73 .h73S .hT{font-size:15px!important}#lHome.h73 .h73S .hS{font-size:11px!important;margin-top:1px!important}
+/* kleine Höhen: Zusatzzeilen weglassen statt abschneiden */
+@media (max-height:700px) and (min-width:901px){#lHome.h73 .hGpL{display:none!important}#lHome.h73 .h73B .h73i{height:min(40%,110px)}}
+@media (max-height:600px) and (min-width:901px){#lHome.h73 .h73B .hS{-webkit-line-clamp:1}#lHome.h73 .hDay{display:none}#lHome.h73 .h73M .hS{display:none}}
+@media (max-width:900px),(max-height:520px){#lHome.h73 .h73B .h73i{height:40px}#lHome.h73 .h73M .h73i,#lHome.h73 .hRace .h73i{height:30px}
+ #lHome.h73 .hGpL{display:none!important}#lHome.h73 .h73B .hT{font-size:21px!important}#lHome.h73 .hT{white-space:normal!important;overflow-wrap:anywhere}
+ #lHome.h73 .hS,#lHome.h73 .h73B .hS{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:11.5px!important}
+ #lHome.h73>.hm{padding:12px!important}#lHome.h73 .h73S{padding:8px 10px!important}#lHome.h73 .h73S .hS{-webkit-line-clamp:1}
+ #lHome.h73 .hSub .big{font-size:15px!important}#menu #lHome.h73>.hm .hGo{margin-top:6px!important}#lHome.h73 .hGo b{padding:4px 9px;font-size:11px}#lHome.h73 .hDay{margin-top:4px;font-size:10px}}
+#lHome.h73>.hm,#lHome.h73>.hm>div{text-align:left!important}#lHome.h73 .h73M>div:not(.h73i){align-self:stretch}
 </style>
 </head>
 <body>
@@ -6552,7 +6608,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='66.1';
+const GAMEVER='66.2';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -17294,6 +17350,53 @@ Object.assign(EN,{'SANDBOX':'SANDBOX','Gelände & Auto':'Terrain & car','Nichts 
  'Neigung':'Pitch','Seitenlage':'Roll','Über Boden':'Above ground','Höhe':'Altitude','Letzter Sprung':'Last jump','Überschläge':'Rollovers','Spitze':'Top speed',
  'Auto liegt auf der Seite – R zum Aufrichten':'Car is on its side – press R to reset','Kamera: Verfolger':'Camera: chase','Kamera: Weit':'Camera: wide','Kamera: Motorhaube':'Camera: hood',
  'Berge bauen, springen, überschlagen':'Build hills, jump, roll over','Formel 1':'Formula 1','Hypercar':'Hypercar','Sportwagen':'Sports car','Muscle Car':'Muscle car','Coupé':'Coupé','Kleinwagen':'Small car','Geländewagen':'Off-roader','Oldtimer':'Classic','Roadster':'Roadster'});
+
+/* =====================================================================
+   66.2 – Startbildschirm neu geordnet: 4 große, 5 mittlere, 5 kleine
+          Kacheln, alles passt auf den Bildschirm, neue Linien-Piktogramme
+   ===================================================================== */
+const H73I={
+ trophy:'<path d="M16 8h16v10a8 8 0 0 1-16 0z"/><path d="M16 12H9v3a6 6 0 0 0 7 6M32 12h7v3a6 6 0 0 1-7 6"/><path d="M24 26v7M17 41h14M19 33h10v8H19z"/>',
+ f1:'<circle cx="12" cy="31" r="5"/><circle cx="37" cy="31" r="5"/><path d="M2 34h5M17 34h15M42 34h3M44 34V20M41 20h6M3 31l4-3h12l4-5h6l2 3 13 1"/><circle cx="25.5" cy="20.5" r="2.4"/>',
+ wheel:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="4.5"/><path d="M7.4 21.5c6-3.2 27.2-3.2 33.2 0M24 28.5V41"/>',
+ globe:'<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7.5" ry="17"/><path d="M7 24h34M9.5 15h29M9.5 33h29"/>',
+ flag:'<path d="M12 42V7"/><path d="M12 9h24v16H12"/><path fill="currentColor" stroke="none" d="M12 9h6v5.3h-6zM24 9h6v5.3h-6zM18 14.3h6v5.4h-6zM30 14.3h6v5.4h-6zM12 19.7h6V25h-6zM24 19.7h6V25h-6z"/>',
+ cal:'<rect x="8" y="11" width="32" height="29" rx="3"/><path d="M8 19h32M16 7v8M32 7v8M15 26h4M22 26h4M29 26h4M15 33h4M22 33h4"/>',
+ mount:'<path d="M3 38l12-17 7 9 8-13 15 21z"/><path d="M27 21.5l3-4.5 3.5 5"/><circle cx="12" cy="11" r="3.5"/>',
+ track:'<path d="M8 36V18a6 6 0 0 1 6-6h6a4 4 0 0 1 4 4v4a4 4 0 0 0 4 4h8a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/><path d="M5 30h6"/>',
+ star:'<path d="M24 6l5.3 11 12 1.5-8.8 8.3 2.3 12L24 33l-10.8 5.8 2.3-12-8.8-8.3 12-1.5z"/>',
+ live:'<circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M16 16a11.3 11.3 0 0 0 0 16M32 16a11.3 11.3 0 0 1 0 16M10.5 10.5a19 19 0 0 0 0 27M37.5 10.5a19 19 0 0 1 0 27"/>',
+ chat:'<path d="M8 9h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H17l-7 6v-6H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M37 17h3a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-2v5l-6-5h-9a3 3 0 0 1-3-3v-1"/>',
+ cap:'<path d="M3 18l21-9 21 9-21 9z"/><path d="M11 22v9c5 5 21 5 26 0v-9M45 18v11"/>',
+ stats:'<path d="M6 42h36M11 42V28h6v14M21 42V15h6v27M31 42V22h6v20"/>',
+ film:'<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 17h36M6 31h36M13 10v7M21 10v7M29 10v7M37 10v7M13 31v7M21 31v7M29 31v7M37 31v7M21 20.5l7 3.5-7 3.5z"/>',
+ bulb:'<path d="M24 6a12 12 0 0 0-7 21.7c1.3 1 2 2.4 2 4V34h10v-2.3c0-1.6.7-3 2-4A12 12 0 0 0 24 6z"/><path d="M19 39h10M21 43h6"/>'};
+const h73Svg=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${H73I[k]}</svg>`;
+/* Kachel → Größe, Farbe, Symbol */
+const H73T=[['.hCareer','B','#ffb340','trophy'],['.hGp','B','#e10600','f1'],['.hEve','B','#14c0ff','wheel'],['.hOnl','B','#a78bfa','globe'],
+ ['.hRace','M','#ff6b5f',null],['.hSbx','M','#3ddc84','mount'],['.hTrk','M','#ffd34d','track'],['.hWk','M','#ff9d00','star'],['.hRl','M','#ff3b4e','live'],
+ ['.hChat','S','#14c0ff','chat'],['.hTut','S','#3ddc84','cap'],['.hSt','S','#a78bfa','stats'],['.hArc','S','#ffb340','film'],['.hFb','S','#ff6b5f','bulb']];
+function h73Apply(){const h=$('lHome');if(!h)return;h.classList.add('h73');
+  for(const [sel,sz,col,ic] of H73T){const t=h.querySelector(':scope > '+sel);if(!t)continue;t.classList.add('h73'+sz);t.style.setProperty('--h73c',col);
+    if(ic&&!t.querySelector(':scope > .h73i')){const s=document.createElement('span');s.className='h73i';s.innerHTML=h73Svg(ic);t.prepend(s)}}
+  const r=h.querySelector(':scope > .hRace');if(r)r.querySelectorAll('.hHalf').forEach((x,i)=>{if(!x.querySelector('.h73i')){const s=document.createElement('span');s.className='h73i';s.innerHTML=h73Svg(i?'cal':'flag');x.prepend(s)}});
+  h73Fit()}
+function h73Fit(){const h=$('lHome');if(!h||!h.classList.contains('h73'))return;const uz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uz'))||1,top=h.getBoundingClientRect().top;
+  if(top<0||!h.offsetParent)return;h.style.setProperty('--h73h',Math.max(470,Math.floor(Math.min((innerHeight-top)/uz-14,h.clientWidth*.62)))+'px')}
+addEventListener('resize',()=>{clearTimeout(h73Fit.t);h73Fit.t=setTimeout(h73Fit,80)});
+{const im=initMenu;initMenu=function(){const r=im.apply(this,arguments);try{h73Apply();setTimeout(h73Fit,50)}catch(e){console.error(e)}return r}}
+try{h73Apply()}catch(_){}
+setInterval(()=>{try{const h=$('lHome');if(h&&h.offsetParent){if(!h.classList.contains('h73')||[...h.children].some(c=>c.classList.contains('hm')&&!/h73[BMS]/.test(c.className)))h73Apply();h73Fit()}}catch(_){}},1000);
+/* Raster: 60 Spalten → große Kacheln je 15, mittlere 14/11/11/13/11, kleine je 12 */
+{const row=a=>'"'+a.map(([k,n])=>Array(n).fill(k).join(' ')).join(' ')+'"';
+ const A=[row([['c',15],['g',15],['e',15],['o',15]]),row([['r',14],['x',11],['t',11],['w',13],['l',11]]),row([['h',12],['u',12],['s',12],['a',12],['f',12]])].join(' ');
+ document.head.insertAdjacentHTML('beforeend',`<style id="h73css">
+@media (min-width:901px) and (min-height:521px){#menu.lst #lHome.hgrid.h73{grid-template-columns:repeat(60,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr) minmax(0,.52fr) 50px!important;grid-template-areas:${A}!important;height:var(--h73h,calc(100vh - 110px))!important;min-height:0!important;gap:10px!important}}
+@media (max-width:900px),(max-height:520px){#menu.lst #lHome.hgrid.h73{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;height:auto!important;min-height:0!important;gap:8px!important;
+  grid-template-areas:"c c c g g g" "e e e o o o" "r r r r r r" "x x x t t t" "w w w l l l" "h h h u u u" "s s s a a a" "f f f f f f"!important}
+ #lHome.h73 .h73B{height:178px!important}#lHome.h73 .h73M{height:118px!important}#lHome.h73 .h73S{height:52px!important}}
+</style>`)}
+Object.assign(EN,{});
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
