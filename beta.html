@@ -2185,6 +2185,20 @@ body.mob .sbxTouch{position:absolute;left:12px;right:230px;bottom:calc(var(--sab
 .hSbx .hTx{position:relative;z-index:1}.hSbx .hT{font-size:clamp(22px,2.2vw,32px);font-weight:900;letter-spacing:.06em}
 @media (min-width:901px) and (min-height:521px){#menu.lst #lHome.hgrid{grid-template-areas:"c c c c c c c c r r r r r r r o o o o o" "c c c c c c c c e e e e e e e o o o o o" "g g g g g g g g g g g g g g g x x x x x" "w w w w w w w w t t t t t l l l l l l l" "h h h h u u u u s s s s a a a a f f f f"!important}}
 @media (max-width:900px),(max-height:520px){#menu.lst #lHome.hgrid{grid-template-areas:"c c c c c c" "r r r r r r" "g g g g g g" "x x x x x x" "o o o e e e" "l l l l l l" "w w w w w w" "t t t t t t" "h h h u u u" "s s s a a a" "f f f f f f"!important}.hSbx{min-height:120px}}
+/* 66.4 Minimap */
+#sbxMm{position:absolute;right:12px;bottom:280px;z-index:2;width:200px;padding:8px 10px 10px;border-radius:0 12px 0 0;background:rgba(14,14,20,.88);border:1px solid rgba(255,255,255,.08);border-top:3px solid #3ddc84;box-sizing:border-box}
+#sbxMm .sbxMmH{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#aab;margin-bottom:6px}
+#sbxMm .sbxMmH small{border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:0 4px;font-size:10px}
+#sbxMm .sbxMmB{display:flex;gap:6px;align-items:stretch}
+#sbx #sbxMmC{position:static!important;inset:auto!important;width:142px!important;height:142px!important;border-radius:4px;display:block;z-index:auto}
+#sbxMmL{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font:700 9.5px sans-serif;color:#ccd}
+#sbxMmL i{flex:1;width:8px;margin:3px 0;border-radius:3px;background:linear-gradient(to top,rgb(38,92,52),rgb(86,140,62) 30%,rgb(196,182,92) 55%,rgb(150,104,64) 78%,rgb(245,246,250))}
+#sbxMmL b{font-weight:700;white-space:nowrap}
+#sbxMmT{position:absolute;left:calc(50% - 8px);height:3px;width:16px;background:#ff3b4e;border-radius:2px;box-shadow:0 0 0 1px #fff;margin-bottom:14px}
+#sbxMm .sbxMmH em{font-style:normal;color:#ff6b7a;letter-spacing:.06em;margin-left:auto;margin-right:8px}
+#sbxMm.off .sbxMmB{display:none}
+@media (max-width:700px){#sbxMm{width:160px}#sbx #sbxMmC{width:108px!important;height:108px!important}}
+@media (max-height:560px){#sbx #sbxMmC{width:100px!important;height:100px!important}}
 /* =====================================================================
    66.3 – Startbildschirm: nur Anordnung, altes Kachel-Design bleibt.
           Alles muss in die Kachel passen (nichts abgeschnitten).
@@ -2216,6 +2230,9 @@ body.mob .sbxTouch{position:absolute;left:12px;right:230px;bottom:calc(var(--sab
  #lHome.h73 .h73S .hT{font-size:15px!important;line-height:1.1!important}#lHome.h73 .h73S .hS{font-size:11px!important}}
 @media (max-width:900px),(max-height:520px){#lHome.h73>.hGp>svg.hArt{height:46px!important}}
 #lHome.h73 .hT{width:fit-content!important}
+/* 66.4: niemals „…“ – Untertitel brechen um, Größe regelt h73TextFit */
+#lHome.h73 .hT,#lHome.h73 .hS,#lHome.h73 .hSub,#lHome.h73 .hDay,#lHome.h73 .wkE b,#lHome.h73 .wkE span{text-overflow:clip!important;white-space:normal!important;overflow:visible!important;overflow-wrap:break-word}
+#lHome.h73>.h73S>div{min-width:0}
 </style>
 </head>
 <body>
@@ -6583,7 +6600,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='66.3';
+const GAMEVER='66.4';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -17325,6 +17342,54 @@ Object.assign(EN,{'SANDBOX':'SANDBOX','Gelände & Auto':'Terrain & car','Nichts 
  'Neigung':'Pitch','Seitenlage':'Roll','Über Boden':'Above ground','Höhe':'Altitude','Letzter Sprung':'Last jump','Überschläge':'Rollovers','Spitze':'Top speed',
  'Auto liegt auf der Seite – R zum Aufrichten':'Car is on its side – press R to reset','Kamera: Verfolger':'Camera: chase','Kamera: Weit':'Camera: wide','Kamera: Motorhaube':'Camera: hood',
  'Berge bauen, springen, überschlagen':'Build hills, jump, roll over','Formel 1':'Formula 1','Hypercar':'Hypercar','Sportwagen':'Sports car','Muscle Car':'Muscle car','Coupé':'Coupé','Kleinwagen':'Small car','Geländewagen':'Off-roader','Oldtimer':'Classic','Roadster':'Roadster'});
+/* =====================================================================
+   66.4 – Sandbox-Minimap: Höhenkarte (Farbskala + Höhenlinien + Schattierung),
+          Rampen, Start, eigene Position mit Blickrichtung und Spur.
+          Taste M blendet sie ein/aus.
+   ===================================================================== */
+const SBXM={on:true,H:null,bg:null,lo:0,hi:1,trail:[],tt:0};
+function sbxmCol(t){const S=[[0,[38,92,52]],[.3,[86,140,62]],[.55,[196,182,92]],[.78,[150,104,64]],[1,[245,246,250]]];
+  for(let i=1;i<S.length;i++)if(t<=S[i][0]){const a=S[i-1],b=S[i],k=(t-a[0])/(b[0]-a[0]);return a[1].map((v,j)=>v+(b[1][j]-v)*k)}return S[S.length-1][1]}
+function sbxmBuild(){const H=SBX.H,N=SBX_N,W=N+1;let lo=1e9,hi=-1e9;const half=SBX_SZ/2;
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=-half+i*SBX_D,z=-half+j*SBX_D;if(half-Math.max(Math.abs(x),Math.abs(z))<14)continue;const h=H[j*W+i];if(h<lo)lo=h;if(h>hi)hi=h}
+  if(hi-lo<1)hi=lo+1;SBXM.lo=lo;SBXM.hi=hi;
+  const c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d'),im=g.createImageData(W,W),step=hi-lo>24?4:2;
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const h=H[j*W+i],t=clamp((h-lo)/(hi-lo),0,1);let col=sbxmCol(t);
+    const hx=(H[j*W+Math.min(N,i+1)]-H[j*W+Math.max(0,i-1)]),hz=(H[Math.min(N,j+1)*W+i]-H[Math.max(0,j-1)*W+i]),sh=clamp(1-(hx*.6+hz*.6)/(2*SBX_D)*.5,.55,1.3);
+    col=col.map(v=>v*sh);
+    const a=Math.floor(h/step),nb=[H[j*W+Math.min(N,i+1)],H[Math.min(N,j+1)*W+i]].some(q=>Math.floor(q/step)!==a);if(nb&&h>.4)col=col.map(v=>v*.62);
+    const x=-half+i*SBX_D,z=-half+j*SBX_D;if(half-Math.max(Math.abs(x),Math.abs(z))<14)col=[70,64,58];
+    const o=(j*W+i)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=255}
+  g.putImageData(im,0,0);
+  const k=W/SBX_SZ,P=(x,z)=>[(x+half)*k,(z+half)*k];g.lineCap='round';
+  for(const J of SBX.jumps||[]){const [ax,az]=P(J.x,J.z),bx=ax+Math.cos(J.a)*J.len*k,bz=az+Math.sin(J.a)*J.len*k;g.strokeStyle='rgba(40,40,46,.95)';g.lineWidth=J.w*2*k;g.beginPath();g.moveTo(ax,az);g.lineTo(bx,bz);g.stroke();
+    g.strokeStyle='#ffd34d';g.lineWidth=1.2;g.beginPath();g.moveTo(bx-Math.sin(J.a)*J.w*k,bz+Math.cos(J.a)*J.w*k);g.lineTo(bx+Math.sin(J.a)*J.w*k,bz-Math.cos(J.a)*J.w*k);g.stroke()}
+  SBXM.bg=c;SBXM.H=H;SBXM.trail=[];sbxmLegend()}
+function sbxmLegend(){const el=$('sbxMmL');if(!el)return;const f=v=>Math.round(v);
+  el.innerHTML=`<b>${f(SBXM.hi)} m</b><i></i><b>${f(SBXM.lo)} m</b><u id="sbxMmT"></u>`}
+function sbxmDraw(dt){const cv=$('sbxMmC'),B=SBX.B;if(!cv||!B||!SBX.H||!SBXM.on)return;if(SBXM.H!==SBX.H)sbxmBuild();
+  const S=cv.width,g=cv.getContext('2d'),half=SBX_SZ/2,k=S/SBX_SZ,P=(x,z)=>[(x+half)*k,(z+half)*k];
+  g.imageSmoothingEnabled=true;g.drawImage(SBXM.bg,0,0,S,S);
+  /* Start */
+  const [sx,sz]=P(SBX_SP[0],SBX_SP[1]);g.fillStyle='rgba(255,255,255,.9)';g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.arc(sx,sz,5,0,TAU);g.fill();g.stroke();
+  g.fillStyle='#111';g.font='900 7px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('S',sx,sz+.5);
+  /* Spur */
+  if((SBXM.tt+=dt)>.15){SBXM.tt=0;SBXM.trail.push([B.p.x,B.p.z]);if(SBXM.trail.length>120)SBXM.trail.shift()}
+  if(SBXM.trail.length>1){g.strokeStyle='rgba(61,220,132,.75)';g.lineWidth=1.6;g.beginPath();SBXM.trail.forEach(([x,z],i)=>{const [a,b]=P(x,z);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}
+  /* eigenes Auto: Pfeil in Fahrtrichtung */
+  const fw=new THREE.Vector3(1,0,0).applyQuaternion(B.q),ang=Math.atan2(fw.z,fw.x),[cx,cz]=P(B.p.x,B.p.z);
+  g.save();g.translate(cx,cz);g.rotate(ang);g.fillStyle='#ff3b4e';g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(9,0);g.lineTo(-6,-5.5);g.lineTo(-3,0);g.lineTo(-6,5.5);g.closePath();g.fill();g.stroke();g.restore();
+  /* Markierung auf der Höhenskala */
+  const t=$('sbxMmT');if(t){const gh=sbxH(B.p.x,B.p.z),q=clamp((gh-SBXM.lo)/(SBXM.hi-SBXM.lo),0,1);t.style.bottom=`calc(${(q*100).toFixed(1)}% - 1px)`;const y=$('sbxMmY');if(y)y.textContent=tl('Du')+': '+Math.round(gh)+' m'}
+  /* über dem HUD halten */
+  const hud=$('sbxHud'),mm=$('sbxMm');if(hud&&mm)mm.style.bottom=(hud.offsetHeight+20+(parseFloat(getComputedStyle(hud).bottom)||12)-12)+'px'}
+{const o=sbxOpen;sbxOpen=function(){const r=o.apply(this,arguments);const el=$('sbx');if(el&&!$('sbxMm')){const d=document.createElement('div');d.id='sbxMm';
+  d.innerHTML=`<div class="sbxMmH"><span>${tl('Karte')}</span><em id="sbxMmY"></em><small>M</small></div><div class="sbxMmB"><canvas id="sbxMmC" width="360" height="360"></canvas><div id="sbxMmL"></div></div>`;
+  d.querySelector('.sbxMmH').onclick=()=>sbxmToggle();el.appendChild(d);SBXM.H=null;d.classList.toggle('off',!SBXM.on)}return r}}
+function sbxmToggle(){SBXM.on=!SBXM.on;const d=$('sbxMm');if(d)d.classList.toggle('off',!SBXM.on);sbxToast(tl(SBXM.on?'Karte an':'Karte aus'))}
+{const o=sbxSync;sbxSync=function(dt){o.apply(this,arguments);try{sbxmDraw(dt||0)}catch(e){}}}
+{const o=sbxClose;sbxClose=function(){SBXM.H=null;SBXM.bg=null;SBXM.trail=[];return o.apply(this,arguments)}}
+addEventListener('keydown',e=>{if(!SBX.on||e.repeat)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;if((e.key||'').toLowerCase()==='m'){sbxmToggle();e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* =====================================================================
    66.3 – Startbildschirm neu angeordnet (altes Kachel-Design bleibt):
@@ -17348,6 +17413,24 @@ setInterval(()=>{try{const h=$('lHome');if(h&&h.offsetParent){if(!h.classList.co
  #lHome.h73 .h73B{height:156px!important}#lHome.h73 .h73M{height:124px!important}#lHome.h73 .h73S{height:auto!important;min-height:60px!important}}
 </style>`)}
 Object.assign(EN,{});
+/* 66.4 – Text darf nie abgeschnitten werden: umbrechen statt „…“, und falls es trotzdem
+   nicht passt, wird der Text der Kachel schrittweise verkleinert (bis 55 %). */
+function h73Units(t){const u=t.classList.contains('hRace')?[...t.querySelectorAll(':scope>.hHalf')]:[t];
+ return u.map(b=>({box:b,art:[...b.querySelectorAll(':scope>svg.hArt,:scope>svg.sbxArt,:scope>.hI')].filter(a=>a.getBoundingClientRect().width),
+  txt:[...b.children].filter(c=>!/^svg$/i.test(c.tagName)&&!c.classList.contains('hI')&&!c.classList.contains('hHalf'))}))}
+function h73Ok(u){const R=u.box.getBoundingClientRect();const arts=u.art.map(a=>a.getBoundingClientRect());
+ for(const c of u.txt){if(getComputedStyle(c).display==='none')continue;
+  for(const e of [c,...c.querySelectorAll('*')]){const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;
+   if(r.left<R.left-1||r.right>R.right+1||r.top<R.top-1||r.bottom>R.bottom+1)return false;
+   if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflow!=='visible')return false;
+   if(e.children.length===0&&e.textContent.trim())for(const A of arts)if(A.bottom>r.top+2&&A.top<r.bottom-2&&A.left<r.right-2&&A.right>r.left+2)return false}}
+ return true}
+function h73TextFit(){const h=$('lHome');if(!h||!h.classList.contains('h73')||!h.offsetParent)return;
+ const sig=innerWidth+'x'+innerHeight+'|'+h.textContent.length+'|'+h.textContent.slice(0,400);if(sig===h73TextFit.sig)return;h73TextFit.sig=sig;
+ for(const t of h.children){if(!t.classList.contains('hm'))continue;for(const u of h73Units(t)){
+  let z=1;u.txt.forEach(c=>c.style.zoom='');while(!h73Ok(u)&&z>.56){z=+(z-.05).toFixed(2);u.txt.forEach(c=>c.style.zoom=z)}}}}
+addEventListener('resize',()=>{clearTimeout(h73TextFit.t);h73TextFit.t=setTimeout(()=>{h73TextFit.sig='';h73TextFit()},200)});
+setInterval(()=>{try{h73TextFit()}catch(_){}},1000);
 /* ---------- Start ---------- */
 initMenu();
 requestAnimationFrame(frame);
