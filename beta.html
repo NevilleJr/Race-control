@@ -6600,7 +6600,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='66.4';
+const GAMEVER='66.5';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -16047,14 +16047,14 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='gpnTrack'&&NE
   else{const c=SCM.view.gp,i=fb.querySelector('.sclInfo');if(i)i.innerHTML=`<div><span>${tl('Strecke')}</span><b>${esc(SCM.view.name)}</b></div><div><span>${tl('Runden')}</span><b>${esc(c.laps)}</b></div><div><span>${tl('Wetter')}</span><b>${tl({dry:'Trocken',mixed:'Wechselhaft',rain:'Regen',random:'Zufall'}[c.wx]||'')}</b></div><div><span>${tl('Stärke')}</span><b>${tl((SCR_LVL[c.lvl]||SCR_LVL.mid).n)}</b></div><div><span>${tl('Ansicht')}</span><b>${tl(gpViewName(c.view))}</b></div>`}
   }catch(e){console.error(e)}return r}}
 {const hg=scmHostGo;scmHostGo=function(){if(!SCM.gp)return hg.apply(this,arguments);if(NET.role!=='host'||G)return;
-  const c=gpNetCfg(),N=gpNames(),pl=NET.players.slice(0,22),tOrd=[...Array(GP_T.length).keys()].sort(()=>Math.random()-.5),hs={};pl.forEach((p,i)=>{hs[tOrd[i%GP_T.length]*2+(i<GP_T.length?0:1)]=p});const ents=[];
+  const c=gpNetCfg(),N=gpNames(),pl=NET.players.slice(0,22),tOrd=[...Array(GP_T.length).keys()].sort(()=>Math.random()-.5),hs={};pl.forEach((p,i)=>{hs[typeof g75Seat==='function'?g75Seat(p,i,tOrd,hs):tOrd[i%GP_T.length]*2+(i<GP_T.length?0:1)]=p});const ents=[];
   GP_T.forEach((tm,k)=>{for(let j=0;j<2;j++){const p=hs[k*2+j],dr=N[k*2+j];
     ents.push(p?{oid:p.id,hum:1,tid:k,seat:j,name:String(p.name||'?').slice(0,16),code:(String(p.name||'').replace(/[^A-Za-zÄÖÜäöü]/g,'').toUpperCase()+'XXX').slice(0,3),sk:.9,ag:.5,num:GP_NUM[k*2+j]}:{tid:k,seat:j,name:dr.n,code:dr.c,sk:dr.sk,ag:dr.ag,num:GP_NUM[k*2+j]})}});
-  const order=ents.map(e=>({e,k:GP_T[e.tid].p*(.985+e.sk*.015)+(Math.random()-.5)*.012})).sort((a,b)=>b.k-a.k).map(x=>x.e),ai=[],grid=[];
+  const order=ents.map(e=>({e,k:GP_T[e.tid].p*(.985+e.sk*.015)+(Math.random()-.5)*.012})).sort((typeof g75Sort==='function'&&g75Sort())||((a,b)=>b.k-a.k)).map(x=>x.e),ai=[],grid=[];
   order.forEach((e,i)=>{e.grid=i+1;if(e.hum){grid.push(e.oid);return}e.aiIdx=ai.length;e.oid='ai'+e.aiIdx;ai.push({name:e.code,col:GP_T[e.tid].c,c:.9,vm:150,lane:(Math.random()-.5)*HALF*.36,react:.08+Math.random()*.32*(1.05-e.sk)});grid.push(e.oid)});
-  const wx=c.wx==='random'?pick(['dry','dry','dry','mixed','mixed','rain']):c.wx,t=TRACKS[SCM.track];
+  const wx=typeof G75!=='undefined'&&G75.go&&G75.wx?G75.wx:c.wx==='random'?pick(['dry','dry','dry','mixed','mixed','rain']):c.wx,t=TRACKS[SCM.track];
   const d={t:'scgo',trk:SCM.track<TRK_BASE?SCM.track:-1,def:SCM.track>=TRK_BASE?{name:t.name,km:t.km,w:t.w,street:t.street,sm:1,sc:1.8,pts:t.pts}:null,laps:Math.min(20,c.laps),as:c.as,ai,grid,
-    pl:pl.map(p=>({id:p.id,name:p.name,col:GP_T[ents.find(e=>e.oid===p.id).tid].c})),cars:'sc',perf:'same',cam:c.view,gp63:{cfg:Object.assign({},c,{wx}),ents}};
+    pl:pl.map(p=>({id:p.id,name:p.name,col:GP_T[ents.find(e=>e.oid===p.id).tid].c})),cars:'sc',perf:'same',cam:c.view,gp63:{cfg:Object.assign({},c,{wx}),ents,q:typeof g75Sum==='function'?g75Sum():null}};
   netAll(d);scmGo(d);lobPub(true)}}
 {const sg=scmGo;scmGo=function(d){const r=sg.apply(this,arguments);try{if(d&&d.gp63&&G&&G.scRace)gpNetInit(d)}catch(e){console.error(e)}return r}}
 function gpNetInit(d){const c=d.gp63.cfg,Lv=SCR_LVL[c.lvl]||SCR_LVL.mid,R=G.scRace,S=G.sc,host=NET.role==='host',my=host?'host':NET.myId;
@@ -17070,6 +17070,182 @@ scrLamps=function(){let el=$('scrLamps');const R=G&&G.scRace,on=!!(R&&!R.on&&!G.
   if(el&&!el.querySelector('.lp5')){el.remove();el=null}
   if(!el){if(!on)return;el=document.createElement('div');el.id='scrLamps';el.innerHTML='<div class="lp5">'+'<span><i></i><i></i></span>'.repeat(5)+'</div>';document.body.appendChild(el)}
   el.classList.toggle('hide',!on);if(on)el.querySelectorAll('.lp5 span').forEach((x,i)=>x.classList.toggle('on',i<(R.lamp|0)))};
+/* =====================================================================
+   66.5 – 1) Qualifying im Online-Grand-Prix
+             Alle fahren gleichzeitig ihr eigenes Qualifying (Outlap + 2 gezeitete
+             Runden) im Auto ihres Renn-Teams. Der Host berechnet die KI-Zeiten,
+             sammelt alle Bestzeiten und stellt danach das Startfeld auf.
+          2) Echte Unfälle für KI-Autos nach Kollisionen
+             Wer getroffen wird, rutscht mit Schwung weiter, dreht sich, nimmt
+             Schaden, schlägt eventuell in die Mauer ein und bleibt stehen.
+   ===================================================================== */
+const G75={on:false,go:false,sid:null,d:null,times:{},ai:{},aiPend:null,team:null,wx:null,wait:false,res:null};
+const g75My=()=>NET.role==='host'?'host':NET.myId;
+const g75Code=n=>(String(n||'').replace(/[^A-Za-zÄÖÜäöü]/g,'').toUpperCase()+'XXX').slice(0,3);
+
+/* ---------- Lobby: Startaufstellung wählen ---------- */
+{const sr=sclRender;sclRender=function(){const r=sr.apply(this,arguments);try{const p=$('lScl');if(!p||p.classList.contains('hide'))return r;
+  if(NET.role==='host'&&SCM.gp){const o=p.querySelector('.gpnOpts');if(o&&!o.querySelector('[data-gpno^="grid:"]')){const c=gpNetCfg(),v=c.grid==='quali'?'quali':'team';
+      o.insertAdjacentHTML('beforeend',`<div><h4>${tl('STARTAUFSTELLUNG')}</h4><div class="seg">${[['quali','Qualifying'],['team','Nach Teamstärke']].map(x=>`<span data-gpno="grid:${x[0]}" class="${v===x[0]?'on':''}">${tl(x[1])}</span>`).join('')}</div></div>`)}
+    const b=p.querySelector('[data-scl="start:"]');if(b&&gpNetCfg().grid==='quali')b.textContent=`${tl('ZUM QUALIFYING')} · ${NET.players.length} ${tl('Spieler')}`}
+  else if(NET.role==='client'&&SCM.view&&SCM.view.gp){const i=p.querySelector('.sclInfo');if(i&&!i.querySelector('.g75G'))i.insertAdjacentHTML('beforeend',`<div class="g75G"><span>${tl('Startaufstellung')}</span><b>${tl(SCM.view.gp.grid==='quali'?'Qualifying':'Nach Teamstärke')}</b></div>`)}
+  }catch(e){console.error(e)}return r}}
+/* Standard für neue GP-Lobbies: Qualifying */
+{const nh=gpNetHost;gpNetHost=function(){const r=nh.apply(this,arguments);try{if(GPN.cfg&&GPN.cfg.grid==null){GPN.cfg.grid='quali';sclSend();sclRender()}}catch(_){}return r}}
+
+/* ---------- Host: Qualifying starten ---------- */
+{const hg=scmHostGo;scmHostGo=function(){
+  if(SCM.gp&&NET.role==='host'&&!G75.go){
+    if(G75.wait){g75Race();return}                         // Qualifying vorbei → Rennen
+    if(!G&&gpNetCfg().grid==='quali'){g75HostQuali();return}}
+  return hg.apply(this,arguments)}}
+function g75HostQuali(){const c=gpNetCfg(),pl=NET.players.slice(0,22),n=GP_T.length,tOrd=[...Array(n).keys()].sort(()=>Math.random()-.5),team={},names={};
+  pl.forEach((p,i)=>{team[p.id]=[tOrd[i%n],i<n?0:1];names[p.id]=String(p.name||'?').slice(0,16)});
+  const wx=c.wx==='random'?pick(['dry','dry','dry','mixed','mixed','rain']):c.wx,t=TRACKS[SCM.track];
+  const d={t:'g75q',sid:Math.random().toString(36).slice(2,9),trk:SCM.track<TRK_BASE?SCM.track:-1,def:SCM.track>=TRK_BASE?{name:t.name,km:t.km,w:t.w,street:t.street,sm:1,sc:1.8,pts:t.pts}:null,
+    wx,as:c.as,view:c.view,lvl:c.lvl,team,names};
+  G75.team=team;G75.wx=wx;G75.times={};G75.ai={};
+  netAll(d);g75Run(d);
+  /* KI-Zeiten einmal auf dem Host berechnen (Strecke ist jetzt geladen) und an alle schicken */
+  try{const q=G70.q;if(q){const aiE=q.ents.filter(e=>!e.me&&!e.hum);g70AiTimes({lvl:c.lvl},aiE,wx==='rain');const out={};aiE.forEach(e=>{G75.ai[e.key]=e.qt;out[e.key]=[e.qt,e.qAt]});netAll({t:'g75ai',sid:d.sid,qt:out})}}catch(e){console.error(e)}
+  lobPub(true)}
+
+/* ---------- Jeder Spieler: eigenes Qualifying fahren ---------- */
+function g75Run(d){if(!d||!d.team)return;const my=g75My(),mine=d.team[my];if(!mine){G75.on=false;return}
+  G75.on=true;G75.wait=false;G75.sid=d.sid;G75.d=d;G75.team=d.team;G75.wx=d.wx;const old=$('g70Res');if(old)old.remove();
+  const [tid,seat]=mine,wet=d.wx==='rain',tm=GP_T[tid];
+  ['lGp','lScl'].forEach(id=>$(id)&&$(id).classList.add('hide'));g70Hide();
+  scmGo({t:'scgo',solo:true,trk:d.trk,def:d.def,laps:20,as:d.as,ai:[],grid:['host'],pl:[{id:'host',name:gpMyName(),col:tm.c}],cars:'sc',perf:'same',gp:1,cam:d.view});
+  if(!G||!G.scRace){G75.on=false;return}
+  const R=G.scRace;R.f1chk=1;R.t5=5.9;LT.on=false;
+  G.scAs=['none','light','strong'].includes(d.as)?d.as:'light';G.camLock=['ego','top','chase'].includes(d.view)?d.view:null;
+  G.wxMode=wet?'rain':'dry';G.opts.wx=G.wxMode;G.cells=null;try{wxInit()}catch(_){}G.wet=wet?.82:0;G.rainOn=wet;
+  /* gleiches Auto wie später im Online-Rennen */
+  const base=Object.assign({},GPSM);base.v*=.985+tm.p*.015;base.a*=.97+tm.p*.03;
+  G.scCar={s:Object.assign({},base),col:tm.c,id:'formel',mdl:'formel',S:{body:'f1',col:tm.c,c2:tm.c2,liv:tm.liv|0,num:GP_NUM[tid*2+seat],mdl:'formel'}};
+  const N=gpNames(),hum={};for(const id in d.team){const [k,j]=d.team[id];hum[k+':'+j]=id}
+  const ents=[];GP_T.forEach((t,k)=>{for(let j=0;j<2;j++){const key=k+':'+j,hid=hum[key],me=hid===my,dr=N[k*2+j],nm=hid?(me?gpMyName():d.names[hid]||'?'):dr.n;
+    ents.push({me,hum:!!hid,pid:hid||null,tid:k,seat:j,key,name:nm,code:me?gpMyCode():hid?g75Code(nm):dr.c,sk:hid?.9:dr.sk,num:GP_NUM[k*2+j]})}});
+  G70.q={P:{team:tid,lvl:d.lvl,as:d.as,view:d.view,track:SCM.track},ents,wet,est:90,g:G,lap:0,t0:null,cur:null,valid:true,best:null,laps:[],done:false,t:0,net:true};
+  G70.on=true;G70.res=null;G70.order=null;document.body.classList.add('g70q');
+  if(G75.aiPend&&G75.aiPend.sid===d.sid)g75AiApply(G75.aiPend);
+  for(const id in G75.times)g75Show(id,G75.times[id]);
+  banner(tl('QUALIFYING')+' – '+tl('Outlap'),'warn');g70Hud(true)}
+function g75AiApply(m){const q=G70.q;if(!q||!q.net||m.sid!==G75.sid){G75.aiPend=m;return}G75.aiPend=null;
+  const ts=[];for(const e of q.ents){const v=m.qt&&m.qt[e.key];if(!v||e.hum)continue;e.qt=isFinite(+v[0])?+v[0]:null;e.qAt=clamp(+v[1]||.5,0,1);G75.ai[e.key]=e.qt;if(e.qt)ts.push(e.qt)}
+  if(ts.length)q.est=ts.reduce((a,b)=>a+b,0)/ts.length}
+function g75Show(id,best){const q=G70.q;if(!q||!q.net)return;const e=q.ents.find(x=>x.pid===id);if(e&&!e.me){e.qt=best==null?null:+best;e.qAt=0}}
+/* Zeit melden, sobald die eigene Session endet */
+{const ge=g70End;g70End=function(){const q=G70.q;if(!q||!q.net||!G75.on)return ge.apply(this,arguments);
+  G75.on=false;G75.wait=true;const best=q.best!=null&&isFinite(q.best)?+q.best.toFixed(3):null,my=g75My();G75.times[my]=best;
+  if(NET.role==='host'){netAll({t:'g75t',sid:G75.sid,id:'host',best})}else netSend({t:'g75t',sid:G75.sid,best});
+  G70.on=false;document.body.classList.remove('g70q');g70Hide();G70.res=null;
+  try{toMenu()}catch(_){}setTimeout(g75Wait,60);if(NET.role==='host')g75Check()}}
+{const rs=g70ResShow;g70ResShow=function(){if(G75.wait||G75.on)return;return rs.apply(this,arguments)}}
+/* Host leitet Zeiten weiter und startet das Rennen, wenn alle fertig sind */
+{const hm=hostMsg;hostMsg=function(conn,d){if(d&&d.t==='g75t'){if(d.sid===G75.sid&&conn.pid&&G75.team&&G75.team[conn.pid]){const b=d.best==null?null:+d.best;G75.times[conn.pid]=isFinite(b)&&b>5&&b<1200?b:null;
+    netAll({t:'g75t',sid:G75.sid,id:conn.pid,best:G75.times[conn.pid]});g75Show(conn.pid,G75.times[conn.pid]);g75Wait(true);g75Check()}return}
+  return hm(conn,d)}}
+{const cm=clientMsg;clientMsg=function(d){
+  if(d&&d.t==='g75q'){NET.kind='sc';G75.times={};G75.ai={};g75Run(d);return}
+  if(d&&d.t==='g75ai'){g75AiApply(d);return}
+  if(d&&d.t==='g75t'){if(d.sid===G75.sid){G75.times[d.id]=d.best==null?null:+d.best;g75Show(d.id,G75.times[d.id]);g75Wait(true)}return}
+  if(d&&d.t==='lobby'&&G70.on&&G70.q&&G70.q.net)return;      // Host ist schon fertig – mein Qualifying läuft weiter
+  if(d&&d.t==='scl'&&(G70.on&&G70.q&&G70.q.net)){SCM.view=d.cfg||null;return}
+  return cm(d)}}
+/* solange noch jemand im Qualifying fährt, schickt der Host kein „zurück zur Lobby“ */
+{const na=netAll;netAll=function(m){if(m&&m.t==='lobby'&&(G75.wait||G75.on))return;if(m&&m.t==='scs'&&G&&G.scRace&&G.scRace.solo)return;return na.apply(this,arguments)}}
+function g75Need(){return Object.keys(G75.team||{}).filter(id=>id==='host'||NET.players.some(p=>p.id===id))}
+function g75Check(){if(NET.role!=='host'||!G75.wait||G)return;const need=g75Need();if(need.every(id=>id in G75.times)){setTimeout(()=>{if(G75.wait&&!G)g75Race()},2500)}}
+setInterval(()=>{try{if(NET.role==='host'&&G75.wait)g75Check()}catch(_){}},2000);
+function g75Race(){if(NET.role!=='host'||!G75.wait)return;G75.wait=false;G75.go=true;const w=$('g70Res');if(w)w.remove();
+  try{scmHostGo()}catch(e){console.error(e)}finally{G75.go=false;G75.team=null}}
+/* Rennstart: Teams wie im Qualifying, Startplätze nach Zeiten */
+function g75Seat(p,i,tOrd,hs){const n=GP_T.length,def=tOrd[i%n]*2+(i<n?0:1),f=G75.go&&G75.team&&G75.team[p.id],want=f?f[0]*2+f[1]:def;
+  if(!hs[want])return want;if(!hs[def])return def;for(let k=0;k<n*2;k++)if(!hs[k])return k;return def}
+function g75Time(e){if(e.hum){const v=G75.times[e.oid];return v==null?null:v}const v=G75.ai[e.tid+':'+e.seat];return v==null?null:v}
+function g75Sort(){if(!G75.go)return null;return (a,b)=>{const ta=g75Time(a.e),tb=g75Time(b.e);return (ta==null?1e9:ta)-(tb==null?1e9:tb)||b.k-a.k}}
+function g75Sum(){if(!G75.go)return null;const out={};for(const id in G75.times)out[id]=G75.times[id];const ai={};for(const k in G75.ai)ai[k]=G75.ai[k];return {h:out,ai}}
+/* Wartebildschirm mit allen Zeiten */
+function g75Wait(upd){if(!G75.wait||G)return;let el=$('g70Res');if(upd&&!el)return;if(!el){el=document.createElement('div');el.id='g70Res';el.className='g75W';document.body.appendChild(el)}
+  const d=G75.d||{},need=g75Need(),my=g75My(),N=gpNames(),rows=[];
+  for(const id of need){const f=G75.team[id];rows.push({id,me:id===my,hum:1,tid:f[0],name:id===my?gpMyName():(d.names||{})[id]||'?',t:id in G75.times?G75.times[id]:undefined})}
+  for(const k in G75.ai){const [tid,seat]=k.split(':').map(Number);if(rows.some(r=>r.hum&&G75.team[r.id]&&G75.team[r.id][0]===tid&&G75.team[r.id][1]===seat))continue;rows.push({id:k,tid,name:(N[tid*2+seat]||{}).n||'?',t:G75.ai[k]})}
+  rows.sort((a,b)=>(a.t==null?1e9:a.t)-(b.t==null?1e9:b.t));const top=rows.find(r=>r.t!=null),done=need.filter(id=>id in G75.times).length;
+  el.innerHTML=`<div class="g70Card"><div class="g70Head"><small>${tl('QUALIFYING')} · ${esc(T.name)}</small><h2>${done<need.length?tl('WARTE AUF DIE ANDEREN'):tl('ALLE SIND FERTIG')}</h2>
+      <p>${done}/${need.length} ${tl('Spieler fertig')} · ${NET.role==='host'?tl('Das Rennen startet automatisch, sobald alle ihre Runden gefahren sind.'):tl('Der Host startet das Rennen, sobald alle fertig sind.')}</p></div>
+    <div class="g70Grid">${rows.map((r,i)=>`<div class="g70Row ${r.me?'me':''}"><i>${r.t===undefined?'–':i+1}</i><s style="background:${GP_T[r.tid].c}"></s><div><b>${esc(r.name)}</b><small>${esc(GP_T[r.tid].n)}${r.hum?' · '+tl('Spieler'):''}</small></div><em>${r.t===undefined?tl('fährt noch …'):r.t==null?tl('keine Zeit'):r===top?gpFmt(r.t):'+'+(r.t-top.t).toFixed(3).replace('.',',')}</em></div>`).join('')}</div>
+    ${NET.role==='host'?`<div class="g65Foot"><span class="mut sm">${tl('Wer noch fährt und nicht fertig wird, startet von hinten.')}</span><button class="g65Go" data-g75="race">${tl('RENNEN JETZT STARTEN')} ▸</button></div>`:''}</div>`;
+  trAll&&trAll()}
+document.addEventListener('click',e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-g75]');if(!q)return;e.preventDefault();e.stopPropagation();if(q.dataset.g75==='race')g75Race()},true);
+/* Beim Rennstart: Wartebildschirm weg, Pole-Meldung */
+{const sg=scmGo;scmGo=function(d){if(d&&!d.solo){G75.wait=false;G75.on=false;const w=$('g70Res');if(w&&w.classList.contains('g75W'))w.remove()}
+  const r=sg.apply(this,arguments);
+  try{const q=d&&d.gp63&&d.gp63.q,g=G&&G.gp;if(q&&g){const O=g.ents.slice().sort((a,b)=>a.grid-b.grid),p=O[0],t=p&&(p.hum?q.h[p.oid]:q.ai[p.tid+':'+p.seat]);
+    gpRc(`${tl('POLE POSITION')} · ${esc(p.code)}${t?' '+gpFmt(t):''} · ${tl('du startest von')} P${g.me.grid}`,'info');
+    gpRadio(g.me.grid===1?tl('Pole Position! Jetzt nur noch einen sauberen Start.'):`${tl('Wir starten von')} P${g.me.grid}. ${tl('Reifen sind warm – konzentrier dich auf die Lampen.')}`)}}catch(e){console.error(e)}
+  return r}}
+/* Verlässt jemand die Lobby, wartet niemand auf ihn */
+{const nr=netReset;netReset=function(){G75.on=false;G75.wait=false;G75.go=false;G75.team=null;const w=$('g70Res');if(w&&w.classList.contains('g75W'))w.remove();return nr.apply(this,arguments)}}
+
+/* =====================================================================
+   2) Echte Unfälle: getroffene KI-Autos rutschen, drehen sich, schlagen ein
+   ===================================================================== */
+const g75Hum=o=>o===G.sc||!!(o&&o.gp&&o.gp.hum)||!!(o&&!o.ai&&!o.gp);
+const g75Ai=o=>!!(o&&o.gp&&!o.gp.hum&&!o.gp.me&&!o.gp.rem&&!o.gp.out&&!o.gp.pit&&!o.isSC);
+{const pp=phPair;phPair=function(a,b,dx,mA,mB){let hit=null;
+  try{const g=G&&G.gp,R=G&&G.scRace;if(g&&R&&R.on&&g.net!=='client'&&((g75Hum(a)&&g75Ai(b)&&mB)||(g75Hum(b)&&g75Ai(a)&&mA))){
+    const A=phBox(a,a.dist),B=phBox(b,a.dist+dx),r=phSAT(A,B);if(r){const ai=g75Ai(b)?b:a,hu=ai===b?a:b,X=ai===b?B:A,H=ai===b?A:B;
+      /* Schwere = Annäherungstempo entlang der Verbindungslinie (robust, auch wenn sich die Autos schon tief überlappen) */
+      let ux=X.x-H.x,uy=(X.y-H.y)*1.8;const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;
+      const Vh=[hu.v*H.c,hu.v*H.s+(hu.vd||0)],Vx=[ai.v*X.c,ai.v*X.s+(ai.vd||0)],sev=(Vh[0]-Vx[0])*ux+(Vh[1]-Vx[1])*uy;
+      if(sev>12)hit={ai,nx:ux,ny:uy,sev,by:hu}}}}catch(e){console.error(e)}
+  const r=pp.apply(this,arguments);if(hit)try{g75Wreck(hit)}catch(e){console.error(e)}return r}}
+function g75Wreck(h){const o=h.ai,e=o.gp,R=G.scRace;if(!e||e.wreck&&R.t-e.wreck.t0<.4)return;
+  const sev=h.sev,side=Math.abs(h.ny)>Math.abs(h.nx),rnd1=Math.random();
+  /* Schwung: Stoßrichtung und eigenes Tempo bleiben erhalten */
+  const vt=Math.max(0,(o.v||0)+h.nx*sev*.55),vd=(o.vd||0)+h.ny*sev*(side?1.05:.45)+(side?0:(Math.random()-.5)*sev*.35);
+  const spinDir=Math.sign(h.ny||Math.random()-.5)*(h.nx>0?1:-1)||1,rot=spinDir*clamp(sev/12,1.4,6)*(.75+Math.random()*.5);
+  /* Schaden: je härter, desto mehr */
+  const [hl,hw]=phDim(o),amt=clamp((sev-10)/70,.05,.6);
+  if(h.nx>.5)phHit(o,-hl*.9,(Math.random()-.5)*hw,amt);else if(h.nx<-.5)phHit(o,hl*.9,(Math.random()-.5)*hw,amt);else phHit(o,0,Math.sign(-h.ny||1)*hw,amt);
+  const heavy=sev>50||(sev>30&&rnd1<.4);
+  const vd2=heavy?vd+(Math.sign(vd)||(Math.random()<.5?-1:1))*sev*.5:vd;
+  const w=e.wreck={t0:R.t,vt,vd:vd2,rot,yaw:(o.yaw||0)+(o.sy||0),heavy,wall:false,sev};e.spinT=0;o.sy=0;o.wr=0;o.vd=0;
+  gpYellow(o.dist,heavy?24:14);
+  const who=h.by===G.sc?(G.gp.me&&G.gp.me.code):(h.by.gp?h.by.gp.code:h.by.name);
+  gpRc(`${heavy?tl('UNFALL'):tl('DREHER')} · ${esc(e.code)} ${tl('nach Kontakt mit')} ${esc(who||'?')}`,heavy?'bad':'warn');
+  if(h.by===G.sc)banner(heavy?tl('HEFTIGER CRASH!'):tl('KONTAKT!'),'red')}
+const g75Wall=()=>(T.wallD||HALF+54)-7;
+{const ai=scrAI;scrAI=function(o,dt,all){const e=o&&o.gp,w=e&&e.wreck;if(!w)return ai.apply(this,arguments);
+  const R=G.scRace,off=Math.abs(o.d||0)>HALF+2,sp=Math.hypot(w.vt,w.vd);
+  /* Reibung: Asphalt bremst weniger als Kies und Gras */
+  const dec=(off?150:85)*dt;if(sp>0){const k=Math.max(0,sp-dec)/sp;w.vt*=k;w.vd*=k}
+  w.rot*=Math.exp(-dt*(off?1.4:.9));w.yaw+=w.rot*dt;
+  o.dist+=w.vt*dt/scMetric(o.dist,o.d||0);o.d=(o.d||0)+w.vd*dt;o.v=w.vt;o.yaw=w.yaw;
+  /* Mauer */
+  const W=g75Wall();if(Math.abs(o.d)>=W){const imp=Math.abs(w.vd)+w.vt*.35;o.d=Math.sign(o.d)*W;
+    if(!w.wall&&imp>14){w.wall=true;const [hl,hw]=phDim(o);phHit(o,hl*.6,Math.sign(o.d)*hw,clamp(imp/90,.15,.8));phHit(o,0,Math.sign(o.d)*hw,clamp(imp/140,.08,.5));
+      const p=posAt(o.dist,o.d);PHX.ev.push({x:p.x,y:p.y,s:o.dist,n:imp*1.4,t:performance.now()});
+      if(imp>26||w.heavy){w.stop=true;w.vt*=.15;w.rot*=.3}else{w.vt*=.55;w.rot*=.5}}
+    w.vd=-w.vd*.15}
+  if(o.dz)phTick(o,dt,false);
+  /* Ende der Rutschpartie */
+  if(Math.hypot(w.vt,w.vd)<6||R.t-w.t0>9){
+    const dz=o.dz&&o.dz.z,front=dz?Math.max(dz.fl,dz.fr):0,wheel=dz?Math.max(dz.fl,dz.fr,dz.rl,dz.rr):0;
+    if(w.stop||wheel>.85||(o.dz&&o.dz.fail)||(w.heavy&&(wheel>.5||Math.random()<.4))){e.wreck=null;gpOut(e,'Unfall nach Kollision');e.outD=o.d;o.v=0;e.wreckYaw=w.yaw;
+      const r=Math.random(),g=G.gp;if(r<.4)gpDeploySC();else if(r<.75)gpVSC();else gpYellow(o.dist,26)}
+    else{e.wreck=null;const y=Math.atan2(Math.sin(w.yaw),Math.cos(w.yaw));o.yaw=0;o.sy=y;o.wr=0;o.v=Math.max(o.v,15);e.spinT=0;
+      if(front>.12&&!e.box){e.box=true;e.next=gpRec(e);gpRc(`${esc(e.code)}: ${tl('Frontflügel beschädigt – kommt an die Box')}`,'info')}
+      else gpRc(`${esc(e.code)} ${tl('fährt weiter')}`,'info')}}}}
+/* Wrack bleibt so stehen, wie es eingeschlagen ist */
+{const ai=scrAI;scrAI=function(o,dt,all){const r=ai.apply(this,arguments);const e=o&&o.gp;if(e&&e.out&&e.wreckYaw!=null)o.yaw=e.wreckYaw;return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>#g70Res.g75W .g65Foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}</style>`);
+Object.assign(EN,{'Nach Teamstärke':'By team strength','Startaufstellung':'Starting grid','WARTE AUF DIE ANDEREN':'WAITING FOR THE OTHERS','ALLE SIND FERTIG':'EVERYONE IS DONE','Spieler fertig':'players done',
+  'Das Rennen startet automatisch, sobald alle ihre Runden gefahren sind.':'The race starts automatically once everyone has driven their laps.','Der Host startet das Rennen, sobald alle fertig sind.':'The host starts the race once everyone is done.',
+  'fährt noch …':'still driving …','Wer noch fährt und nicht fertig wird, startet von hinten.':'Anyone still driving starts from the back.','RENNEN JETZT STARTEN':'START RACE NOW','Spieler':'Player',
+  'Pole Position! Jetzt nur noch einen sauberen Start.':'Pole position! Now just a clean start.','Wir starten von':'We start from','nach Kontakt mit':'after contact with','HEFTIGER CRASH!':'BIG CRASH!',
+  'Frontflügel beschädigt – kommt an die Box':'front wing damaged – coming into the pits','fährt weiter':'continues','Unfall nach Kollision':'Crash after collision'});
 
 /* =====================================================================
    66.1 – Strecken-Editor ohne Formprüfung; Namens- und Textfilter
