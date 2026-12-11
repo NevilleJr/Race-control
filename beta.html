@@ -2282,6 +2282,24 @@ body.mob .sbxTouch{position:absolute;left:12px;right:230px;bottom:calc(var(--sab
 /* Freundesliste/Einladen über der Sandbox */
 body.sbxOn #soc{z-index:450}
 .lobK.sbx{background:#14a8ff!important;color:#fff!important}
+/* 66.7 Open World: Weltkarte, Entdeckungen, Online-Liste */
+#sbx .sbxPl s{width:20px;height:20px;display:grid;place-items:center;font:900 12px 'Barlow Condensed',sans-serif;color:#fff;text-decoration:none;box-shadow:0 0 0 1.5px #fff}
+#sbx .owOn{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-weight:700}#sbx .owOn i{width:8px;height:8px;border-radius:50%;background:var(--ok,#2fd27a);box-shadow:0 0 8px var(--ok,#2fd27a)}
+#sbx .owBar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}#sbx .owBar i{display:block;height:100%;background:var(--acc)}
+#sbx .owDn{margin:6px 0 8px;color:#c9cdd6}#sbx .owDn b{color:#fff;font-size:15px}
+#owMap{position:absolute;inset:0;z-index:20;display:flex;gap:14px;padding:calc(var(--sat,0px) + 14px) 14px 14px;background:rgba(6,8,12,.88);backdrop-filter:blur(4px)}
+#owMap .owMapC{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+#owMap #owMapCv{position:static!important;inset:auto!important;border-radius:4px;border:1px solid rgba(255,255,255,.12);cursor:crosshair;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#owMap .owMapS{width:290px;flex:none;overflow:auto;padding:16px;background:var(--panel);border:1px solid rgba(255,255,255,.07);border-top:3px solid var(--acc);border-radius:4px}
+#owMap .owMapS small{color:var(--acc);font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.2em}#owMap h3{font:800 24px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 6px}
+#owMap h4{margin:14px 0 6px;font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:var(--mut)}
+#owMap .owCnt{margin:10px 0 0;font-size:13px;color:#c9cdd6}#owMap .owCnt b{font-size:20px;color:#fff}
+#owMap .owPoi{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+#owMap .owPoi>button:first-child{flex:1;text-align:left;padding:6px 8px;border-radius:4px;border:1px solid transparent;background:#101016;color:#777;font:600 13px 'Titillium Web',sans-serif;cursor:pointer}
+#owMap .owPoi.d>button:first-child{color:#fff}#owMap .owPoi.on>button:first-child{border-color:#ffd34d}
+#owMap .owMapS>.btn{width:100%;margin-top:14px}
+#owMap kbd{display:inline-block;min-width:16px;padding:0 5px;border:1px solid rgba(255,255,255,.25);border-radius:3px;font:700 10.5px/16px 'Barlow Condensed',sans-serif}
+@media (max-width:800px){#owMap{flex-direction:column}#owMap .owMapS{width:auto;max-height:38vh}}
 </style>
 </head>
 <body>
@@ -6649,7 +6667,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='66.6';
+const GAMEVER='66.7';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -17351,7 +17369,7 @@ Object.assign(EN,{'Deine Eingabe':'Your input','Dein gespeicherter Name':'Your s
           Sprüngen und Überschlägen, eigene Oberfläche, Autowahl
    ===================================================================== */
 const SBX_SZ=1000,SBX_N=280,SBX_D=SBX_SZ/SBX_N,SBX_SP=[-150,0],SBX_S=.225;   // 66.6: 1 km, wiederholt sich endlos
-const sbxW=v=>v-SBX_SZ*Math.round(v/SBX_SZ);   // Modell-Einheit → Meter
+const sbxW=v=>v;   // Modell-Einheit → Meter
 const SBX={on:false,set:{car:'gt',mtn:70,hill:8,cnt:14,rough:30,jump:3,seed:1},cam:'chase',k:{w:0,s:0,a:0,d:0,hb:0},panel:true,stat:{vmax:0,flips:0,air:0,best:0}};
 const SBX_CARS=[
  {id:'f1',n:'Formel 1',body:'f1',col:'#e10600',c2:'#111111',m:800,cog:.30,pow:11,vmax:92,mu:1.7,down:1.6,trav:.10,drive:'r',brk:16,steer:.42},
@@ -17435,7 +17453,7 @@ function sbxBuildCar(){const W=SBX.W,d=sbxDef();if(SBX.B&&SBX.B.grp){W.scene.rem
     [xr0,yt,-zz*.7],[xr0,yt,zz*.7],[xr1,yt,-zz*.7],[xr1,yt,zz*.7],[x1*.9,(yb+ym)/2,0],[x0*.9,(yb+ym)/2,0]].map(a=>new THREE.Vector3(...a));
   sbxPlace(true)}
 function sbxPlace(start){const B=SBX.B;let x,z,yaw;if(start||!B.p.lengthSq()){x=SBX_SP[0];z=SBX_SP[1];yaw=0}else{x=B.p.x;z=B.p.z;const f=new THREE.Vector3(1,0,0).applyQuaternion(B.q);yaw=Math.atan2(-f.z,f.x)}
-  B.p.set(x,sbxH(x,z)+B.def.cog+.6,z);B.q.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw);B.v.set(0,0,0);B.w.set(0,0,0);B.st=0;B.air=0;B.inv=false;B.wh.forEach(w=>{w.c=0;w.t=w.L});
+  B.p.set(x,sbxH(x,z,start?undefined:B.p.y+2)+B.def.cog+.6,z);B.q.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw);B.v.set(0,0,0);B.w.set(0,0,0);B.st=0;B.air=0;B.inv=false;B.wh.forEach(w=>{w.c=0;w.t=w.L});
   if(start)Object.assign(SBX.stat,{vmax:0,flips:0,air:0,best:0})}
 /* ---------- Physik (Starrkörper mit vier Federbeinen und Reifenkräften) ---------- */
 const SBXV={a:null};
@@ -17448,12 +17466,12 @@ function sbxStep(dt){const B=SBX.B,d=B.def,m=B.m,K=SBX.k,V=SBXV.a||(SBXV.a=Array
   let thr=K.w?1:0,brk=K.s&&vf>1.2?1:0,rev=K.s&&vf<=1.2?1:0;if(SBX.pause){thr=0;rev=0}
   const nD=B.wh.filter(x=>x.drive).length||1;let onG=0;
   for(const wl of B.wh){A.copy(wl.mount).applyQuaternion(q).add(p);dn.copy(up).negate();
-    const at=t=>{tmp.copy(A).addScaledVector(dn,t);return tmp.y-sbxH(tmp.x,tmp.z)};
+    const at=t=>{tmp.copy(A).addScaledVector(dn,t);return tmp.y-sbxH(tmp.x,tmp.z,tmp.y)};
     let t;const f0=at(0);if(f0<=0)t=0;else if(at(wl.L)>0)t=wl.L;else{let lo=0,hi=wl.L;for(let i=0;i<10;i++){const mid=(lo+hi)/2;if(at(mid)>0)lo=mid;else hi=mid}t=(lo+hi)/2}
     const c=wl.L-t,cv=(c-wl.c)/dt;wl.c=c;wl.t=t;wl.on=t<wl.L;
     if(!wl.on){wl.spin+=(wl.drive&&thr?40:0)*dt;continue}onG++;
     let N=Math.max(0,B.k*c+B.cd*cv);if(c>d.trav)N+=B.k*8*(c-d.trav);
-    P.copy(A).addScaledVector(dn,t);sbxNorm(P.x,P.z,n);
+    P.copy(A).addScaledVector(dn,t);sbxNorm(P.x,P.z,n,P.y);
     rel.copy(P).sub(p);vp.copy(w).cross(rel).add(v);
     const s=wl.front?B.st:0;fd.set(Math.cos(s),0,-Math.sin(s)).applyQuaternion(q);fd.addScaledVector(n,-fd.dot(n)).normalize();sd.copy(fd).cross(n);
     const vl=vp.dot(fd),vs=vp.dot(sd),load=N*Math.max(0,up.dot(n)),mu=d.mu*(K.hb&&!wl.front?.5:1),share=m/B.wh.length/dt;
@@ -17473,8 +17491,8 @@ function sbxStep(dt){const B=SBX.B,d=B.def,m=B.m,K=SBX.k,V=SBXV.a||(SBXV.a=Array
   if(d.down)F.addScaledVector(up,-d.down*m*9.81*Math.min(1.6,(vf/60)**2));
   /* Karosserie trifft Boden (Aufsetzen, Dach, Seite) */
   const kb=m*9.81*22,cb=2*Math.sqrt(kb*m/6)*.55;let hit=0;
-  for(const pt of B.pts){tmp.copy(pt).applyQuaternion(q).add(p);const hg=sbxH(tmp.x,tmp.z),dep=hg-tmp.y;if(dep<=0)continue;hit++;
-    P.copy(tmp);sbxNorm(P.x,P.z,n);rel.copy(P).sub(p);vp.copy(w).cross(rel).add(v);const vn=vp.dot(n),Fn=Math.max(0,kb*dep*n.y-cb*vn);
+  for(const pt of B.pts){tmp.copy(pt).applyQuaternion(q).add(p);const hg=sbxH(tmp.x,tmp.z,tmp.y);let dep=hg-tmp.y;if(dep<=0||dep>2.5)continue;dep=Math.min(dep,.8);hit++;
+    P.copy(tmp);sbxNorm(P.x,P.z,n,P.y);rel.copy(P).sub(p);vp.copy(w).cross(rel).add(v);const vn=vp.dot(n),Fn=Math.max(0,kb*dep*n.y-cb*vn);
     vp.addScaledVector(n,-vn);const vt=vp.length();frc.copy(n).multiplyScalar(Fn);if(vt>1e-3)frc.addScaledVector(vp,-Math.min(.75*Fn,vt*m/6/dt)/vt);add(frc,P)}
   /* Integration */
   v.addScaledVector(F,dt/m);
@@ -17484,9 +17502,7 @@ function sbxStep(dt){const B=SBX.B,d=B.def,m=B.m,K=SBX.k,V=SBXV.a||(SBXV.a=Array
   p.addScaledVector(v,dt);
   const dq=SBXV.dq||(SBXV.dq=new THREE.Quaternion());dq.set(w.x,w.y,w.z,0).multiply(q);q.x+=dq.x*dt/2;q.y+=dq.y*dt/2;q.z+=dq.z*dt/2;q.w+=dq.w*dt/2;q.normalize();
   /* Arena-Grenze */
-  /* endloses Gelände: Auto und Kamera unsichtbar um eine Kachel zurücksetzen */
-  const hz=SBX_SZ/2;if(Math.abs(p.x)>hz||Math.abs(p.z)>hz){const sx=Math.abs(p.x)>hz?Math.sign(p.x)*SBX_SZ:0,sz=Math.abs(p.z)>hz?Math.sign(p.z)*SBX_SZ:0;p.x-=sx;p.z-=sz;if(SBX.cp){SBX.cp.x-=sx;SBX.cp.z-=sz}if(SBX.W&&SBX.W.cam){SBX.W.cam.position.x-=sx;SBX.W.cam.position.z-=sz}SBX.shift=(SBX.shift||0)+1;try{sbxOnShift&&sbxOnShift(sx,sz)}catch(_){}}
-  const hg=sbxH(p.x,p.z);if(p.y<hg-1.5){p.y=hg+1.5;v.y=Math.max(0,v.y)}
+  const hg=sbxH(p.x,p.z,p.y);if(p.y<hg-1.5){p.y=hg+1.5;v.y=Math.max(0,v.y)}
   /* Statistik: Flugzeit, Überschläge */
   if(!onG&&!hit){B.air+=dt}else{if(B.air>.35){SBX.stat.air=B.air;SBX.stat.best=Math.max(SBX.stat.best,B.air)}B.air=0}
   const inv=up.y<-.3;if(inv&&!B.inv){SBX.stat.flips++;sbxToast(tl('ÜBERSCHLAG!'))}B.inv=inv;
@@ -17499,7 +17515,7 @@ function sbxSync(dt){const B=SBX.B,W=SBX.W;B.grp.position.copy(B.p);B.grp.quater
   if(hv.length()>6&&hv.dot(dir)>0)dir.lerp(hv.normalize(),.35);if(dir.lengthSq()<1e-4)dir.set(1,0,0);dir.normalize();
   if(SBX.cam==='hood'){const up=new THREE.Vector3(0,1,0).applyQuaternion(B.q),e=B.p.clone().addScaledVector(up,.95).addScaledVector(fw,-.2);cam.position.copy(e);cam.up.copy(up);cam.lookAt(e.clone().addScaledVector(fw,10).addScaledVector(up,-.6))}
   else{const far=SBX.cam==='far',dist=far?16:9.5,ht=far?6.5:3.4,tg=B.p.clone().addScaledVector(dir,-dist);tg.y=B.p.y+ht;
-    if(!SBX.cp)SBX.cp=tg.clone();SBX.cp.lerp(tg,1-Math.exp(-dt*5));const gh=sbxH(SBX.cp.x,SBX.cp.z)+1.4;if(SBX.cp.y<gh)SBX.cp.y=gh;
+    if(!SBX.cp)SBX.cp=tg.clone();SBX.cp.lerp(tg,1-Math.exp(-dt*5));const gh=sbxH(SBX.cp.x,SBX.cp.z,SBX.cp.y)+1.4;if(SBX.cp.y<gh)SBX.cp.y=gh;
     cam.position.copy(SBX.cp);cam.up.set(0,1,0);cam.lookAt(B.p.x+dir.x*3,B.p.y+.8,B.p.z+dir.z*3)}
   W.sun.position.set(B.p.x+30,B.p.y+60,B.p.z+20);W.sun.target.position.copy(B.p);sbxTiles()}
 function sbxLoop(now){if(!SBX.on)return;SBX.raf=requestAnimationFrame(sbxLoop);const dt=Math.min(.05,(now-(SBX.t||now))/1000);SBX.t=now;
@@ -17508,7 +17524,7 @@ function sbxLoop(now){if(!SBX.on)return;SBX.raf=requestAnimationFrame(sbxLoop);c
 /* ---------- Oberfläche ---------- */
 function sbxToast(t){const el=$('sbxToast');if(!el)return;el.textContent=t;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
 function sbxHud(){const B=SBX.B,el=$('sbxHud');if(!el||!B)return;const up=new THREE.Vector3(0,1,0).applyQuaternion(B.q),fw=new THREE.Vector3(1,0,0).applyQuaternion(B.q),rt=new THREE.Vector3(0,0,1).applyQuaternion(B.q);
-  const pitch=Math.atan2(fw.y,Math.hypot(fw.x,fw.z))*180/Math.PI,roll=Math.atan2(rt.y,up.y)*180/Math.PI,sp=B.v.length()*3.6,gh=Math.max(0,B.p.y-B.def.cog-sbxH(B.p.x,B.p.z)),S=SBX.stat,f=x=>Math.round(x);
+  const pitch=Math.atan2(fw.y,Math.hypot(fw.x,fw.z))*180/Math.PI,roll=Math.atan2(rt.y,up.y)*180/Math.PI,sp=B.v.length()*3.6,gh=Math.max(0,B.p.y-B.def.cog-sbxH(B.p.x,B.p.z,B.p.y)),S=SBX.stat,f=x=>Math.round(x);
   const fl=v=>v.toFixed(1).replace('.',',');
   el.innerHTML=`<div class="sbxSp"><b>${f(sp)}</b><span>km/h</span></div>
    <div class="sbxRow"><span>${tl('Neigung')}</span><b>${f(pitch)}°</b></div><div class="sbxRow"><span>${tl('Seitenlage')}</span><b class="${Math.abs(roll)>35?'bad':''}">${f(roll)}°</b></div>
@@ -17566,7 +17582,7 @@ document.addEventListener('input',e=>{if(!SBX.on)return;const t=e.target;if(!t||
 ['pointerdown','pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(!SBX.on)return;const b=e.target.closest&&e.target.closest('[data-sbxk]');if(!b)return;e.preventDefault();SBX.k[b.dataset.sbxk]=ev==='pointerdown'?1:0;b.classList.toggle('on',ev==='pointerdown')},true));
 /* ---------- Startmenü-Kachel ---------- */
 function sbxTile(){return `<div class="hm hSbx" data-home="sbx" tabindex="0"><svg class="sbxArt" viewBox="0 0 220 110" aria-hidden="true"><path d="M0 96 Q40 40 78 70 T150 34 T220 80 V110 H0Z" fill="rgba(61,220,132,.28)"/><path d="M0 104 Q60 70 110 88 T220 92 V110 H0Z" fill="rgba(61,220,132,.45)"/><g transform="translate(92 46) rotate(-18)"><rect x="0" y="6" width="42" height="12" rx="4" fill="#14a8ff"/><rect x="10" y="0" width="20" height="9" rx="3" fill="#0b7dc4"/><circle cx="9" cy="19" r="5" fill="#111"/><circle cx="33" cy="19" r="5" fill="#111"/></g></svg>
-  <div class="hTx"><div class="hT">SANDBOX</div><div class="hS">${tl('Berge bauen, springen, überschlagen')}</div></div></div>`}
+  <div class="hTx"><div class="hT">SANDBOX</div><div class="hS">${tl('Riesige Insel erkunden – mit allen online')}</div></div></div>`}
 function sbxTileAdd(){const h=$('lHome');if(h&&!h.querySelector('.hSbx'))h.insertAdjacentHTML('beforeend',sbxTile())}
 try{sbxTileAdd()}catch(_){}
 {const im=initMenu;initMenu=function(){const r=im.apply(this,arguments);try{sbxTileAdd()}catch(_){}return r}}
@@ -17578,7 +17594,7 @@ Object.assign(EN,{'SANDBOX':'SANDBOX','Gelände & Auto':'Terrain & car','Nichts 
  '3D-Grafik konnte nicht geladen werden. Prüfe die Internetverbindung.':'3D graphics could not be loaded. Check your internet connection.','Aufgerichtet':'Reset','ÜBERSCHLAG!':'ROLLOVER!',
  'Neigung':'Pitch','Seitenlage':'Roll','Über Boden':'Above ground','Höhe':'Altitude','Letzter Sprung':'Last jump','Überschläge':'Rollovers','Spitze':'Top speed',
  'Auto liegt auf der Seite – R zum Aufrichten':'Car is on its side – press R to reset','Kamera: Verfolger':'Camera: chase','Kamera: Weit':'Camera: wide','Kamera: Motorhaube':'Camera: hood',
- 'Berge bauen, springen, überschlagen':'Build hills, jump, roll over','Formel 1':'Formula 1','Hypercar':'Hypercar','Sportwagen':'Sports car','Muscle Car':'Muscle car','Coupé':'Coupé','Kleinwagen':'Small car','Geländewagen':'Off-roader','Oldtimer':'Classic','Roadster':'Roadster'});
+ 'Riesige Insel erkunden – mit allen online':'Explore a huge island – with everyone online','Formel 1':'Formula 1','Hypercar':'Hypercar','Sportwagen':'Sports car','Muscle Car':'Muscle car','Coupé':'Coupé','Kleinwagen':'Small car','Geländewagen':'Off-roader','Oldtimer':'Classic','Roadster':'Roadster'});
 /* =====================================================================
    66.4 – Sandbox-Minimap: Höhenkarte (Farbskala + Höhenlinien + Schattierung),
           Rampen, Start, eigene Position mit Blickrichtung und Spur.
@@ -17796,7 +17812,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     if(!v||typeof v.code!=='string'||Date.now()-msOf(v.at)>90000){SO.err=tl('Diese Lobby gibt es nicht mehr.');soErr();b.disabled=false;return}
     if(v.v!==String(GAMEVER)){SO.err=tl('Der Host spielt eine andere Version.');soErr();b.disabled=false;return}
     if(v.pw){SO.err=tl('Diese Lobby hat ein Passwort – lass dich einladen.');soErr();b.disabled=false;return}
-    soClose();lobGo({code:v.code,k:v.k},'','')}catch(_){SO.err=tl('Keine Verbindung.');soErr();b.disabled=false}},true);
+    soClose();lobGo({code:v.code,k:v.k,trk:v.trk},'','')}catch(_){SO.err=tl('Keine Verbindung.');soErr();b.disabled=false}},true);
 Object.assign(EN,{'Das Gelände wiederholt sich endlos. Nichts wird gespeichert.':'The terrain repeats endlessly. Nothing is saved.','ONLINE':'ONLINE','STEUERUNG':'CONTROLS',
  'Der Host bestimmt das Gelände.':'The host decides the terrain.','Gas · Bremse / Rückwärts':'Throttle · brake / reverse','Lenken':'Steer','Leertaste':'Space','Handbremse':'Handbrake','Karte':'Map',
  'Verbinde …':'Connecting …','Fahrt zusammen mit Freunden durch dasselbe Gelände.':'Drive through the same terrain together with friends.','Freunde einladen':'Invite friends',
@@ -17804,6 +17820,434 @@ Object.assign(EN,{'Das Gelände wiederholt sich endlos. Nichts wird gespeichert.
  'Online beenden':'Stop online','Verlassen':'Leave','Deine Sandbox steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.':'Your sandbox is in the lobby list. Friends see you in their friends list.',
  'Du bist in der Sandbox des Hosts.':"You are in the host's sandbox.",'Online nur mit Konto':'Online needs an account','Sandbox':'Sandbox','Berge':'mountains','Verbindung zum Host beendet':'Connection to the host ended',
  'Diese Lobby hat ein Passwort – lass dich einladen.':'This lobby has a password – ask for an invite.'});
+/* =====================================================================
+   66.7 – OPEN WORLD: feste, immer gleiche Insel (10 × 10 km) mit Städten,
+          Bergen, Straßen, Tunneln, Brücken, Flüssen, Seen, Wäldern,
+          Flugplatz, Rennoval, Stuntpark, Leuchtturm; Entdeckungen und
+          Weltkarte; eine gemeinsame Online-Lobby für alle.
+   ===================================================================== */
+const OW_S=10000,OW_H=5000,OW_C=5,OW_N=2000,OW_G=2001,OW_SEED=7331,OW_WN=1001;
+const OW={ready:false,H:null,F:null,Wl:null,tun:new Map(),bk:new Map(),roads:[],tunnels:[],bridges:[],lakes:[],rivers:[],bld:[],bbk:new Map(),poi:[],ch:new Map(),tr:new Map(),tc:new Map(),wp:null};
+const owSS=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+function owHash(i,j,s){let h=(Math.imul(i|0,374761393)+Math.imul(j|0,668265263)+Math.imul((s||0)+OW_SEED,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
+function owN(x,z,s){const i=Math.floor(x),j=Math.floor(z),fx=x-i,fz=z-j,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz),a=owHash(i,j,s),b=owHash(i+1,j,s),c=owHash(i,j+1,s),d=owHash(i+1,j+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function owF(x,z,o,s){let t=0,a=1,f=1,n=0;for(let k=0;k<o;k++){t+=a*owN(x*f+k*17.3,z*f-k*9.1,s+k);n+=a;a*=.5;f*=2.03}return t/n}
+function owR(x,z,o){let t=0,a=1,f=1,n=0;for(let k=0;k<o;k++){const v=1-Math.abs(owN(x*f+k*5.7,z*f+k*3.1,90+k)*2-1);t+=a*v*v;n+=a;a*=.5;f*=2.1}return t/n}
+const owForest=(x,z)=>owF(x/800+11,z/800-7,3,41);
+function owSegD(x,z,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz||1,t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1);return [Math.hypot(x-ax-dx*t,z-az-dz*t),t]}
+const owIdx=(x,z)=>clamp(Math.round((z+OW_H)/OW_C),0,OW_N)*OW_G+clamp(Math.round((x+OW_H)/OW_C),0,OW_N);
+function owHg(x,z){const H=OW.H,G=OW_G,fx=clamp((x+OW_H)/OW_C,0,OW_N-1e-4),fz=clamp((z+OW_H)/OW_C,0,OW_N-1e-4),i=fx|0,j=fz|0,u=fx-i,v=fz-j,k=j*G+i;
+  return H[k]*(1-u)*(1-v)+H[k+1]*u*(1-v)+H[k+G]*(1-u)*v+H[k+G+1]*u*v}
+function owEach(cx,cz,R,fn){const i0=Math.max(0,Math.floor((cx-R+OW_H)/OW_C)),i1=Math.min(OW_N,Math.ceil((cx+R+OW_H)/OW_C)),j0=Math.max(0,Math.floor((cz-R+OW_H)/OW_C)),j1=Math.min(OW_N,Math.ceil((cz+R+OW_H)/OW_C));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)fn(j*OW_G+i,-OW_H+i*OW_C,-OW_H+j*OW_C)}
+function owWater(x,z){const i=clamp(Math.round((x+OW_H)/10),0,OW_WN-1),j=clamp(Math.round((z+OW_H)/10),0,OW_WN-1);let w=OW.Wl[j*OW_WN+i];if(owHg(x,z)<.3)w=Math.max(w,0);return w}
+/* ---------- feste Planung der Insel ---------- */
+const OW_MTN=[{n:'Hochspitz',p:[[-3000,-2500],[-1200,-3300],[600,-3100],[2000,-2700]],h:430,w:650},{n:'Ostgrat',p:[[2700,-900],[3400,700],[3600,1500]],h:340,w:520},
+  {n:'Westkuppe',p:[[-3800,-1200],[-3300,-300]],h:210,w:450},{n:'Mittelhügel',p:[[-400,-700],[300,-1200]],h:120,w:380}];
+const OW_CITY=[{n:'Neustadt',x:300,z:600,r:380,big:1},{n:'Hafenstadt',x:1400,z:3150,r:400,big:1},{n:'Seestadt',x:-2250,z:550,r:280},{n:'Ostheim',x:2850,z:2150,r:250},
+  {n:'Bergdorf',x:-1500,z:-1800,r:170},{n:'Waldhof',x:-700,z:2750,r:150},{n:'Felsental',x:2100,z:-250,r:150}];
+const OW_LAKE=[{n:'Blausee',x:-2750,z:1250,r:260},{n:'Bergsee',x:-900,z:-2350,r:150},{n:'Sonnensee',x:1600,z:-1250,r:220}];
+const OW_RIV=[{n:'Silberbach',p:[[-900,-2200],[-1100,-1300],[-1900,-300],[-2700,250],[-2850,1000]]},{n:'Westfluss',p:[[-2950,1450],[-3600,1550],[-4300,1350],[-5000,1250]]},
+  {n:'Ostfluss',p:[[2700,600],[2450,1200],[2300,1600],[2250,2600],[2400,3600],[2500,5000]]}];
+const OW_FEAT={air:{n:'Flugplatz',x:-2300,z:3300,hx:620,hz:40},oval:{n:'Rennoval',x:-700,z:1500,a:260,b:130},stunt:{n:'Stuntpark',x:900,z:-700,r:170}};
+function owBase(x,z){const wx=x+(owF(x/1500,z/1500,2,11)-.5)*600,wz=z+(owF(x/1500+9,z/1500,2,12)-.5)*600;
+  const r=Math.hypot(x,z)/4500+(owF(x/2000,z/2000,3,3)-.5)*.3,L=owSS((1-r)/.16);
+  let h=6+owF(x/1100,z/1100,4,5)*38+(owF(x/300,z/300,3,6)-.5)*14;
+  for(const M of OW_MTN){let d=1e9;for(let i=0;i<M.p.length-1;i++)d=Math.min(d,owSegD(wx,wz,M.p[i][0],M.p[i][1],M.p[i+1][0],M.p[i+1][1])[0]);if(d<M.w*2.6)h+=M.h*Math.exp(-((d/M.w)**2)*1.6)*(.45+.75*owR(x/900,z/900,5))}
+  return -30+(h+30)*L}
+function owWiggle(P,amp,seed){const out=[P[0]];for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/320)),nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L;
+    for(let k=1;k<n;k++){const t=k/n,o=(owHash(s*31+k,seed,5)-.5)*2*amp;out.push([a[0]+(b[0]-a[0])*t+nx*o,a[1]+(b[1]-a[1])*t+nz*o])}out.push(b)}return out}
+function owSpline(P,step){const out=[],n=P.length;for(let s=0;s<n-1;s++){const p0=P[Math.max(0,s-1)],p1=P[s],p2=P[s+1],p3=P[Math.min(n-1,s+2)],L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),k=Math.max(1,Math.round(L/step));
+    for(let t=0;t<k;t++){const u=t/k,u2=u*u,u3=u2*u,f=(a,b,c,d)=>.5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u2+(-a+3*b-3*c+d)*u3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])])}}out.push(P[n-1].slice());return out}
+function owCoast(x,z,dx,dz){let px=x,pz=z;for(let i=0;i<600;i++){if(owHg(px,pz)<1.5)return [px-dx*45,pz-dz*45];px+=dx*10;pz+=dz*10}return [px,pz]}
+/* ---------- Erzeugung ---------- */
+function owGen(){if(OW.ready)return;const t0=performance.now(),G=OW_G;
+  const H=OW.H=new Float32Array(G*G),F=OW.F=new Uint8Array(G*G),Wl=OW.Wl=new Float32Array(OW_WN*OW_WN).fill(-1e9);
+  const CW=501,C=new Float32Array(CW*CW);for(let j=0;j<CW;j++)for(let i=0;i<CW;i++)C[j*CW+i]=owBase(-OW_H+i*20,-OW_H+j*20);
+  for(let j=0;j<G;j++){const cz=j/4,j0=Math.min(CW-2,cz|0),v=cz-j0;for(let i=0;i<G;i++){const cx=i/4,i0=Math.min(CW-2,cx|0),u=cx-i0,k=j0*CW+i0;
+    H[j*G+i]=C[k]*(1-u)*(1-v)+C[k+1]*u*(1-v)+C[k+CW]*(1-u)*v+C[k+CW+1]*u*v+(owN(i*.125,j*.125,21)-.5)*1.6}}
+  const flat=(cx,cz,R0,R1,lv,dist,flag,ext)=>owEach(cx,cz,R1+4+(ext||0),(k,x,z)=>{const d=dist(x,z);if(d>=R1)return;const w=owSS((R1-d)/(R1-R0));H[k]+=(lv-H[k])*w;if(d<R0)F[k]|=flag});
+  /* Küstenpunkte */
+  const lh=owCoast(-700,-3700,0,-1),cape=owCoast(3900,-150,1,0),beach=owCoast(300,3700,0,1);
+  /* Städte und Anlagen */
+  for(const c of OW_CITY){c.lv=Math.max(5,owHg(c.x,c.z));flat(c.x,c.z,c.r,c.r*1.9,c.lv,(x,z)=>Math.hypot(x-c.x,z-c.z),2)}
+  const A=OW_FEAT.air;A.lv=Math.max(5,owHg(A.x,A.z));flat(A.x,A.z,10,140,A.lv,(x,z)=>Math.hypot(Math.max(0,Math.abs(x-A.x)-A.hx),Math.max(0,Math.abs(z-A.z)-A.hz)),2,A.hx+A.hz);
+  const O=OW_FEAT.oval;O.lv=Math.max(5,owHg(O.x,O.z));flat(O.x,O.z,10,140,O.lv,(x,z)=>{const q=Math.hypot((x-O.x)/(O.a+30),(z-O.z)/(O.b+30));return Math.max(0,q-1)*(O.b+30)},2,O.a+30);
+  const S=OW_FEAT.stunt;S.lv=Math.max(5,owHg(S.x,S.z));flat(S.x,S.z,S.r,S.r*1.8,S.lv,(x,z)=>Math.hypot(x-S.x,z-S.z),2);
+  /* Seen */
+  for(const L of OW_LAKE){L.lv=Math.max(3,owHg(L.x,L.z));const R=L.r*1.15+80;
+    owEach(L.x,L.z,R,(k,x,z)=>{const d=Math.hypot(x-L.x,z-L.z),re=L.r*(.85+.3*owN(x/120,z/120,51));
+      if(d<re)H[k]=Math.min(H[k],L.lv-1.2-(1-(d/re)**2)*12);else{const w=owSS((re+75-d)/45);H[k]+=(Math.max(H[k],L.lv+.6)-H[k])*w}});
+    owEachW(L.x,L.z,L.r*1.2,(k,x,z)=>{if(owHg(x,z)<L.lv)Wl[k]=Math.max(Wl[k],L.lv)})}
+  /* Flüsse */
+  const lakeAt=(x,z)=>OW_LAKE.find(L=>Math.hypot(x-L.x,z-L.z)<L.r*1.1);
+  for(const Rv of OW_RIV){const P=owSpline(owWiggle(Rv.p,70,Rv.n.length),10),s0=lakeAt(P[0][0],P[0][1]),s1=lakeAt(P[P.length-1][0],P[P.length-1][1]);
+    let wl=s0?s0.lv:owHg(P[0][0],P[0][1])-1.8;const pts=[];
+    for(let i=0;i<P.length;i++){const [x,z]=P[i];wl=Math.min(wl,owHg(x,z)-1.8);if(s1)wl=Math.max(wl,s1.lv);pts.push([x,z,Math.max(wl,0),8+i/P.length*6])}
+    Rv.pts=pts;OW.rivers.push(Rv);
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],w=a[3];
+      owEach(a[0],a[1],w+70,(k,x,z)=>{const [d]=owSegD(x,z,a[0],a[1],b[0],b[1]);if(d>w+70)return;const tg=d<w?a[2]-.5-2.4*(1-(d/w)**2):a[2]+(d-w)*.55;if(tg<H[k])H[k]=tg});
+      owEachW(a[0],a[1],w+3,(k,x,z)=>{if(owSegD(x,z,a[0],a[1],b[0],b[1])[0]<w+2)Wl[k]=Math.max(Wl[k],a[2])})}}
+  /* Straßen */
+  const C0=OW_CITY,cp=n=>{const c=C0.find(c=>c.n===n);return [c.x,c.z]};
+  const RD=[[cp('Neustadt'),[700,1500],[1100,2300],cp('Hafenstadt')],[cp('Neustadt'),[-600,500],[-1500,700],cp('Seestadt')],[cp('Neustadt'),[1300,1100],[2100,1700],cp('Ostheim')],
+    [cp('Ostheim'),[2700,2900],[2100,3500],cp('Hafenstadt')],[cp('Seestadt'),[-1900,1600],[-1200,2300],cp('Waldhof'),[300,3200],cp('Hafenstadt')],
+    [cp('Neustadt'),[0,-300],[-700,-1000],cp('Bergdorf')],[cp('Bergdorf'),[-1300,-2700],[-900,-3400],lh],[cp('Neustadt'),[1200,200],cp('Felsental'),[3200,-200],cape],
+    [[-1200,2300],[-1700,2950],[A.x+A.hx-30,A.z]],[[-600,500],[-700,1000],[O.x,O.z+O.b]],[[1200,200],[S.x,S.z+S.r*.4]],[cp('Hafenstadt'),[900,3550],beach],[cp('Seestadt'),[-1400,-700],cp('Bergdorf')]];
+  const G2=G*G,rD=new Float32Array(G2).fill(1e9),rL=new Float32Array(G2),rW=new Uint8Array(G2);
+  const addRoad=(P,hw,smooth,lvFix)=>{const pts=P.map(p=>[p[0],p[1]]);const n=pts.length,t=pts.map(p=>owHg(p[0],p[1])),lv=new Float32Array(n),mn=new Float32Array(n);
+    for(let i=0;i<n;i++){let s=0,c=0;for(let k=-smooth;k<=smooth;k++){const q=i+k;if(q<0||q>=n)continue;s+=t[q];c++}lv[i]=lvFix!=null?lvFix:s/c;
+      const w=owWater(pts[i][0],pts[i][1]);mn[i]=Math.max(1.5,w>-1e8?w+6:-1e9);lv[i]=Math.max(lv[i],mn[i])}
+    if(lvFix==null){const g=.45,up=Float32Array.from(lv),lo=Float32Array.from(lv);
+      for(let i=1;i<n;i++)up[i]=Math.max(up[i],up[i-1]-g);for(let i=n-2;i>=0;i--)up[i]=Math.max(up[i],up[i+1]-g);
+      for(let i=1;i<n;i++)lo[i]=Math.min(lo[i],lo[i-1]+g);for(let i=n-2;i>=0;i--)lo[i]=Math.min(lo[i],lo[i+1]+g);
+      for(let i=0;i<n;i++)lv[i]=Math.max(mn[i],(up[i]+lo[i])/2);
+      for(let i=1;i<n;i++)lv[i]=Math.max(lv[i],lv[i-1]-g);for(let i=n-2;i>=0;i--)lv[i]=Math.max(lv[i],lv[i+1]-g)}
+    const ty=new Uint8Array(n);for(let i=0;i<n;i++){const w=owWater(pts[i][0],pts[i][1]),d=t[i]-lv[i];ty[i]=d>10?2:(w>t[i]-1||d<-10)?1:0}
+    /* kurze Tunnel → Einschnitt, Brücken etwas verlängern */
+    for(let i=0;i<n;){let j=i;while(j<n&&ty[j]===ty[i])j++;if(ty[i]===2&&j-i<8)for(let q=i;q<j;q++)ty[q]=0;i=j}
+    const tb=ty.slice();for(let i=0;i<n;i++)if(tb[i]===1)for(let q=Math.max(0,i-2);q<=Math.min(n-1,i+2);q++)if(ty[q]===0)ty[q]=1;
+    const R={pts:pts.map((p,i)=>[p[0],p[1],lv[i],ty[i]]),hw};OW.roads.push(R);
+    for(let i=0;i<n-1;i++){const a=R.pts[i],b=R.pts[i+1];if(a[3]||b[3])continue;
+      owEach(a[0],a[1],hw+50,(k,x,z)=>{const [d,tt]=owSegD(x,z,a[0],a[1],b[0],b[1]);if(d<rD[k]){rD[k]=d;rL[k]=a[2]+(b[2]-a[2])*tt;rW[k]=hw}if(d<hw+4)F[k]|=1})}
+    return R};
+  OW.roadHw=[];for(const P of RD)addRoad(owSpline(owWiggle(P,90,P.length*7+P[0][0]),5),6,12,null);
+  /* Stadtstraßen (Raster) und Landebahn, Rennoval */
+  for(const c of OW_CITY){const sp=70,m=Math.floor(c.r*.85/sp);for(let a=-m;a<=m;a++){const L=Math.sqrt(Math.max(0,(c.r*.85)**2-(a*sp)**2));if(L<40)continue;
+      const z=c.z+a*sp,x=c.x+a*sp,n=Math.ceil(2*L/5);addRoad(Array.from({length:n+1},(_,i)=>[c.x-L+2*L*i/n,z]),5,0,c.lv);addRoad(Array.from({length:n+1},(_,i)=>[x,c.z-L+2*L*i/n]),5,0,c.lv)}}
+  OW.runway=addRoad(Array.from({length:249},(_,i)=>[A.x-A.hx+20+i*5,A.z]),22,0,A.lv);
+  OW.ovalR=addRoad(Array.from({length:241},(_,i)=>{const t=i/240*TAU;return [O.x+Math.cos(t)*O.a,O.z+Math.sin(t)*O.b]}),9,0,O.lv);
+  for(let k=0;k<G2;k++){const d=rD[k];if(d>1e8)continue;const hw=rW[k],L=rL[k];if(d<hw+1.5)H[k]=L;else{const w=owSS(1-(d-hw-1.5)/(3+Math.abs(H[k]-L)*1.4));H[k]+=(L-H[k])*w}}
+  /* Tunnel, Brücken */
+  for(const R of OW.roads){const P=R.pts;for(let i=0;i<P.length;){let j=i;while(j<P.length&&P[j][3]===P[i][3])j++;
+      if(P[i][3]===2){const run=P.slice(Math.max(0,i-1),Math.min(P.length,j+1));OW.tunnels.push({pts:run});
+        const td=new Map();for(let q=0;q<run.length-1;q++){const a=run[q],b=run[q+1];owEach(a[0],a[1],R.hw+8,(k,x,z)=>{const [d,tt]=owSegD(x,z,a[0],a[1],b[0],b[1]);if(d<R.hw+3&&d<(td.get(k)??1e9)){td.set(k,d);OW.tun.set(k,a[2]+(b[2]-a[2])*tt)}})}
+        for(const e of [run.slice(0,9),run.slice(-9)])for(let q=0;q<e.length-1;q++){const a=e[q],b=e[q+1];owEach(a[0],a[1],R.hw+3,(k,x,z)=>{if(owSegD(x,z,a[0],a[1],b[0],b[1])[0]<R.hw+1.5&&H[k]<a[2]+12)F[k]|=16})}}
+      if(P[i][3]===1){const run=P.slice(Math.max(0,i-1),Math.min(P.length,j+1));OW.bridges.push({pts:run,hw:R.hw});
+        for(let q=0;q<run.length-1;q++){const a=run[q],b=run[q+1],s={ax:a[0],az:a[1],bx:b[0],bz:b[1],la:a[2],lb:b[2],hw:R.hw+.5};
+          const bi=new Set();for(const [x,z] of [[a[0],a[1]],[b[0],b[1]]])bi.add(Math.floor((x+OW_H)/100)*1000+Math.floor((z+OW_H)/100));for(const key of bi){if(!OW.bk.has(key))OW.bk.set(key,[]);OW.bk.get(key).push(s)}}}
+      i=j}}
+  /* Stuntpark: Schanzen */
+  OW.ramps=[[-90,-40,0,22,3,6],[-60,60,.6,30,5,7],[40,-90,1.57,26,4,6],[80,40,3.14,40,8,9],[0,0,-.8,18,2.2,5],[-110,110,2.3,24,3.5,6],[120,-60,2.6,20,2.6,5]];
+  for(const [dx,dz,a,len,hh,w] of OW.ramps){const cx=S.x+dx,cz=S.z+dz,ca=Math.cos(a),sa=Math.sin(a);owEach(cx+ca*len/2,cz+sa*len/2,len,(k,x,z)=>{const u=(x-cx)*ca+(z-cz)*sa,v=-(x-cx)*sa+(z-cz)*ca;
+    if(u>-1&&u<len+3&&Math.abs(v)<w+1){F[k]|=8;if(u>0&&u<len)H[k]=Math.max(H[k],S.lv+hh*Math.pow(u/len,1.6)*owSS((w-Math.abs(v))/1.2))}})}
+  /* Gebäude */
+  const bAdd=(x0,z0,x1,z1,y0,hh,col,kind)=>{const b={x0,z0,x1,z1,y0,y1:y0+hh,col,kind};OW.bld.push(b);for(let bx=Math.floor((x0+OW_H)/50);bx<=Math.floor((x1+OW_H)/50);bx++)for(let bz=Math.floor((z0+OW_H)/50);bz<=Math.floor((z1+OW_H)/50);bz++){const key=bx*1000+bz;if(!OW.bbk.has(key))OW.bbk.set(key,[]);OW.bbk.get(key).push(b)}};
+  const PAL=['#c9c2b4','#a9b4c2','#d8d2c4','#8f98a6','#b9a58e','#e0ddd5','#7f8a99','#c4b8a8'];
+  for(const c of OW_CITY){const sp=70,m=Math.ceil(c.r/sp);let ci=0;
+    for(let a=-m;a<m;a++)for(let b=-m;b<m;b++)for(let la=0;la<2;la++)for(let lb=0;lb<2;lb++){ci++;const x0=c.x+a*sp+6+la*29+3,z0=c.z+b*sp+6+lb*29+3,x1=x0+23,z1=z0+23,mx=(x0+x1)/2,mz=(z0+z1)/2,dc=Math.hypot(mx-c.x,mz-c.z);
+      if(dc>c.r*.92)continue;const h0=owHash(ci,c.x|0,61);if(h0<.22)continue;let bad=false;for(const [px,pz] of [[x0,z0],[x1,z0],[x0,z1],[x1,z1],[mx,mz]]){const k=owIdx(px,pz);if(rD[k]<6.5||Math.abs(H[k]-c.lv)>1.5||owWater(px,pz)>c.lv-2)bad=true}if(bad)continue;
+      const q=1-dc/c.r,hh=c.big?8+Math.pow(q,1.6)*95*owHash(ci,7,62)+6*owHash(ci,8,63):6+14*owHash(ci,9,64);const sh=owHash(ci,3,65)*5;
+      bAdd(x0+sh*.3,z0+sh*.2,x1-sh*.4,z1-sh*.3,c.lv,hh,PAL[(owHash(ci,4,66)*PAL.length)|0],'b')}}
+  for(let i=0;i<3;i++){const x=A.x-200+i*90,z=A.z-110;bAdd(x,z-26,x+60,z+26,A.lv,14,'#b8bcc2','h')}
+  bAdd(O.x-120,O.z-O.b-60,O.x+120,O.z-O.b-36,O.lv,10,'#d0d4da','g');
+  /* Leuchtturm, Gipfel */
+  OW.lh={x:lh[0],z:lh[1],y:owHg(lh[0],lh[1])};bAdd(lh[0]-4,lh[1]-4,lh[0]+4,lh[1]+4,OW.lh.y,0,'#fff','l');
+  const peaks=OW_MTN.slice(0,3).map(M=>{let best=[0,0,-1e9];for(const p of M.p)owEach(p[0],p[1],M.w*1.2,(k,x,z)=>{if((x|0)%20===0&&(z|0)%20===0&&H[k]>best[2])best=[x,z,H[k]]});return {n:M.n,x:best[0],z:best[1],y:best[2]}});OW.peaks=peaks;
+  /* Wasserraster: Meer bleibt in owWater */
+  /* Entdeckungen */
+  const P=OW.poi=[];const add=(id,n,x,z,r,k)=>P.push({id,n,x,z,r,k});
+  OW_CITY.forEach(c=>add('c_'+c.n,c.n,c.x,c.z,c.r*.8,'Stadt'));OW_LAKE.forEach(L=>add('l_'+L.n,L.n,L.x,L.z,L.r*1.3,'See'));peaks.forEach(p=>add('p_'+p.n,p.n,p.x,p.z,90,'Gipfel'));
+  add('f_air',A.n,A.x,A.z,380,'Anlage');add('f_oval',O.n,O.x,O.z,260,'Anlage');add('f_stunt',S.n,S.x,S.z,170,'Anlage');add('f_lh','Leuchtturm',lh[0],lh[1],120,'Ort');add('f_cape','Ostkap',cape[0],cape[1],150,'Ort');add('f_beach','Sandstrand',beach[0],beach[1],200,'Ort');
+  OW.tunnels.forEach((t,i)=>{const m=t.pts[t.pts.length>>1];add('t_'+i,(OW.tunnels.length>1?tl('Tunnel')+' '+(i+1):tl('Tunnel')),m[0],m[1],60,'Tunnel')});
+  OW_RIV.forEach(R=>{const m=R.pts[R.pts.length>>1];add('r_'+R.n,R.n,m[0],m[1],120,'Fluss')});
+  /* Start: Neustadt, auf der Straße nach Hafenstadt */
+  const R0=OW.roads[0].pts;SBX_SP[0]=R0[30][0];SBX_SP[1]=R0[30][1];OW.spYaw=Math.atan2(-(R0[31][1]-R0[30][1]),R0[31][0]-R0[30][0]);
+  OW.rD=null;OW.ready=true;OW.gms=Math.round(performance.now()-t0)}
+function owEachW(cx,cz,R,fn){const i0=Math.max(0,Math.floor((cx-R+OW_H)/10)),i1=Math.min(OW_WN-1,Math.ceil((cx+R+OW_H)/10)),j0=Math.max(0,Math.floor((cz-R+OW_H)/10)),j1=Math.min(OW_WN-1,Math.ceil((cz+R+OW_H)/10));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)fn(j*OW_WN+i,-OW_H+i*10,-OW_H+j*10)}
+/* ---------- Höhe für die Physik (Tunnelboden, Brücken) ---------- */
+sbxH=function(x,z,y){if(!OW.H)return 0;let h=owHg(x,z);
+  if(y!==undefined&&OW.tun.size){const f=owFloor(x,z);if(f!==undefined&&y<f+4.5&&h>f+.5)return f}
+  const L=OW.bk.get(Math.floor((x+OW_H)/100)*1000+Math.floor((z+OW_H)/100));
+  if(L){let best=null,bd=1e9;for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,l2=dx*dx+dz*dz||1,t=((x-s.ax)*dx+(z-s.az)*dz)/l2;if(t<-.02||t>1.02)continue;const d=Math.abs((x-s.ax)*dz-(z-s.az)*dx)/Math.sqrt(l2);if(d<=s.hw&&d<bd){bd=d;best=s.la+(s.lb-s.la)*clamp(t,0,1)}}
+    if(best!==null&&(y===undefined||y>best-3))h=Math.max(h,best)}
+  return h};
+function owFloor(x,z){const T=OW.tun,fx=(x+OW_H)/OW_C,fz=(z+OW_H)/OW_C,i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,k=j*OW_G+i;
+  const a=T.get(k),b=T.get(k+1),c=T.get(k+OW_G),d=T.get(k+OW_G+1);if(a!==undefined&&b!==undefined&&c!==undefined&&d!==undefined)return a*(1-u)*(1-v)+b*u*(1-v)+c*(1-u)*v+d*u*v;
+  const n=owIdx(x,z);return T.get(n)??T.get(n+1)??T.get(n-1)??T.get(n+OW_G)??T.get(n-OW_G)}
+sbxNorm=function(x,z,o,y){const e=.6,hx=sbxH(x+e,z,y)-sbxH(x-e,z,y),hz=sbxH(x,z+e,y)-sbxH(x,z-e,y);return o.set(-clamp(hx,-3,3)/(2*e),1,-clamp(hz,-3,3)/(2*e)).normalize()};
+sbxGen=function(){owGen();SBX.H=OW.H;SBX.jumps=[]};
+sbxRegen=function(){};
+/* ---------- Darstellung ---------- */
+function owCol(x,z,h,s,f,o){let r,g,b;
+  if(f&8){r=.42;g=.42;b=.45}else if(f&2){r=.5;g=.51;b=.5}else if(f&1){r=.46;g=.43;b=.36}else if(h<2.4){r=.8;g=.74;b=.54}
+  else{const n=owN(x/90,z/90,31);r=.29+n*.08;g=.49+n*.07;b=.22;if(owForest(x,z)>.56){r=.19;g=.35;b=.15}}
+  if(!(f&11)){const w=Math.max(clamp((s-.7)/.35,0,1),clamp((h-230)/70,0,1));r+=(.47-r)*w;g+=(.45-g)*w;b+=(.42-b)*w;
+    if(h>315){const q=clamp((h-315)/35,0,1)*(s<1.2?1:.35);r+=(.94-r)*q;g+=(.96-g)*q;b+=(.99-b)*q}}
+  o[0]=r;o[1]=g;o[2]=b}
+function owChunkGeo(ci,cj,st){const n=50/st,G=OW_G,H=OW.H,F=OW.F,nv=(n+1)*(n+1),ne=4*n,pos=new Float32Array((nv+ne)*3),col=new Float32Array((nv+ne)*3),nor=new Float32Array((nv+ne)*3),uv=new Float32Array((nv+ne)*2),c=[0,0,0];
+  const i0=ci*50,j0=cj*50;
+  for(let b=0;b<=n;b++)for(let a=0;a<=n;a++){const gi=i0+a*st,gj=j0+b*st,k=gj*G+gi,v=b*(n+1)+a,x=-OW_H+gi*OW_C,z=-OW_H+gj*OW_C,h=H[k];
+    const hl=H[gj*G+Math.max(0,gi-st)],hr=H[gj*G+Math.min(G-1,gi+st)],hu=H[Math.max(0,gj-st)*G+gi],hd=H[Math.min(G-1,gj+st)*G+gi],nx=-(hr-hl)/(2*st*OW_C),nz=-(hd-hu)/(2*st*OW_C),l=Math.hypot(nx,1,nz);
+    pos[v*3]=x;pos[v*3+1]=h;pos[v*3+2]=z;nor[v*3]=nx/l;nor[v*3+1]=1/l;nor[v*3+2]=nz/l;uv[v*2]=x/8;uv[v*2+1]=z/8;owCol(x,z,h,Math.hypot(nx,nz),F[k],c);col[v*3]=c[0];col[v*3+1]=c[1];col[v*3+2]=c[2]}
+  const idx=[];for(let b=0;b<n;b++)for(let a=0;a<n;a++){if(st===1&&(F[(j0+b)*G+i0+a]&16))continue;const v00=b*(n+1)+a,v10=v00+1,v01=v00+n+1,v11=v01+1;idx.push(v00,v01,v10,v10,v01,v11)}
+  /* Schürzen gegen Ritzen zwischen Detailstufen */
+  const loop=[];for(let a=0;a<n;a++)loop.push(a);for(let b=0;b<n;b++)loop.push(b*(n+1)+n);for(let a=n;a>0;a--)loop.push(n*(n+1)+a);for(let b=n;b>0;b--)loop.push(b*(n+1));
+  loop.forEach((v,q)=>{const s=nv+q;for(let t=0;t<3;t++){pos[s*3+t]=pos[v*3+t];col[s*3+t]=col[v*3+t]*.8;nor[s*3+t]=nor[v*3+t]}pos[s*3+1]-=st===1?6:25;uv[s*2]=uv[v*2];uv[s*2+1]=uv[v*2+1]});
+  for(let q=0;q<loop.length;q++){const a=loop[q],b=loop[(q+1)%loop.length],a2=nv+q,b2=nv+(q+1)%loop.length;idx.push(a,b,a2,b,b2,a2)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  g.setIndex(idx);g.computeBoundingSphere();return g}
+function owTex(draw,w,h,rep){const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;if(rep)t.repeat.set(rep[0],rep[1]);return t}
+/* Geometrie-Baukasten */
+function owGB(){const P=[],N=[],U=[],C=[],I=[];return {P,N,U,C,I,
+  quad(a,b,c,d,n,uv,col){const o=P.length/3;for(const p of [a,b,c,d])P.push(p[0],p[1],p[2]);for(let i=0;i<4;i++){N.push(n[0],n[1],n[2]);C.push(col[0],col[1],col[2])}U.push(uv[0],uv[1],uv[2],uv[1],uv[2],uv[3],uv[0],uv[3]);I.push(o,o+1,o+2,o,o+2,o+3)},
+  build(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeBoundingSphere();return g}}}
+function owStrip(pts,yOf,hw,mat,vScale,dy){/* Band entlang einer Punktliste */const n=pts.length,pos=new Float32Array(n*6),uv=new Float32Array(n*4),nor=new Float32Array(n*6),idx=[];let acc=0;
+  for(let i=0;i<n;i++){const p=pts[i],q=pts[Math.min(n-1,i+1)],o=pts[Math.max(0,i-1)],dx=q[0]-o[0],dz=q[1]-o[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,y=yOf(p,i)+(dy||0);if(i)acc+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);
+    pos.set([p[0]+nx*hw,y,p[1]+nz*hw,p[0]-nx*hw,y,p[1]-nz*hw],i*6);nor.set([0,1,0,0,1,0],i*6);uv.set([0,acc/vScale,1,acc/vScale],i*4);if(i<n-1){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(idx);g.computeBoundingSphere();
+  const m=new THREE.Mesh(g,mat);m.receiveShadow=true;return m}
+function owStatic(){const W=SBX.W,sc=W.scene,grp=W.ow=new THREE.Group();sc.add(grp);
+  sc.background=new THREE.Color('#9dc9ef');sc.fog=new THREE.Fog('#9dc9ef',900,2900);
+  const gtex=owTex((g,w,h)=>{g.fillStyle='#d9d9d9';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){const v=170+Math.random()*85|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}},128,128);
+  W.tmat=new THREE.MeshLambertMaterial({vertexColors:true,map:gtex,side:THREE.DoubleSide});
+  const rtex=owTex((g,w,h)=>{g.fillStyle='#3a3b3f';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.06})`;g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}
+    g.fillStyle='#e8e8e8';g.fillRect(3,0,2,h);g.fillRect(w-5,0,2,h);g.fillStyle='#f2f2f2';g.fillRect(w/2-1,0,2,h*.5)},64,128);
+  const rmat=W.rmat=new THREE.MeshLambertMaterial({map:rtex,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  const tmat=new THREE.MeshBasicMaterial({map:rtex,color:0x555555,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  /* Straßen */
+  for(const R of OW.roads){const P=R.pts;for(let i=0;i<P.length-1;){let j=Math.min(P.length-1,i+60);const t0=P[i][3];for(let q=i+1;q<=j;q++)if(P[q][3]!==t0&&(P[q][3]===2||t0===2)){j=q;break}
+      grp.add(owStrip(P.slice(i,j+1),p=>p[2],R.hw,t0===2?tmat:rmat,R.hw>10?40:12,.07));i=j}}
+  /* Wasser */
+  const wmat=W.wmat=new THREE.MeshPhongMaterial({color:0x2d6e9e,transparent:true,opacity:.86,shininess:70,specular:0x99bbdd,depthWrite:false});
+  const sea=W.sea=new THREE.Mesh(new THREE.PlaneGeometry(14000,14000),wmat);sea.rotation.x=-Math.PI/2;sea.position.y=0;sc.add(sea);
+  for(const L of OW_LAKE){const m=new THREE.Mesh(new THREE.CircleGeometry(L.r*1.15+25,56),wmat);m.rotation.x=-Math.PI/2;m.position.set(L.x,L.lv,L.z);grp.add(m)}
+  for(const Rv of OW.rivers){const m=owStrip(Rv.pts,p=>p[2],1,wmat,20,0);const pa=m.geometry.attributes.position;for(let i=0;i<Rv.pts.length;i++){const w=Rv.pts[i][3]+3,p=Rv.pts[i],q=Rv.pts[Math.min(Rv.pts.length-1,i+1)],o=Rv.pts[Math.max(0,i-1)],dx=q[0]-o[0],dz=q[1]-o[1],l=Math.hypot(dx,dz)||1;
+      pa.setXYZ(i*2,p[0]-dz/l*w,p[2]-.1,p[1]+dx/l*w);pa.setXYZ(i*2+1,p[0]+dz/l*w,p[2]-.1,p[1]-dx/l*w)}pa.needsUpdate=true;m.geometry.computeBoundingSphere();m.receiveShadow=false;grp.add(m)}
+  /* Tunnelröhren + Portale */
+  const tb=owGB(),gray=[.32,.32,.34],lamp=[.95,.85,.55];
+  for(const T of OW.tunnels){const P=T.pts,hw=7,ht=8;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*hw,nz=dx/l*hw,c=i%5===0?[.42,.42,.45]:gray;
+      tb.quad([a[0]+nx,a[2],a[1]+nz],[b[0]+nx,b[2],b[1]+nz],[b[0]+nx,b[2]+ht,b[1]+nz],[a[0]+nx,a[2]+ht,a[1]+nz],[-nx/hw,0,-nz/hw],[0,0,1,1],c);
+      tb.quad([a[0]-nx,a[2],a[1]-nz],[a[0]-nx,a[2]+ht,a[1]-nz],[b[0]-nx,b[2]+ht,b[1]-nz],[b[0]-nx,b[2],b[1]-nz],[nx/hw,0,nz/hw],[0,0,1,1],c);
+      tb.quad([a[0]-nx,a[2]+.02,a[1]-nz],[b[0]-nx,b[2]+.02,b[1]-nz],[b[0]+nx,b[2]+.02,b[1]+nz],[a[0]+nx,a[2]+.02,a[1]+nz],[0,1,0],[0,0,1,1],[.17,.17,.18]);
+      tb.quad([a[0]+nx,a[2]+ht,a[1]+nz],[b[0]+nx,b[2]+ht,b[1]+nz],[b[0]-nx,b[2]+ht,b[1]-nz],[a[0]-nx,a[2]+ht,a[1]-nz],[0,-1,0],[0,0,1,1],i%6===0?lamp:[.22,.22,.24])}
+    for(const [p,q] of [[P[0],P[1]],[P[P.length-1],P[P.length-2]]]){const dx=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l,nx=-uz,nz=ux,y=p[2],cc=[.62,.6,.56];
+      const box=(s0,s1,y0,y1)=>{for(const [a0,a1] of [[s0,s1]]){const A=[p[0]+nx*a0,p[1]+nz*a0],B=[p[0]+nx*a1,p[1]+nz*a1];tb.quad([A[0],y0,A[1]],[B[0],y0,B[1]],[B[0],y1,B[1]],[A[0],y1,A[1]],[-ux,0,-uz],[0,0,1,1],cc);
+        tb.quad([A[0]+ux*2,y0,A[1]+uz*2],[A[0]+ux*2,y1,A[1]+uz*2],[B[0]+ux*2,y1,B[1]+uz*2],[B[0]+ux*2,y0,B[1]+uz*2],[ux,0,uz],[0,0,1,1],cc);tb.quad([A[0],y1,A[1]],[B[0],y1,B[1]],[B[0]+ux*2,y1,B[1]+uz*2],[A[0]+ux*2,y1,A[1]+uz*2],[0,1,0],[0,0,1,1],cc)}};
+      box(-18,-7,y-3,y+15);box(7,18,y-3,y+15);box(-7,7,y+8,y+15)}}
+  if(OW.tunnels.length){const m=new THREE.Mesh(tb.build(),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));grp.add(m)}
+  /* Brücken */
+  const bb=owGB(),pil=[];for(const Bq of OW.bridges){const P=Bq.pts,hw=Bq.hw+.6;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,cc=[.66,.64,.6];
+      for(const s of [1,-1]){const ax=a[0]+nx*hw*s,az=a[1]+nz*hw*s,bx=b[0]+nx*hw*s,bz=b[1]+nz*hw*s;bb.quad([ax,a[2]-1.6,az],[bx,b[2]-1.6,bz],[bx,b[2]+1.1,bz],[ax,a[2]+1.1,az],[nx*s,0,nz*s],[0,0,1,1],cc)}
+      bb.quad([a[0]-nx*hw,a[2]-1.6,a[1]-nz*hw],[b[0]-nx*hw,b[2]-1.6,b[1]-nz*hw],[b[0]+nx*hw,b[2]-1.6,b[1]+nz*hw],[a[0]+nx*hw,a[2]-1.6,a[1]+nz*hw],[0,-1,0],[0,0,1,1],[.5,.5,.5]);
+      if(i%6===3){const g=owHg(a[0],a[1]);if(a[2]-g>3)pil.push([a[0],g-2,a[1],a[2]-1.6])}}}
+  if(OW.bridges.length){grp.add(new THREE.Mesh(bb.build(),new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide})))}
+  if(pil.length){const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(1.6,1.9,1,10).translate(0,.5,0),new THREE.MeshLambertMaterial({color:0x9a968e}),pil.length),m=new THREE.Matrix4();
+    pil.forEach((p,i)=>{m.makeScale(1,p[3]-p[1],1);m.setPosition(p[0],p[1],p[2]);im.setMatrixAt(i,m)});grp.add(im)}
+  /* Gebäude */
+  const wtex=owTex((g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#5f6b7a';for(let y=4;y<h;y+=16)for(let x=4;x<w;x+=16)g.fillRect(x,y,9,10)},64,64);
+  const gb=owGB();for(const b of OW.bld){if(b.kind==='l')continue;const c=new THREE.Color(b.col),col=[c.r,c.g,c.b],{x0,z0,x1,z1,y0,y1}=b,sx=(x1-x0)/4,sz=(z1-z0)/4,sy=(y1-y0)/4,win=b.kind==='b';
+    const uvx=win?[0,0,sx,sy]:[0,0,.01,.01],uvz=win?[0,0,sz,sy]:[0,0,.01,.01];
+    gb.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],uvx,col);gb.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],uvx,col);
+    gb.quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],uvz,col);gb.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],uvz,col);
+    gb.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],[0,0,.01,.01],col.map(v=>v*.8))}
+  const bm=new THREE.Mesh(gb.build(),new THREE.MeshLambertMaterial({vertexColors:true,map:wtex}));bm.castShadow=true;bm.receiveShadow=true;grp.add(bm);
+  /* Leuchtturm, Gipfelkreuze */
+  {const L=OW.lh,g=new THREE.Group();for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(3.2-i*.25,3.45-i*.25,5,16),new THREE.MeshLambertMaterial({color:i%2?0xd91e18:0xffffff}));m.position.y=2.5+i*5;g.add(m)}
+    const top=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,3,12),new THREE.MeshBasicMaterial({color:0xfff4b0}));top.position.y=31.5;g.add(top);g.position.set(L.x,L.y,L.z);grp.add(g)}
+  for(const p of OW.peaks){const g=new THREE.Group(),mt=new THREE.MeshLambertMaterial({color:0x6b4a2b}),v=new THREE.Mesh(new THREE.BoxGeometry(.5,7,.5),mt),h=new THREE.Mesh(new THREE.BoxGeometry(3.4,.5,.5),mt);v.position.y=3.5;h.position.y=5;g.add(v,h);g.position.set(p.x,owHg(p.x,p.z),p.z);grp.add(g)}
+  /* Baum-Geometrien */
+  W.trG=[new THREE.CylinderGeometry(.25,.38,3,6).translate(0,1.5,0),new THREE.ConeGeometry(2.3,7.5,7).translate(0,6,0),new THREE.IcosahedronGeometry(2.8,0).translate(0,5.3,0)];
+  W.trM=[new THREE.MeshLambertMaterial({color:0x5b4129}),new THREE.MeshLambertMaterial({color:0x2f5a2c}),new THREE.MeshLambertMaterial({color:0x4d7a35})];
+  OW.ch=new Map();OW.tr=new Map();OW.ct=0}
+sbxTerrain=function(){owStatic();owChunks(true);try{sbxPanel()}catch(_){}};
+/* Bäume (deterministisch, auch für Kollisionen) */
+const OW_TG=12;
+function owTreeAt(ci,cj){const key=ci*4000+cj;if(OW.tc.has(key))return OW.tc.get(key);let r=null;
+  const x=-OW_H+(ci+.15+.7*owHash(ci,cj,78))*OW_TG,z=-OW_H+(cj+.15+.7*owHash(ci,cj,79))*OW_TG;
+  if(Math.abs(x)<OW_H-20&&Math.abs(z)<OW_H-20){const fo=owForest(x,z),p=fo>.56?.6:fo>.5?.16:.012;
+    if(owHash(ci,cj,77)<p){const k=owIdx(x,z),H=OW.H,h=H[k];if(!(OW.F[k]&31)&&h>2.6&&h<300&&Math.abs(H[k+1]-H[k-1])+Math.abs(H[k+OW_G]-H[k-OW_G])<9&&owWater(x,z)<h-.5)
+      r={x,z,h,s:.8+owHash(ci,cj,80)*.6,t:h>140||owHash(ci,cj,81)<.45?1:2}}}
+  if(OW.tc.size>60000)OW.tc.clear();OW.tc.set(key,r);return r}
+function owTrees(ci,cj){const W=SBX.W,L=[];const a0=Math.floor(ci*250/OW_TG),b0=Math.floor(cj*250/OW_TG),a1=Math.floor((ci+1)*250/OW_TG),b1=Math.floor((cj+1)*250/OW_TG);
+  for(let b=b0;b<b1;b++)for(let a=a0;a<a1;a++){const t=owTreeAt(a,b);if(t)L.push(t)}if(!L.length)return null;
+  const g=new THREE.Group(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3();const cnt=[L.length,L.filter(t=>t.t===1).length,L.filter(t=>t.t===2).length];
+  const ims=[0,1,2].map(i=>cnt[i]?new THREE.InstancedMesh(W.trG[i],W.trM[i],cnt[i]):null);const n=[0,0,0];
+  for(const t of L){q.setFromAxisAngle(new THREE.Vector3(0,1,0),t.x*.37);s.set(t.s,t.s*(t.t===1?1.1:1),t.s);m.compose(new THREE.Vector3(t.x,t.h-.2,t.z),q,s);ims[0].setMatrixAt(n[0]++,m);ims[t.t].setMatrixAt(n[t.t]++,m)}
+  ims.forEach(im=>{if(im){im.castShadow=true;im.computeBoundingSphere&&im.computeBoundingSphere();g.add(im)}});return g}
+function owChunks(force){const W=SBX.W,B=SBX.B;if(!W||!OW.ready||!W.ow)return;const now=performance.now();if(!force&&now-OW.ct<200)return;OW.ct=now;
+  const cx=B?B.p.x:SBX_SP[0],cz=B?B.p.z:SBX_SP[1],want=new Map(),R=3000;
+  for(let cj=0;cj<40;cj++)for(let ci=0;ci<40;ci++){const mx=-OW_H+ci*250+125,mz=-OW_H+cj*250+125,d=Math.hypot(mx-cx,mz-cz)-125;if(d>R)continue;want.set(ci*100+cj,{lod:d<520?1:d<1300?2:5,d,ci,cj,tr:d<650})}
+  for(const [k,c] of OW.ch)if(!want.has(k)||want.get(k).lod!==c.lod){if(!want.has(k)||c.ok){/* alte Stufe bleibt bis zum Ersatz */}if(!want.has(k)){W.scene.remove(c.m);c.m.geometry.dispose();OW.ch.delete(k)}}
+  for(const [k,t] of OW.tr)if(!want.has(k)||!want.get(k).tr){if(t){W.scene.remove(t);t.children.forEach(m=>m.dispose&&m.dispose())}OW.tr.delete(k)}
+  const todo=[...want.entries()].filter(([k,w])=>!OW.ch.has(k)||OW.ch.get(k).lod!==w.lod||(w.tr&&!OW.tr.has(k))).sort((a,b)=>a[1].d-b[1].d);
+  let budget=force?1e9:3;for(const [k,w] of todo){if(budget<=0||(force&&w.d>900))break;
+    if(!OW.ch.has(k)||OW.ch.get(k).lod!==w.lod){const old=OW.ch.get(k);const m=new THREE.Mesh(owChunkGeo(w.ci,w.cj,w.lod),W.tmat);m.receiveShadow=true;W.scene.add(m);if(old){W.scene.remove(old.m);old.m.geometry.dispose()}OW.ch.set(k,{m,lod:w.lod});budget-=w.lod===1?1:.34}
+    if(w.tr&&!OW.tr.has(k)&&w.d<650){const t=owTrees(w.ci,w.cj);if(t)W.scene.add(t);OW.tr.set(k,t);budget-=.5}}}
+sbxTiles=function(){owChunks(false);const W=SBX.W,B=SBX.B;if(W&&W.sea&&B){W.sea.position.x=Math.round(B.p.x/100)*100;W.sea.position.z=Math.round(B.p.z/100)*100}
+  if(W&&W.cam&&W.cam.far!==3300){W.cam.far=3300;W.cam.updateProjectionMatrix()}};
+/* ---------- Physik-Zusätze: Rand, Gebäude, Bäume, Tunnelwände, Wasser ---------- */
+function owPush(B,nx,nz,pen){B.p.x+=nx*pen;B.p.z+=nz*pen;const vn=B.v.x*nx+B.v.z*nz;if(vn<0){B.v.x-=vn*nx*1.3;B.v.z-=vn*nz*1.3;B.w.multiplyScalar(.85)}}
+{const o=sbxStep;sbxStep=function(dt){o.apply(this,arguments);if(!OW.ready)return;const B=SBX.B,p=B.p,rad=1.7;
+  if(!isFinite(p.x+p.y+p.z+B.q.x+B.q.w+B.v.x+B.v.y+B.w.x)){B.q.set(0,0,0,1);B.p.set(SBX_SP[0],0,SBX_SP[1]);B.tun=null;sbxPlace(true);return}
+  /* Weltrand */
+  const lim=OW_H-60;if(p.x>lim)owPush(B,-1,0,p.x-lim);if(p.x<-lim)owPush(B,1,0,-lim-p.x);if(p.z>lim)owPush(B,0,-1,p.z-lim);if(p.z<-lim)owPush(B,0,1,-lim-p.z);
+  /* Gebäude */
+  const L=OW.bbk.get(Math.floor((p.x+OW_H)/50)*1000+Math.floor((p.z+OW_H)/50));
+  if(L)for(const b of L){const top=b.kind==='l'?b.y0+32:b.y1;if(p.y>top+.3||p.y<b.y0-3)continue;const x0=b.x0-rad,x1=b.x1+rad,z0=b.z0-rad,z1=b.z1+rad;if(p.x<x0||p.x>x1||p.z<z0||p.z>z1)continue;
+    const d=[p.x-x0,x1-p.x,p.z-z0,z1-p.z],m=Math.min(...d),i=d.indexOf(m);owPush(B,i===0?-1:i===1?1:0,i===2?-1:i===3?1:0,m);if(!OW.hitT||performance.now()-OW.hitT>600){OW.hitT=performance.now()}}
+  /* Bäume */
+  const ci=Math.floor((p.x+OW_H)/OW_TG),cj=Math.floor((p.z+OW_H)/OW_TG);
+  for(let b=cj-1;b<=cj+1;b++)for(let a=ci-1;a<=ci+1;a++){const t=owTreeAt(a,b);if(!t||p.y>t.h+6||p.y<t.h-3)continue;const dx=p.x-t.x,dz=p.z-t.z,d=Math.hypot(dx,dz),r=.45*t.s+rad;if(d<r&&d>1e-3)owPush(B,dx/d,dz/d,r-d)}
+  /* Tunnelwände */
+  const f=owFloor(p.x,p.z);if(f!==undefined&&p.y<f+5){if(!B.tun||!OW.tunnels[B.tun.t]){let best=null;OW.tunnels.forEach((T,ti)=>T.pts.forEach((q,qi)=>{const d=Math.hypot(q[0]-p.x,q[1]-p.z);if(!best||d<best.d)best={t:ti,i:qi,d}}));B.tun=best}
+    const T=OW.tunnels[B.tun.t].pts;let bi=Math.min(B.tun.i,T.length-2),bd=1e9;for(let q=Math.max(0,bi-6);q<Math.min(T.length-1,bi+6);q++){const [d]=owSegD(p.x,p.z,T[q][0],T[q][1],T[q+1][0],T[q+1][1]);if(d<bd){bd=d;bi=q}}B.tun.i=bi;
+    if(bd>4.6){const a=T[bi],b=T[bi+1],[,t]=owSegD(p.x,p.z,a[0],a[1],b[0],b[1]),cx=a[0]+(b[0]-a[0])*t,cz=a[1]+(b[1]-a[1])*t;owPush(B,(cx-p.x)/bd,(cz-p.z)/bd,bd-4.6)}}else B.tun=null;
+  /* Wasser: Auftrieb und Bremsen */
+  const wl=owWater(p.x,p.z);if(wl>-1e8&&p.y<wl+.5&&p.y>owHg(p.x,p.z)-2.5){const k=Math.exp(-dt*1.8);B.v.x*=k;B.v.z*=k;B.v.y=B.v.y*Math.exp(-dt*3)+(wl+.1-p.y)*9*dt;B.w.multiplyScalar(Math.exp(-dt*2));B.wet=true}else B.wet=false}}
+/* Aufrichten im Wasser → nächste Straße; Start mit richtiger Richtung */
+{const o=sbxPlace;sbxPlace=function(start){const B=SBX.B;if(!start&&B&&OW.ready&&B.wet){let best=null;for(const R of OW.roads)for(let i=0;i<R.pts.length-1;i+=3){const q=R.pts[i];if(q[3])continue;const d=Math.hypot(q[0]-B.p.x,q[1]-B.p.z);if(!best||d<best.d)best={d,q,n:R.pts[i+1]}}
+    if(best){B.p.x=best.q[0];B.p.z=best.q[1];B.p.y=best.q[2]+2;B.q.setFromAxisAngle(new THREE.Vector3(0,1,0),Math.atan2(-(best.n[1]-best.q[1]),best.n[0]-best.q[0]))}}
+  const r=o.apply(this,arguments);if(start&&OW.ready&&SBX.B){SBX.B.q.setFromAxisAngle(new THREE.Vector3(0,1,0),OW.spYaw)}return r}}
+/* ---------- Entdeckungen ---------- */
+const OWD={set:new Set((()=>{try{return JSON.parse(lsGet('rc_owDisc')||'[]')}catch(_){return []}})()),t:0};
+function owDiscTick(dt){const B=SBX.B;if(!B||!OW.ready||(OWD.t+=dt)<.5)return;OWD.t=0;
+  for(const p of OW.poi){if(OWD.set.has(p.id))continue;if(Math.hypot(p.x-B.p.x,p.z-B.p.z)<p.r){OWD.set.add(p.id);try{lsSet('rc_owDisc',JSON.stringify([...OWD.set]))}catch(_){}
+    sbxToast(tl('ENTDECKT')+': '+tl(p.n));try{beep(880,.12,'triangle',.05)}catch(_){}if(OW.wp&&OW.wp.id===p.id)OW.wp=null;try{sbxPanel()}catch(_){}}}}
+/* ---------- Weltkarte (Bild) ---------- */
+function owMapImg(){if(OW.img)return OW.img;const N=1000,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),col=[0,0,0];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=-OW_H+i*10+5,z=-OW_H+j*10+5,k=owIdx(x,z),h=OW.H[k],w=owWater(x,z),o=(j*N+i)*4;
+    if(w>h){const d=clamp((w-h)/25,0,1);im.data[o]=40-d*20;im.data[o+1]=110-d*40;im.data[o+2]=170-d*40;im.data[o+3]=255;continue}
+    const hx=OW.H[Math.min(k+2,OW.H.length-1)]-OW.H[Math.max(0,k-2)],hz=OW.H[Math.min(k+2*OW_G,OW.H.length-1)]-OW.H[Math.max(0,k-2*OW_G)],sh=clamp(1-(hx+hz)*.04,.6,1.35);
+    owCol(x,z,h,Math.hypot(hx,hz)/20,OW.F[k]&~1,col);im.data[o]=col[0]*255*sh;im.data[o+1]=col[1]*255*sh;im.data[o+2]=col[2]*255*sh;im.data[o+3]=255}
+  g.putImageData(im,0,0);const P=(x,z)=>[(x+OW_H)/10,(z+OW_H)/10];g.lineCap=g.lineJoin='round';
+  for(const pass of [0,1])for(const R of OW.roads){g.lineWidth=pass?(R.hw>10?3.5:1.6):(R.hw>10?5:3);g.strokeStyle=pass?'#f3eee2':'rgba(40,36,30,.7)';g.beginPath();R.pts.forEach((p,i)=>{const [a,b]=P(p[0],p[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}
+  for(const T of OW.tunnels){g.setLineDash([3,3]);g.lineWidth=2.4;g.strokeStyle='#2a2a2e';g.beginPath();T.pts.forEach((p,i)=>{const [a,b]=P(p[0],p[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke();g.setLineDash([])}
+  for(const b of OW.bld){if(b.kind==='l')continue;const [a,c]=P(b.x0,b.z0);g.fillStyle='rgba(70,70,78,.85)';g.fillRect(a,c,Math.max(1,(b.x1-b.x0)/10),Math.max(1,(b.z1-b.z0)/10))}
+  return OW.img=c}
+/* ---------- Karte (Ausschnitt) ---------- */
+const OW_MV=700;
+sbxmBuild=function(){SBXM.lo=0;SBXM.hi=Math.max(...OW.peaks.map(p=>p.y),100);SBXM.H=SBX.H;SBXM.trail=[];sbxmLegend()};
+sbxmDraw=function(dt){const cv=$('sbxMmC'),B=SBX.B;if(!cv||!B||!OW.ready)return;if(SBXM.H!==SBX.H)sbxmBuild();
+  if((SBXM.tt+=dt)>.3){SBXM.tt=0;SBXM.trail.push([B.p.x,B.p.z]);if(SBXM.trail.length>200)SBXM.trail.shift()}
+  const t=$('sbxMmT'),gh=sbxH(B.p.x,B.p.z,B.p.y);if(t){const q=clamp((gh-SBXM.lo)/(SBXM.hi-SBXM.lo),0,1);t.style.bottom=(q*100).toFixed(1)+'%';const y=$('sbxMmY');if(y)y.textContent=tl('Du')+': '+Math.round(gh)+' m'}
+  const hud=$('sbxHud'),mm=$('sbxMm');if(hud&&mm)mm.style.bottom=(hud.offsetHeight+20+(parseFloat(getComputedStyle(hud).bottom)||12)-12)+'px';
+  if(!SBXM.on)return;const S=cv.width,g=cv.getContext('2d'),k=S/OW_MV,P=(x,z)=>[S/2+(x-B.p.x)*k,S/2+(z-B.p.z)*k];
+  g.fillStyle='#2d6e9e';g.fillRect(0,0,S,S);g.imageSmoothingEnabled=true;const img=owMapImg(),[ix,iz]=P(-OW_H,-OW_H);g.drawImage(img,ix,iz,OW_S*k,OW_S*k);
+  if(SBXM.trail.length>1){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;g.beginPath();SBXM.trail.forEach(([x,z],i)=>{const [a,b]=P(x,z);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}
+  owMarks(g,P,S,9);
+  const fw=new THREE.Vector3(1,0,0).applyQuaternion(B.q),ang=Math.atan2(fw.z,fw.x),acc=getComputedStyle(document.body).getPropertyValue('--acc')||'#e10600';
+  g.save();g.translate(S/2,S/2);g.rotate(ang);g.fillStyle=acc;g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(16,0);g.lineTo(-10,-10);g.lineTo(-5,0);g.lineTo(-10,10);g.closePath();g.fill();g.stroke();g.restore();
+  g.fillStyle='rgba(14,14,19,.85)';g.beginPath();g.arc(S-22,22,15,0,TAU);g.fill();g.fillStyle='#ff4d5e';g.font="900 17px 'Barlow Condensed',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText('N',S-22,23)};
+function owInit(n){return String(n||'?').trim().charAt(0).toUpperCase()||'?'}
+function owMarks(g,P,S,r){/* Mitspieler + Wegpunkt */
+  if(OW.wp){const [a,b]=P(OW.wp.x,OW.wp.z),x=clamp(a,10,S-10),y=clamp(b,10,S-10);g.fillStyle='#ffd34d';g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r*.8,y);g.lineTo(x,y+r);g.lineTo(x-r*.8,y);g.closePath();g.fill();g.stroke()}
+  for(const id in SBN.rem){const R=SBN.rem[id];if(!R.p)continue;const [a,b]=P(R.p.x,R.p.z),x=clamp(a,r+2,S-r-2),y=clamp(b,r+2,S-r-2);
+    g.fillStyle=R.col||'#aaa';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.font=`900 ${r*1.2|0}px 'Barlow Condensed',sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(owInit(R.name),x,y+1)}}
+/* ---------- Kompass + Locator: Mitspieler als Punkte mit Anfangsbuchstaben ---------- */
+sbnCompass=function(){const cv=$('sbxCmpC'),W=SBX.W,B=SBX.B;if(!cv||!W||!B)return;const dpr=Math.min(2,devicePixelRatio||1),Wd=cv.clientWidth,Ht=cv.clientHeight;if(!Wd)return;
+  if(cv.width!==Math.round(Wd*dpr)||cv.height!==Math.round(Ht*dpr)){cv.width=Math.round(Wd*dpr);cv.height=Math.round(Ht*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,Wd,Ht);
+  const dir=W.cam.getWorldDirection(new THREE.Vector3()),hd=Math.atan2(dir.x,-dir.z)*180/Math.PI,SPAN=90,px=Wd/(2*SPAN),cx=Wd/2,yb=Ht-22,acc=getComputedStyle(document.body).getPropertyValue('--acc')||'#e10600';
+  g.fillStyle='rgba(14,14,19,.82)';g.fillRect(0,yb-2,Wd,24);g.fillStyle=acc;g.fillRect(0,yb-2,Wd,2);g.textAlign='center';g.textBaseline='middle';
+  const L={0:'N',45:'NO',90:'O',135:'SO',180:'S',225:'SW',270:'W',315:'NW'};if(SETS.lang==='en'){L[90]='E';L[45]='NE';L[135]='SE'}
+  for(let a=Math.ceil((hd-SPAN)/15)*15;a<=hd+SPAN;a+=15){const x=cx+(a-hd)*px,n=((a%360)+360)%360,lab=L[n],fade=1-Math.abs(a-hd)/SPAN*.6;
+    if(lab){g.globalAlpha=fade;g.fillStyle=n===0?'#ff4d5e':'#fff';g.font=`900 ${lab.length>1?13:17}px 'Barlow Condensed',sans-serif`;g.fillText(lab,x,yb+10)}else{g.globalAlpha=fade*.7;g.fillStyle='#aab';g.fillRect(x-.5,yb+5,1,n%30===0?9:5)}}
+  g.globalAlpha=1;g.fillStyle='#fff';g.beginPath();g.moveTo(cx-5,yb-2);g.lineTo(cx+5,yb-2);g.lineTo(cx,yb+4);g.closePath();g.fill();
+  const M=[];if(OW.wp)M.push({dx:OW.wp.x-B.p.x,dz:OW.wp.z-B.p.z,wp:true});for(const id in SBN.rem){const r=SBN.rem[id];if(r.p)M.push({dx:r.p.x-B.p.x,dz:r.p.z-B.p.z,col:r.col,ini:owInit(r.name)})}
+  M.sort((a,b)=>Math.hypot(b.dx,b.dz)-Math.hypot(a.dx,a.dz));
+  for(const m of M){const d=Math.hypot(m.dx,m.dz),rel=sbnW180(Math.atan2(m.dx,-m.dz)*180/Math.PI-hd),out=Math.abs(rel)>SPAN-5,x=cx+clamp(rel,-SPAN+5,SPAN-5)*px,y=yb-15;g.globalAlpha=out?.6:1;
+    if(m.wp){g.fillStyle='#ffd34d';g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y-9);g.lineTo(x+7,y);g.lineTo(x,y+9);g.lineTo(x-7,y);g.closePath();g.fill();g.stroke()}
+    else{g.fillStyle=m.col||'#aaa';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,10,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.font="900 13px 'Barlow Condensed',sans-serif";g.fillText(m.ini,x,y+1)}
+    if(out){g.fillStyle='#fff';const s=Math.sign(rel);g.beginPath();g.moveTo(x+s*15,y);g.lineTo(x+s*11,y-4);g.lineTo(x+s*11,y+4);g.closePath();g.fill()}
+    g.font="800 12.5px 'Barlow Condensed',sans-serif";const t=sbnDist(d);g.lineWidth=3.5;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(t,x,y-19);g.fillStyle='#fff';g.fillText(t,x,y-19)}
+  g.globalAlpha=1};
+/* ---------- Weltkarte (Vollbild) ---------- */
+function owMapOpen(){if(!OW.ready)return;let el=$('owMap');if(el){el.remove();return}el=document.createElement('div');el.id='owMap';
+  el.innerHTML=`<div class="owMapC"><canvas id="owMapCv"></canvas></div><div class="owMapS"><small>${tl('OPEN WORLD')}</small><h3>${tl('Weltkarte')}</h3><p class="mut sm">${tl('Klicke auf einen Ort, um ihn zu markieren. Entdeckte Orte erreichst du per Schnellreise.')}</p><div id="owMapL"></div><button class="btn" data-owm="close">${tl('Schließen')} <kbd>K</kbd></button></div>`;
+  $('sbx').appendChild(el);owMapPaint()}
+function owMapList(){const by={};for(const p of OW.poi)(by[p.k]=by[p.k]||[]).push(p);
+  return Object.keys(by).map(k=>`<h4>${tl(k==='Stadt'?'STÄDTE':k==='See'?'SEEN':k==='Gipfel'?'GIPFEL':k==='Anlage'?'ANLAGEN':k==='Fluss'?'FLÜSSE':k==='Tunnel'?'TUNNEL':'ORTE')}</h4>`+by[k].map(p=>{const d=OWD.set.has(p.id);
+    return `<div class="owPoi ${d?'d':''} ${OW.wp&&OW.wp.id===p.id?'on':''}"><button data-owm="wp:${p.id}">${d?esc(tl(p.n)):'???'}</button>${d?`<button class="btn sm" data-owm="go:${p.id}">${tl('Hinreisen')}</button>`:''}</div>`}).join('')).join('')}
+function owMapPaint(){const cv=$('owMapCv');if(!cv)return;const box=cv.parentNode,S=Math.min(box.clientWidth,box.clientHeight),dpr=Math.min(2,devicePixelRatio||1);cv.style.width=cv.style.height=S+'px';cv.width=cv.height=Math.round(S*dpr);
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#2d6e9e';g.fillRect(0,0,S,S);g.drawImage(owMapImg(),0,0,S,S);const k=S/OW_S,P=(x,z)=>[(x+OW_H)*k,(z+OW_H)*k];OW.mapK={S,k};
+  g.textAlign='center';g.textBaseline='middle';
+  for(const p of OW.poi){const [a,b]=P(p.x,p.z),d=OWD.set.has(p.id);g.fillStyle=d?'#fff':'rgba(20,20,26,.75)';g.strokeStyle=d?'#111':'rgba(255,255,255,.6)';g.lineWidth=1.5;g.beginPath();g.arc(a,b,p.k==='Stadt'?6:4.5,0,TAU);g.fill();g.stroke();
+    g.font=p.k==='Stadt'?"800 14px 'Barlow Condensed',sans-serif":"700 11.5px 'Barlow Condensed',sans-serif";const t=d?tl(p.n):'?';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(t,a,b-13);g.fillStyle=d?'#fff':'#ccc';g.fillText(t,a,b-13)}
+  owMarks(g,P,S,8);const B=SBX.B;if(B){const [a,b]=P(B.p.x,B.p.z),fw=new THREE.Vector3(1,0,0).applyQuaternion(B.q);g.save();g.translate(a,b);g.rotate(Math.atan2(fw.z,fw.x));g.fillStyle=getComputedStyle(document.body).getPropertyValue('--acc')||'#e10600';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(11,0);g.lineTo(-7,-7);g.lineTo(-3,0);g.lineTo(-7,7);g.closePath();g.fill();g.stroke();g.restore()}
+  const L=$('owMapL');if(L){const h=`<div class="owCnt"><b>${OWD.set.size}</b> / ${OW.poi.length} ${tl('entdeckt')}</div>`+owMapList();if(L.dataset.h!==h){L.innerHTML=h;L.dataset.h=h}}}
+function owGo(p){const B=SBX.B;if(!B)return;let best=null;for(const R of OW.roads)for(let i=0;i<R.pts.length-1;i+=2){const q=R.pts[i];if(q[3])continue;const d=Math.hypot(q[0]-p.x,q[1]-p.z);if(!best||d<best.d)best={d,q,n:R.pts[i+1]}}
+  let x=p.x,z=p.z,yaw=0;if(best&&best.d<500){x=best.q[0];z=best.q[1];yaw=Math.atan2(-(best.n[1]-best.q[1]),best.n[0]-best.q[0])}
+  B.p.set(x,sbxH(x,z)+B.def.cog+.8,z);B.q.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw);B.v.set(0,0,0);B.w.set(0,0,0);SBX.cp=null;owChunks(true);sbxToast(tl(p.n))}
+document.addEventListener('click',e=>{if(!SBX.on)return;const a=e.target.closest&&e.target.closest('[data-owm]');const cv=e.target.id==='owMapCv'?e.target:null;
+  if(cv&&OW.mapK){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,mz=e.clientY-r.top,x=mx/OW.mapK.k-OW_H,z=mz/OW.mapK.k-OW_H;let best=null;
+    for(const p of OW.poi){const d=Math.hypot(p.x-x,p.z-z)*OW.mapK.k;if(d<16&&(!best||d<best.d))best={d,p}}OW.wp=best?{x:best.p.x,z:best.p.z,id:best.p.id}:{x,z,id:null};owMapPaint();return}
+  if(!a)return;e.preventDefault();e.stopPropagation();const v=a.dataset.owm;
+  if(v==='close'){const m=$('owMap');if(m)m.remove()}else if(v==='map')owMapOpen();
+  else if(v.startsWith('wp:')){const p=OW.poi.find(q=>q.id===v.slice(3));if(p){OW.wp=OW.wp&&OW.wp.id===p.id?null:{x:p.x,z:p.z,id:p.id};owMapPaint()}}
+  else if(v.startsWith('go:')){const p=OW.poi.find(q=>q.id===v.slice(3));if(p&&OWD.set.has(p.id)){owGo(p);const m=$('owMap');if(m)m.remove()}}},true);
+addEventListener('keydown',e=>{if(!SBX.on||e.repeat)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;if((e.key||'').toLowerCase()==='k'){owMapOpen();e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('resize',()=>{if($('owMap'))owMapPaint()});
+/* ---------- Oberfläche ---------- */
+sbnTop=function(){const t=document.querySelector('#sbx .sbxTop');if(!t)return;const b=(a,l,k,c,at)=>`<button class="btn ${c||''}" ${at||'data-sbxa'}="${a}">${tl(l)}${k?`<kbd>${k}</kbd>`:''}</button>`;
+  t.innerHTML=b('panel','Menü','Tab')+b('map','Weltkarte','K','','data-owm')+b('reset','Aufrichten','R')+b('start','Zum Start')+b('cam','Kamera','V')+b('quit','Beenden','','sbxQuit')};
+sbxPanel=function(){const P=$('sbxPanel');if(!P)return;const S=SBX.set,n=OWD.set.size,N=OW.poi.length||1;
+  P.innerHTML=`<div class="sbxHead"><small>${tl('OPEN WORLD')}</small><h3>${tl('Die Insel')}</h3><p class="mut sm">${tl('10 × 10 km mit Städten, Bergen, Seen, Flüssen, Wäldern und Tunneln. Die Welt ist immer gleich.')}</p></div>
+   <div class="sbxSec"><h4>${tl('ENTDECKUNGEN')}</h4><div class="owBar"><i style="width:${(n/N*100).toFixed(1)}%"></i></div><p class="sm owDn"><b>${n}</b> / ${OW.poi.length||'–'} ${tl('Orte entdeckt')}</p>
+     <div class="sbxBtns"><button class="btn primary" data-owm="map">${tl('Weltkarte')} <kbd>K</kbd></button></div></div>
+   <div class="sbxSec"><h4>${tl('AUTO')}</h4><div class="sbxCars">${SBX_CARS.map(c=>`<button data-sbxc="${c.id}" class="${c.id===S.car?'on':''}"><s style="background:${c.col}"></s>${tl(c.n)}</button>`).join('')}</div></div>
+   <div class="sbxSec"><h4>${tl('ONLINE')}</h4><div id="sbxNet">${sbnHTML()}</div></div>
+   <div class="sbxSec sbxKeys"><h4>${tl('STEUERUNG')}</h4>${[['W / S',tl('Gas · Bremse / Rückwärts')],['A / D',tl('Lenken')],[tl('Leertaste'),tl('Handbremse')],['R',tl('Aufrichten')],['V',tl('Kamera')],['M',tl('Karte')],['K',tl('Weltkarte')],['Tab',tl('Menü')],['Esc',tl('Beenden')]].map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div>`;
+  SBN.sig=sbnSig()};
+/* ---------- Eine gemeinsame Online-Lobby für alle ---------- */
+const SBW={auto:true,max:12,next:0,mergeT:0,bad:new Set(),joinCode:null,st:''};
+const owIsW=l=>!!l&&(l.trk==='#sbxw'||l.k==='sbxw'||l.k==='sbx');
+sbnHTML=function(){const A=acc42();
+  if(!A)return `<p class="mut sm">${tl('Online gibt es nur mit Konto – du fährst gerade allein.')}</p>`;
+  if(!SBW.auto&&!sbnOn())return `<p class="mut sm">${tl('Du fährst offline.')}</p><div class="sbxBtns"><button class="btn primary" data-sbxa="owon">${tl('Online gehen')}</button></div>`;
+  if(NET.joining||!sbnOn())return `<p class="mut sm">${esc(SBW.st||tl('Verbinde mit der Online-Welt …'))}</p>`;
+  const pl=NET.players.map(p=>`<div class="sbxPl"><s style="background:${p.col||'#aaa'}">${esc(owInit(p.name))}</s><b>${esc(p.name)}</b>${p.id===NET.myId?`<em>${tl('Du')}</em>`:''}</div>`).join('');
+  return `<p class="sm owOn"><i></i>${NET.players.length} ${tl(NET.players.length===1?'Spieler online':'Spieler online')}</p><div class="sbxPls">${pl}</div><p class="mut sm">${tl('Alle Spieler fahren in derselben Welt. Wer die Sandbox öffnet, kommt automatisch dazu.')}</p>
+    <div class="sbxBtns"><button class="btn" data-sbxa="owoff">${tl('Offline fahren')}</button></div>`};
+function sbnSigX(){return sbnSig()+'|'+SBW.st+'|'+SBW.auto}
+{const o=sbnPaintNet;sbnPaintNet=function(){const el=$('sbxNet');if(!el)return;const s=sbnSigX();if(s===SBN.sigX)return;SBN.sigX=s;el.innerHTML=sbnHTML()}}
+document.addEventListener('click',e=>{if(!SBX.on)return;const a=e.target.closest&&e.target.closest('[data-sbxa="owon"],[data-sbxa="owoff"]');if(!a)return;
+  if(a.dataset.sbxa==='owoff'){SBW.auto=false;if(NET.role)netLeave();SBN.rem={};sbnClearTags()}else{SBW.auto=true;SBW.next=0}SBN.sigX='';sbnPaintNet()},true);
+async function owFind(){const A=acc42();if(!A||NET.role||NET.joining||!SBX.on||!OW.ready)return;SBW.st=tl('Suche die Online-Welt …');
+  let L=[];try{const sn=await A.db.collection('lobbies').where('trk','==','#sbxw').limit(20).get();
+    L=sn.docs.map(d=>Object.assign({id:d.id},d.data())).filter(l=>l.id!==A.user.uid&&typeof l.code==='string'&&/^[A-Z0-9]{4,12}$/.test(l.code)&&l.v===String(GAMEVER)&&Date.now()-msOf(l.at)<60000&&!l.pw&&(+l.pl||1)<SBW.max&&!SBW.bad.has(l.code))}catch(_){}
+  if(!SBX.on||NET.role||NET.joining||!SBW.auto)return;
+  L.sort((a,b)=>(+b.pl||1)-(+a.pl||1)||String(a.id).localeCompare(String(b.id)));
+  if(L.length){SBW.st=tl('Verbinde mit der Online-Welt …');SBW.joinCode=L[0].code;lobGo({code:L[0].code,k:'race',trk:'#sbxw'},'','')}
+  else{SBW.st=tl('Öffne die Online-Welt …');SBW.joinCode=null;netHost('sbx');NET.kind='sbx'}}
+async function owMerge(){const A=acc42();if(!A||NET.role!=='host'||!sbnOn())return;let L=[];
+  try{const sn=await A.db.collection('lobbies').where('trk','==','#sbxw').limit(20).get();L=sn.docs.map(d=>Object.assign({id:d.id},d.data())).filter(l=>l.id!==A.user.uid&&l.v===String(GAMEVER)&&Date.now()-msOf(l.at)<45000&&!l.pw)}catch(_){return}
+  const me=NET.players.length,uid=A.user.uid;const o=L.find(l=>((+l.pl||1)>me||((+l.pl||1)===me&&String(l.id)<uid))&&(+l.pl||1)+me<=SBW.max);
+  if(o&&NET.role==='host'){netLeave();SBN.rem={};sbnClearTags();SBW.joinCode=o.code;lobGo({code:o.code,k:'race',trk:'#sbxw'},'','')}}
+function owNetTick(dt){if(!SBX.on||!OW.ready)return;const now=performance.now();
+  if(SBW.joinCode&&!NET.joining&&!NET.role){SBW.bad.add(SBW.joinCode);SBW.joinCode=null;SBW.next=now+500}
+  if(NET.role==='client'&&SBW.joinCode){SBW.joinCode=null;SBW.st=''}
+  if(SBW.auto&&!NET.role&&!NET.joining&&now>SBW.next&&acc42()){SBW.next=now+6000+Math.random()*3000;owFind()}
+  if(NET.role==='host'&&sbnOn()&&now>SBW.mergeT){SBW.mergeT=now+15000+Math.random()*5000;owMerge()}
+  if(sbnOn())SBW.st=''}
+/* Host nimmt in der Welt bis zu 12 Spieler auf */
+const OW_COL=['#e10600','#3b8eea','#2fbf71','#f2c230','#b06cff','#ff7a1a','#19c7c7','#ff4fa3','#8fd14f','#c9a227','#7a8cff','#e8e8e8'];
+{const hm=hostMsg;hostMsg=function(conn,d){if(d&&d.t==='hello'&&NET.role==='host'&&NET.kind==='sbx'&&!LOB.pw){
+    const pid=d.jid?'j:'+String(d.jid).slice(0,16):conn.peer;conn.pid=pid;let pl=NET.players.find(p=>p.id===pid);
+    if(!pl){if(NET.players.length>=SBW.max){conn.send({t:'full'});setTimeout(()=>conn.close(),400);return}const used=NET.players.map(p=>p.col),col=OW_COL.find(c=>!used.includes(c))||'#aaaaaa';
+      pl={id:pid,name:modName(String(d.name||'Spieler').slice(0,16),'Spieler '+(NET.players.length+1)),col,via:conn.relay?'relay':'p2p',t0:performance.now()};NET.players.push(pl);NET.conns[pid]=conn}
+    conn.send({t:'welcome',code:NET.code,players:NET.players,me:pid});if(!d.jid)hostPicked(conn,pl);return}
+  return hm.apply(this,arguments)}}
+{const ld=lobDoc;lobDoc=function(){const d=ld.apply(this,arguments);if(NET.kind==='sbx'){d.k='race';d.trk='#sbxw';d.max=SBW.max;d.txt=tl('Open World')+' · '+NET.players.length+' '+tl('Spieler')}return d}}
+{const lr=lobRows;lobRows=function(kind){const all=LOB.list;try{if(kind)LOB.list=all.filter(l=>!owIsW(l));let h=lr.apply(this,arguments);
+    if(!kind)for(const l of all)if(owIsW(l)){h=h.split('<div class="lobR">').map(p=>p.includes(`:${esc(l.id)}"`)?p.replace(/<span class="lobK[^"]*">[^<]*<\/span>/,`<span class="lobK sbx">${tl('OPEN WORLD')}</span>`):p).join('<div class="lobR">')}
+    return h}finally{LOB.list=all}}}
+{const lg=lobGo;lobGo=function(l,pw,tok){if(owIsW(l))l=Object.assign({},l,{k:'sbx'});return lg.call(this,l,pw,tok)}}
+/* ---------- in die Darstellung einhängen ---------- */
+{const o=sbxSync;sbxSync=function(dt){o.apply(this,arguments);try{owDiscTick(dt||0);owNetTick(dt||0);if($('owMap')&&(OW.mpT=(OW.mpT||0)+(dt||0))>.5){OW.mpT=0;owMapPaint()}
+  const B=SBX.B,W=SBX.W;if(B&&B.tun&&W){const f=OW.tun.get(owIdx(B.p.x,B.p.z));if(f!==undefined&&W.cam.position.y>f+6.5)W.cam.position.y=f+6.5}
+  if(B&&B.wet&&!OW.wetMsg){OW.wetMsg=1;sbxToast(tl('Im Wasser – R bringt dich zur Straße'))}if(B&&!B.wet)OW.wetMsg=0}catch(e){console.error(e)}}}
+{const o=sbxClose;sbxClose=function(){const m=$('owMap');if(m)m.remove();SBW.joinCode=null;OW.ch=new Map();OW.tr=new Map();return o.apply(this,arguments)}}
+{const o=sbxOpen;sbxOpen=function(){SBW.auto=true;SBW.next=0;SBW.bad.clear();const r=o.apply(this,arguments);const ld=$('sbxLoad');if(ld&&!OW.ready)ld.textContent=tl('Die Insel wird erzeugt …');return r}}
+Object.assign(EN,{'OPEN WORLD':'OPEN WORLD','Die Insel':'The island','10 × 10 km mit Städten, Bergen, Seen, Flüssen, Wäldern und Tunneln. Die Welt ist immer gleich.':'10 × 10 km with towns, mountains, lakes, rivers, forests and tunnels. The world is always the same.',
+ 'ENTDECKUNGEN':'DISCOVERIES','Orte entdeckt':'places discovered','Weltkarte':'World map','ENTDECKT':'DISCOVERED','entdeckt':'discovered','Klicke auf einen Ort, um ihn zu markieren. Entdeckte Orte erreichst du per Schnellreise.':'Click a place to mark it. Discovered places can be reached by fast travel.',
+ 'Schließen':'Close','Hinreisen':'Travel','STÄDTE':'TOWNS','SEEN':'LAKES','GIPFEL':'PEAKS','ANLAGEN':'VENUES','FLÜSSE':'RIVERS','TUNNEL':'TUNNELS','ORTE':'PLACES','Tunnel':'Tunnel',
+ 'Flugplatz':'Airfield','Rennoval':'Race oval','Stuntpark':'Stunt park','Leuchtturm':'Lighthouse','Ostkap':'East Cape','Sandstrand':'Sandy beach',
+ 'Online gibt es nur mit Konto – du fährst gerade allein.':'Online needs an account – you are driving alone.','Du fährst offline.':'You are driving offline.','Online gehen':'Go online','Offline fahren':'Drive offline',
+ 'Verbinde mit der Online-Welt …':'Connecting to the online world …','Suche die Online-Welt …':'Looking for the online world …','Öffne die Online-Welt …':'Opening the online world …','Spieler online':'players online',
+ 'Alle Spieler fahren in derselben Welt. Wer die Sandbox öffnet, kommt automatisch dazu.':'All players drive in the same world. Anyone who opens the sandbox joins automatically.','Open World':'Open World','Spieler':'players',
+ 'Im Wasser – R bringt dich zur Straße':'In the water – R takes you to the road','Die Insel wird erzeugt …':'Generating the island …'});
 
 /* =====================================================================
    66.3 – Startbildschirm neu angeordnet (altes Kachel-Design bleibt):
