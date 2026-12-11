@@ -2233,6 +2233,55 @@ body.mob .sbxTouch{position:absolute;left:12px;right:230px;bottom:calc(var(--sab
 /* 66.4: niemals „…“ – Untertitel brechen um, Größe regelt h73TextFit */
 #lHome.h73 .hT,#lHome.h73 .hS,#lHome.h73 .hSub,#lHome.h73 .hDay,#lHome.h73 .wkE b,#lHome.h73 .wkE span{text-overflow:clip!important;white-space:normal!important;overflow:visible!important;overflow-wrap:break-word}
 #lHome.h73>.h73S>div{min-width:0}
+/* =====================================================================
+   66.6 – Sandbox-Oberfläche im Stil des restlichen Spiels, Kompass/Locator,
+          Namensschilder, korrigierte Höhenskala
+   ===================================================================== */
+#sbx{font-family:'Titillium Web',Barlow,sans-serif}
+#sbx .sbxTop{gap:6px}
+#sbx .sbxTop .btn{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:4px;font:700 13px 'Titillium Web',sans-serif;letter-spacing:.04em;padding:7px 12px;backdrop-filter:blur(6px)}
+#sbx .sbxTop .btn:hover{border-color:var(--acc)}
+#sbx .sbxTop .sbxQuit{background:var(--acc);border-color:var(--acc);color:#fff}
+#sbx kbd{display:inline-block;min-width:16px;padding:0 5px;border:1px solid rgba(255,255,255,.25);border-radius:3px;font:700 10.5px/16px 'Barlow Condensed',sans-serif;color:#c9cdd6;text-align:center;background:rgba(255,255,255,.05)}
+#sbx #sbxPanel{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-top:3px solid var(--acc);border-radius:4px;padding:16px;width:292px}
+#sbx .sbxHead small{color:var(--acc);font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.2em}
+#sbx .sbxHead h3{font:800 24px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 4px}
+#sbx .sbxSec{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+#sbx #sbxPanel h4{margin:0 0 9px;font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:var(--mut)}
+#sbx .sbxCars button{border-radius:4px;background:#101016;font:600 12.5px 'Titillium Web',sans-serif}
+#sbx .sbxCars button.on{background:rgba(var(--accR),.18);border-color:var(--acc)}
+#sbx .sbxSl input{background:linear-gradient(90deg,var(--acc) var(--p,50%),rgba(255,255,255,.18) var(--p,50%))!important}
+#sbx .sbxSl input:disabled{opacity:.45}
+#sbx .sbxSl input::-webkit-slider-thumb{border-color:var(--acc)}#sbx .sbxSl input::-moz-range-thumb{border-color:var(--acc)}
+#sbx .sbxBtns{margin:6px 0 8px}#sbx .sbxBtns .btn{border-radius:4px}
+#sbx .sbxNote{margin:0 0 10px}
+#sbx .sbxErr{margin:0 0 8px;padding:6px 8px;border-radius:4px;background:rgba(var(--accR),.2);font-size:12.5px}
+#sbx .sbxPls{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+#sbx .sbxPl{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:4px;background:#101016;font-size:13px}
+#sbx .sbxPl s{width:10px;height:10px;border-radius:50%;flex:none}#sbx .sbxPl b{flex:1;font-weight:700}#sbx .sbxPl em{font-style:normal;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+#sbx .sbxKeys{display:grid;gap:4px;font-size:12px;color:#c9cdd6;line-height:1.3}
+#sbx .sbxKeys div{display:flex;align-items:center;gap:8px}#sbx .sbxKeys kbd{min-width:44px}
+#sbx #sbxHud,#sbx #sbxMm{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-top:3px solid var(--acc);border-radius:4px}
+#sbx .sbxSp b{font-family:'Barlow Condensed',sans-serif}
+/* Höhenskala: Markierung bleibt innerhalb des Balkens */
+#sbx #sbxMmL{justify-content:flex-start;gap:3px}
+#sbx #sbxMmL > b{flex:none}
+#sbx .sbxMmBar{position:relative;flex:1;width:8px;margin:2px 0}
+#sbx .sbxMmBar i{position:absolute;inset:0;margin:0;width:auto;border-radius:3px;background:linear-gradient(to top,rgb(38,92,52),rgb(86,140,62) 30%,rgb(196,182,92) 55%,rgb(150,104,64) 78%,rgb(245,246,250))}
+#sbx .sbxMmBar #sbxMmT{position:absolute;left:-5px;width:18px;height:3px;margin:0;transform:translateY(50%);background:var(--acc);border-radius:2px;box-shadow:0 0 0 1px #fff}
+#sbx #sbxMm .sbxMmH em{color:#fff}
+/* Kompass + Locator-Leiste */
+#sbxCmp{position:absolute;left:50%;top:calc(var(--sat,0px) + 58px);transform:translateX(-50%);width:min(600px,calc(100vw - 640px));min-width:300px;height:72px;z-index:2;pointer-events:none}
+#sbxCmpC{position:static!important;width:100%!important;height:100%!important;display:block}
+#sbx.noPanel #sbxCmp{width:min(600px,calc(100vw - 48px))}
+@media (max-width:940px){#sbxCmp{top:calc(var(--sat,0px) + 104px);width:calc(100vw - 24px)!important;min-width:0}}
+/* Namensschilder */
+#sbxTags{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sbxTag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:4px;background:rgba(14,14,19,.82);font:700 12.5px 'Titillium Web',sans-serif;white-space:nowrap;will-change:transform}
+.sbxTag s{width:9px;height:9px;border-radius:50%}.sbxTag em{font-style:normal;color:var(--mut);font-size:11px}
+/* Freundesliste/Einladen über der Sandbox */
+body.sbxOn #soc{z-index:450}
+.lobK.sbx{background:#14a8ff!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -6600,7 +6649,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='66.5';
+const GAMEVER='66.6';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -17301,8 +17350,9 @@ Object.assign(EN,{'Deine Eingabe':'Your input','Dein gespeicherter Name':'Your s
           Verlassen gelöscht), echte Fahrphysik mit Federung, Neigung,
           Sprüngen und Überschlägen, eigene Oberfläche, Autowahl
    ===================================================================== */
-const SBX_SZ=400,SBX_N=160,SBX_D=SBX_SZ/SBX_N,SBX_SP=[-150,0],SBX_S=.225;   // Modell-Einheit → Meter
-const SBX={on:false,set:{car:'gt',mtn:26,hill:6,cnt:14,rough:30,jump:3,seed:1},cam:'chase',k:{w:0,s:0,a:0,d:0,hb:0},panel:true,stat:{vmax:0,flips:0,air:0,best:0}};
+const SBX_SZ=1000,SBX_N=280,SBX_D=SBX_SZ/SBX_N,SBX_SP=[-150,0],SBX_S=.225;   // 66.6: 1 km, wiederholt sich endlos
+const sbxW=v=>v-SBX_SZ*Math.round(v/SBX_SZ);   // Modell-Einheit → Meter
+const SBX={on:false,set:{car:'gt',mtn:70,hill:8,cnt:14,rough:30,jump:3,seed:1},cam:'chase',k:{w:0,s:0,a:0,d:0,hb:0},panel:true,stat:{vmax:0,flips:0,air:0,best:0}};
 const SBX_CARS=[
  {id:'f1',n:'Formel 1',body:'f1',col:'#e10600',c2:'#111111',m:800,cog:.30,pow:11,vmax:92,mu:1.7,down:1.6,trav:.10,drive:'r',brk:16,steer:.42},
  {id:'hyper',n:'Hypercar',body:'hyper',col:'#ff8a00',c2:'#111111',m:1350,cog:.42,pow:8,vmax:95,mu:1.3,down:.45,trav:.16,drive:'a',brk:13,steer:.5},
@@ -17316,44 +17366,54 @@ const SBX_CARS=[
 const sbxDef=()=>SBX_CARS.find(c=>c.id===SBX.set.car)||SBX_CARS[2];
 /* ---------- Gelände ---------- */
 function sbxRng(seed){let s=(seed*2654435761)>>>0||1;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
-function sbxGen(){const S=SBX.set,r=sbxRng(S.seed),N=SBX_N,W=N+1,H=new Float32Array(W*W),half=SBX_SZ/2;
-  const hills=[];for(let i=0;i<S.cnt;i++)hills.push([(r()-.5)*SBX_SZ*.85,(r()-.5)*SBX_SZ*.85,9+r()*20,(.45+r()*.55)*S.hill]);
-  const mx=40+r()*70,mz=(r()-.5)*140,ms=34+r()*14,ph=[r()*6,r()*6,r()*6,r()*6];
-  const jumps=[];for(let i=0;i<S.jump;i++){let x,z,k=0;do{x=(r()-.5)*SBX_SZ*.62;z=(r()-.5)*SBX_SZ*.62;k++}while(k<20&&Math.hypot(x-mx,z-mz)<ms*1.4);jumps.push({x,z,a:r()*TAU,len:15+r()*6,w:6,h:2+r()*1.8})}
-  SBX.jumps=jumps;
-  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=-half+i*SBX_D,z=-half+j*SBX_D;let h=S.mtn*Math.exp(-((x-mx)**2+(z-mz)**2)/(2*ms*ms));
-    for(const q of hills)h+=q[3]*Math.exp(-((x-q[0])**2+(z-q[1])**2)/(2*q[2]*q[2]));
-    const R=S.rough/100;h+=R*(Math.sin(x*.19+ph[0])*Math.sin(z*.16+ph[1])*1.1+Math.sin(x*.47+z*.39+ph[2])*.42+Math.sin(x*1.05-z*.86+ph[3])*.14);
-    for(const J of jumps){const ca=Math.cos(J.a),sa=Math.sin(J.a),u=(x-J.x)*ca+(z-J.z)*sa,v=-(x-J.x)*sa+(z-J.z)*ca;if(u>0&&u<J.len&&Math.abs(v)<J.w){const e=clamp((J.w-Math.abs(v))/1.6,0,1);h+=J.h*Math.pow(u/J.len,1.5)*e}}
-    h*=ss01((Math.hypot(x-SBX_SP[0],z-SBX_SP[1])-12)/28);
-    const ed=half-Math.max(Math.abs(x),Math.abs(z));h=h*ss01(ed/30)+(ed<14?(14-ed)*.7:0);
+function sbxGen(){const S=SBX.set,r=sbxRng(S.seed),N=SBX_N,W=N+1,H=new Float32Array(W*W),half=SBX_SZ/2,Z=SBX_SZ,TP=2*Math.PI/Z;
+  /* Alles periodisch (Abstände über die Kante hinweg), damit sich das Gelände nahtlos wiederholt */
+  const far=(x,z,d)=>Math.hypot(sbxW(x-SBX_SP[0]),sbxW(z-SBX_SP[1]))>d;
+  const mts=[];for(let i=0;i<3;i++){let x,z,k=0;do{x=(r()-.5)*Z;z=(r()-.5)*Z;k++}while(k<30&&!far(x,z,170));mts.push([x,z,46+r()*40,S.mtn*[1,.72,.5][i],r()*6])}
+  const hills=[];const nh=Math.round(S.cnt*2.5);for(let i=0;i<nh;i++)hills.push([(r()-.5)*Z,(r()-.5)*Z,10+r()*24,(.45+r()*.55)*S.hill]);
+  const ph=[r()*6,r()*6,r()*6,r()*6];
+  const jumps=[];for(let i=0;i<S.jump*2;i++){let x,z,k=0;do{x=(r()-.5)*Z;z=(r()-.5)*Z;k++}while(k<30&&(mts.some(m=>Math.hypot(sbxW(x-m[0]),sbxW(z-m[1]))<m[2]*1.5)||!far(x,z,60)));jumps.push({x,z,a:r()*TAU,len:15+r()*6,w:6,h:2+r()*1.8})}
+  SBX.jumps=jumps;SBX.mts=mts;
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=-half+i*SBX_D,z=-half+j*SBX_D;let h=0;
+    for(const m of mts){const dx=sbxW(x-m[0]),dz=sbxW(z-m[1]),d2=dx*dx+dz*dz,a=Math.atan2(dz,dx);h+=m[3]*Math.exp(-d2/(2*m[2]*m[2]))*(1+.16*Math.sin(a*3+m[4])+.08*Math.sin(a*7+m[4]*2))}
+    for(const q of hills){const dx=sbxW(x-q[0]),dz=sbxW(z-q[1]);h+=q[3]*Math.exp(-(dx*dx+dz*dz)/(2*q[2]*q[2]))}
+    const R=S.rough/100;h+=R*(Math.sin(x*TP*30+ph[0])*Math.sin(z*TP*25+ph[1])*1.1+Math.sin(x*TP*75+z*TP*62+ph[2])*.42+Math.sin(x*TP*167-z*TP*137+ph[3])*.14);
+    for(const J of jumps){const ca=Math.cos(J.a),sa=Math.sin(J.a),px=sbxW(x-J.x),pz=sbxW(z-J.z),u=px*ca+pz*sa,v=-px*sa+pz*ca;if(u>0&&u<J.len&&Math.abs(v)<J.w){const e=clamp((J.w-Math.abs(v))/1.6,0,1);h+=J.h*Math.pow(u/J.len,1.5)*e}}
+    h*=ss01((Math.hypot(sbxW(x-SBX_SP[0]),sbxW(z-SBX_SP[1]))-12)/28);
     H[j*W+i]=h}
   SBX.H=H}
-function sbxH(x,z){const N=SBX_N,W=N+1,fx=clamp((x+SBX_SZ/2)/SBX_D,0,N-1e-4),fz=clamp((z+SBX_SZ/2)/SBX_D,0,N-1e-4),i=fx|0,j=fz|0,u=fx-i,v=fz-j,H=SBX.H;
+function sbxH(x,z){x=sbxW(x);z=sbxW(z);const N=SBX_N,W=N+1,fx=clamp((x+SBX_SZ/2)/SBX_D,0,N-1e-4),fz=clamp((z+SBX_SZ/2)/SBX_D,0,N-1e-4),i=fx|0,j=fz|0,u=fx-i,v=fz-j,H=SBX.H;
   const a=H[j*W+i],b=H[j*W+i+1],c=H[(j+1)*W+i],d=H[(j+1)*W+i+1];
   return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)}                     // gleiche Dreiecke wie im 3D-Gitter
 function sbxNorm(x,z,o){const e=.6,hx=sbxH(x+e,z)-sbxH(x-e,z),hz=sbxH(x,z+e)-sbxH(x,z-e);return o.set(-hx/(2*e),1,-hz/(2*e)).normalize()}
 /* ---------- 3D-Welt ---------- */
 function sbxTerrainGeo(){const g=new THREE.PlaneGeometry(SBX_SZ,SBX_SZ,SBX_N,SBX_N);g.rotateX(-Math.PI/2);
-  const P=g.attributes.position,C=new Float32Array(P.count*3),H=SBX.H;for(let i=0;i<P.count;i++)P.setY(i,H[i]);g.computeVertexNormals();
-  const Nn=g.attributes.normal,c=new THREE.Color();
-  for(let i=0;i<P.count;i++){const y=P.getY(i),st=1-Nn.getY(i),x=P.getX(i),z=P.getZ(i),ed=SBX_SZ/2-Math.max(Math.abs(x),Math.abs(z));
-    if(ed<14)c.setRGB(.55,.5,.44);else if(st>.28)c.setRGB(.47,.43,.38);else if(st>.14)c.setRGB(.42,.5,.3);else c.setRGB(.33+y*.004,.52+y*.002,.26);
-    if(y>SBX.set.mtn*.82&&SBX.set.mtn>18)c.lerp(new THREE.Color(.93,.95,.98),clamp((y-SBX.set.mtn*.82)/(SBX.set.mtn*.12),0,1));
-    for(const J of SBX.jumps){const ca=Math.cos(J.a),sa=Math.sin(J.a),u=(x-J.x)*ca+(z-J.z)*sa,v=-(x-J.x)*sa+(z-J.z)*ca;if(u>-1&&u<J.len+1&&Math.abs(v)<J.w+1){c.setRGB(.36,.37,.4);if(u>J.len-2.6)c.setRGB(.85,.2,.15)}}
+  const P=g.attributes.position,N=SBX_N,W=N+1,C=new Float32Array(P.count*3),H=SBX.H,Nn=new Float32Array(P.count*3);for(let i=0;i<P.count;i++)P.setY(i,H[i]);
+  /* Normalen aus dem periodischen Höhenfeld – keine sichtbaren Nähte zwischen den Kacheln */
+  const h=(i,j)=>H[(((j%N)+N)%N)*W+(((i%N)+N)%N)];
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*W+i,nx=-(h(i+1,j)-h(i-1,j))/(2*SBX_D),nz=-(h(i,j+1)-h(i,j-1))/(2*SBX_D),l=Math.hypot(nx,1,nz);Nn[k*3]=nx/l;Nn[k*3+1]=1/l;Nn[k*3+2]=nz/l}
+  g.setAttribute('normal',new THREE.BufferAttribute(Nn,3));
+  const c=new THREE.Color(),snow=new THREE.Color(.93,.95,.98),rock=new THREE.Color(.5,.47,.44),top=Math.max(20,SBX.set.mtn);
+  for(let i=0;i<P.count;i++){const y=P.getY(i),st=1-Nn[i*3+1],x=P.getX(i),z=P.getZ(i);
+    if(st>.28)c.setRGB(.47,.43,.38);else if(st>.14)c.setRGB(.42,.5,.3);else c.setRGB(.33+Math.min(y,40)*.004,.52+Math.min(y,40)*.002,.26);
+    if(y>top*.45)c.lerp(rock,clamp((y-top*.45)/(top*.2),0,1)*.7);
+    if(y>top*.7&&SBX.set.mtn>18)c.lerp(snow,clamp((y-top*.7)/(top*.12),0,1));
+    for(const J of SBX.jumps){const ca=Math.cos(J.a),sa=Math.sin(J.a),px=sbxW(x-J.x),pz=sbxW(z-J.z),u=px*ca+pz*sa,v=-px*sa+pz*ca;if(u>-1&&u<J.len+1&&Math.abs(v)<J.w+1){c.setRGB(.36,.37,.4);if(u>J.len-2.6)c.setRGB(.85,.2,.15)}}
     C[i*3]=c.r;C[i*3+1]=c.g;C[i*3+2]=c.b}
-  g.setAttribute('color',new THREE.BufferAttribute(C,3));return g}
+  g.setAttribute('color',new THREE.BufferAttribute(C,3));g.computeBoundingSphere();return g}
 function sbxGrassTex(){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.fillStyle='#d9d9d9';g.fillRect(0,0,128,128);
   for(let i=0;i<900;i++){const v=170+Math.random()*85|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(Math.random()*128,Math.random()*128,2,2)}
   g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.strokeRect(0,0,128,128);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(SBX_SZ/8,SBX_SZ/8);t.anisotropy=4;return t}
-function sbxWorld(){const W=SBX.W={scene:new THREE.Scene()},sc=W.scene;sc.background=new THREE.Color('#a9d1f2');sc.fog=new THREE.Fog('#a9d1f2',180,520);
+function sbxWorld(){const W=SBX.W={scene:new THREE.Scene()},sc=W.scene;sc.background=new THREE.Color('#a9d1f2');sc.fog=new THREE.Fog('#a9d1f2',220,520);
   sc.add(new THREE.HemisphereLight(0xdfefff,0x4a5a3a,.75));const sun=W.sun=new THREE.DirectionalLight(0xfff3df,.95);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
   const sc2=sun.shadow.camera;sc2.left=sc2.bottom=-14;sc2.right=sc2.top=14;sc2.near=1;sc2.far=120;sc.add(sun,sun.target);
   W.tmat=new THREE.MeshLambertMaterial({vertexColors:true,map:sbxGrassTex()});sbxTerrain();
-  /* Grenzmarken */
-  const pm=new THREE.MeshLambertMaterial({color:0xff5a1f}),pg=new THREE.CylinderGeometry(.25,.25,3,8);
-  for(let i=-4;i<=4;i++)for(const [x,z] of [[i*45,-SBX_SZ/2+16],[i*45,SBX_SZ/2-16],[-SBX_SZ/2+16,i*45],[SBX_SZ/2-16,i*45]]){const m=new THREE.Mesh(pg,pm);m.position.set(x,sbxH(x,z)+1.5,z);sc.add(m)}}
-function sbxTerrain(){const W=SBX.W;if(W.ter){W.scene.remove(W.ter);W.ter.geometry.dispose()}W.ter=new THREE.Mesh(sbxTerrainGeo(),W.tmat);W.ter.receiveShadow=true;W.scene.add(W.ter)}
+}
+function sbxTerrain(){const W=SBX.W;if(W.tiles){W.tiles.forEach(t=>W.scene.remove(t));W.tgeo.dispose()}W.tgeo=sbxTerrainGeo();
+  W.tiles=[0,1,2,3].map(()=>{const m=new THREE.Mesh(W.tgeo,W.tmat);m.receiveShadow=true;W.scene.add(m);return m});W.ter=W.tiles[0];sbxTiles()}
+/* vier Kacheln: die eigene und die drei, die zur nächsten Kante hin liegen */
+function sbxTiles(){const W=SBX.W;if(!W||!W.tiles)return;const B=SBX.B,x=B?B.p.x:0,z=B?B.p.z:0,ox=(x<0?-1:1)*SBX_SZ,oz=(z<0?-1:1)*SBX_SZ;
+  [[0,0],[ox,0],[0,oz],[ox,oz]].forEach(([a,b],i)=>W.tiles[i].position.set(a,0,b))}
 /* ---------- Auto ---------- */
 function sbxBuildCar(){const W=SBX.W,d=sbxDef();if(SBX.B&&SBX.B.grp){W.scene.remove(SBX.B.grp);try{egoDispose(SBX.B.grp)}catch(_){}}
   const mesh=d.body==='f1'?egoCarMesh('f1',d.col,null,false,{team:'',num:7,helmet:'#ffd34d'}):egoCarMesh(d.body,d.col,d.c2,false,{body:d.body,S:{body:d.body,col:d.col,c2:d.c2,liv:2,num:7}});
@@ -17424,7 +17484,8 @@ function sbxStep(dt){const B=SBX.B,d=B.def,m=B.m,K=SBX.k,V=SBXV.a||(SBXV.a=Array
   p.addScaledVector(v,dt);
   const dq=SBXV.dq||(SBXV.dq=new THREE.Quaternion());dq.set(w.x,w.y,w.z,0).multiply(q);q.x+=dq.x*dt/2;q.y+=dq.y*dt/2;q.z+=dq.z*dt/2;q.w+=dq.w*dt/2;q.normalize();
   /* Arena-Grenze */
-  const lim2=SBX_SZ/2-2;if(Math.abs(p.x)>lim2){p.x=Math.sign(p.x)*lim2;v.x*=-.3}if(Math.abs(p.z)>lim2){p.z=Math.sign(p.z)*lim2;v.z*=-.3}
+  /* endloses Gelände: Auto und Kamera unsichtbar um eine Kachel zurücksetzen */
+  const hz=SBX_SZ/2;if(Math.abs(p.x)>hz||Math.abs(p.z)>hz){const sx=Math.abs(p.x)>hz?Math.sign(p.x)*SBX_SZ:0,sz=Math.abs(p.z)>hz?Math.sign(p.z)*SBX_SZ:0;p.x-=sx;p.z-=sz;if(SBX.cp){SBX.cp.x-=sx;SBX.cp.z-=sz}if(SBX.W&&SBX.W.cam){SBX.W.cam.position.x-=sx;SBX.W.cam.position.z-=sz}SBX.shift=(SBX.shift||0)+1;try{sbxOnShift&&sbxOnShift(sx,sz)}catch(_){}}
   const hg=sbxH(p.x,p.z);if(p.y<hg-1.5){p.y=hg+1.5;v.y=Math.max(0,v.y)}
   /* Statistik: Flugzeit, Überschläge */
   if(!onG&&!hit){B.air+=dt}else{if(B.air>.35){SBX.stat.air=B.air;SBX.stat.best=Math.max(SBX.stat.best,B.air)}B.air=0}
@@ -17440,7 +17501,7 @@ function sbxSync(dt){const B=SBX.B,W=SBX.W;B.grp.position.copy(B.p);B.grp.quater
   else{const far=SBX.cam==='far',dist=far?16:9.5,ht=far?6.5:3.4,tg=B.p.clone().addScaledVector(dir,-dist);tg.y=B.p.y+ht;
     if(!SBX.cp)SBX.cp=tg.clone();SBX.cp.lerp(tg,1-Math.exp(-dt*5));const gh=sbxH(SBX.cp.x,SBX.cp.z)+1.4;if(SBX.cp.y<gh)SBX.cp.y=gh;
     cam.position.copy(SBX.cp);cam.up.set(0,1,0);cam.lookAt(B.p.x+dir.x*3,B.p.y+.8,B.p.z+dir.z*3)}
-  W.sun.position.set(B.p.x+30,B.p.y+60,B.p.z+20);W.sun.target.position.copy(B.p)}
+  W.sun.position.set(B.p.x+30,B.p.y+60,B.p.z+20);W.sun.target.position.copy(B.p);sbxTiles()}
 function sbxLoop(now){if(!SBX.on)return;SBX.raf=requestAnimationFrame(sbxLoop);const dt=Math.min(.05,(now-(SBX.t||now))/1000);SBX.t=now;
   if(!SBX.B)return;if(!SBX.pause){const n=Math.max(1,Math.round(dt/(1/240)));for(let i=0;i<n;i++)sbxStep(dt/n)}
   sbxSync(dt);SBX.R.render(SBX.W.scene,SBX.W.cam);if((SBX.hudT=(SBX.hudT||0)+dt)>.1){SBX.hudT=0;sbxHud()}}
@@ -17470,14 +17531,14 @@ function sbxOpen(){if(SBX.on)return;try{if(G)toMenu()}catch(_){}
   document.body.appendChild(el);document.body.classList.add('sbxOn');SBX.on=true;SBX.panel=true;sbxPanel();
   egoLib().then(()=>{if(!SBX.on)return;const R=SBX.R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(1.5,devicePixelRatio||1));R.setSize(innerWidth,innerHeight);
     R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.domElement.id='sbxCv';el.prepend(R.domElement);
-    SBX.set.seed=SBX.set.seed||1;sbxGen();sbxWorld();SBX.W.cam=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,900);sbxBuildCar();SBX.cp=null;
+    SBX.set.seed=SBX.set.seed||1;sbxGen();sbxWorld();SBX.W.cam=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,700);sbxBuildCar();SBX.cp=null;
     const ld=$('sbxLoad');if(ld)ld.remove();SBX.t=0;SBX.raf=requestAnimationFrame(sbxLoop);sbxToast(tl('Viel Spaß! W = Gas'))})
   .catch(()=>{const ld=$('sbxLoad');if(ld)ld.textContent=tl('3D-Grafik konnte nicht geladen werden. Prüfe die Internetverbindung.')});
   try{window.rcEv&&rcEv('sandbox_start',{})}catch(_){}}
 function sbxClose(){if(!SBX.on)return;SBX.on=false;cancelAnimationFrame(SBX.raf);
   try{if(SBX.W){SBX.W.scene.traverse(o=>{if(o.geometry&&o!==SBX.B?.mesh)try{o.geometry.dispose()}catch(_){}});if(SBX.W.tmat){SBX.W.tmat.map&&SBX.W.tmat.map.dispose();SBX.W.tmat.dispose()}}}catch(_){}
   try{SBX.R&&SBX.R.dispose();SBX.R&&SBX.R.forceContextLoss&&SBX.R.forceContextLoss()}catch(_){}
-  SBX.R=null;SBX.W=null;SBX.B=null;SBX.H=null;SBX.cp=null;for(const k in SBX.k)SBX.k[k]=0;   // Gelände wird verworfen, nicht gespeichert
+  try{SBX.W&&SBX.W.tgeo&&SBX.W.tgeo.dispose()}catch(_){}SBX.R=null;SBX.W=null;SBX.B=null;SBX.H=null;SBX.cp=null;for(const k in SBX.k)SBX.k[k]=0;   // Gelände wird verworfen, nicht gespeichert
   const el=$('sbx');if(el)el.remove();document.body.classList.remove('sbxOn')}
 function sbxRegen(keepCar){if(!SBX.W)return;sbxGen();sbxTerrain();const B=SBX.B;if(B){const g=sbxH(B.p.x,B.p.z)+B.def.cog+.5;if(B.p.y<g){B.p.y=g;B.v.y=Math.max(0,B.v.y)}}}
 addEventListener('resize',()=>{if(SBX.R&&SBX.W){SBX.R.setSize(innerWidth,innerHeight);SBX.W.cam.aspect=innerWidth/innerHeight;SBX.W.cam.updateProjectionMatrix()}});
@@ -17566,6 +17627,183 @@ function sbxmToggle(){SBXM.on=!SBXM.on;const d=$('sbxMm');if(d)d.classList.toggl
 {const o=sbxSync;sbxSync=function(dt){o.apply(this,arguments);try{sbxmDraw(dt||0)}catch(e){}}}
 {const o=sbxClose;sbxClose=function(){SBXM.H=null;SBXM.bg=null;SBXM.trail=[];return o.apply(this,arguments)}}
 addEventListener('keydown',e=>{if(!SBX.on||e.repeat)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;if((e.key||'').toLowerCase()==='m'){sbxmToggle();e.preventDefault();e.stopImmediatePropagation()}},true);
+/* =====================================================================
+   66.6 – Sandbox: neue Oberfläche im Spiel-Stil (ohne Emojis), Kompass mit
+          Locator-Leiste (Mitspieler + Entfernung), Karte um das eigene Auto
+          (endloses Gelände), korrigierte Höhenskala und Online-Sandbox:
+          Freunde einladen oder über die Freundesliste beitreten.
+   ===================================================================== */
+const SBN={rem:{},sendT:0,sig:'',was:null,tags:{}};
+const sbnOn=()=>!!NET.role&&NET.kind==='sbx';
+const sbnTer=()=>{const S=SBX.set;return {mtn:S.mtn,hill:S.hill,cnt:S.cnt,rough:S.rough,jump:S.jump,seed:S.seed}};
+const sbnDist=d=>d<1000?Math.round(d)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
+const sbnW180=a=>{a=(a+540)%360-180;return a};
+/* ---------- Oberfläche ---------- */
+sbxPanel=function(){const P=$('sbxPanel');if(!P)return;const S=SBX.set,cl=NET.role==='client'&&sbnOn();
+  const sl=(k,lab,min,max,step,unit)=>`<label class="sbxSl"><span>${tl(lab)}<b id="sbxV_${k}">${S[k]}${unit||''}</b></span><input type="range" data-sbx="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}" style="--p:${(S[k]-min)/(max-min)*100}%" ${cl?'disabled':''}></label>`;
+  P.innerHTML=`<div class="sbxHead"><small>${tl('SANDBOX')}</small><h3>${tl('Gelände & Auto')}</h3><p class="mut sm">${tl('Das Gelände wiederholt sich endlos. Nichts wird gespeichert.')}</p></div>
+   <div class="sbxSec"><h4>${tl('AUTO')}</h4><div class="sbxCars">${SBX_CARS.map(c=>`<button data-sbxc="${c.id}" class="${c.id===S.car?'on':''}"><s style="background:${c.col}"></s>${tl(c.n)}</button>`).join('')}</div></div>
+   <div class="sbxSec"><h4>${tl('GELÄNDE')}</h4>${cl?`<p class="mut sm sbxNote">${tl('Der Host bestimmt das Gelände.')}</p>`:''}
+   ${sl('mtn','Berg-Höhe',0,150,1,' m')}${sl('hill','Hügel-Höhe',0,24,.5,' m')}${sl('cnt','Hügel-Anzahl',0,40,1,'')}${sl('rough','Unebenheit',0,100,5,' %')}${sl('jump','Schanzen',0,6,1,'')}
+   ${cl?'':`<div class="sbxBtns"><button class="btn" data-sbxa="seed">${tl('Neues Gelände')}</button><button class="btn" data-sbxa="flat">${tl('Flach')}</button></div>`}</div>
+   <div class="sbxSec"><h4>${tl('ONLINE')}</h4><div id="sbxNet">${sbnHTML()}</div></div>
+   <div class="sbxSec sbxKeys"><h4>${tl('STEUERUNG')}</h4>${[['W / S',tl('Gas · Bremse / Rückwärts')],['A / D',tl('Lenken')],[tl('Leertaste'),tl('Handbremse')],['R',tl('Aufrichten')],['V',tl('Kamera')],['M',tl('Karte')],['Tab',tl('Menü')],['Esc',tl('Beenden')]].map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div>`;
+  SBN.sig=sbnSig()};
+function sbnSig(){return [NET.role,NET.kind,NET.joining,NET.st,NET.players.map(p=>p.id+p.name).join(',')].join('|')}
+function sbnHTML(){
+  if(NET.joining)return `<p class="mut sm">${tl('Verbinde …')}</p>`;
+  if(!NET.role||!sbnOn()){const err=NET.st&&!NET.role?`<p class="sbxErr">${esc(tl(NET.st))}</p>`:'';
+    return `${err}<p class="mut sm">${tl('Fahrt zusammen mit Freunden durch dasselbe Gelände.')}</p><div class="sbxBtns"><button class="btn primary" data-sbxa="host">${tl('Freunde einladen')}</button></div>
+      <p class="mut sm">${tl('Freunde treten dir über die Einladung, die Freundesliste oder die Lobby-Liste bei.')}</p>`}
+  const pl=NET.players.map(p=>`<div class="sbxPl"><s style="background:${p.col||'#aaa'}"></s><b>${esc(p.name)}</b>${p.id===NET.myId?`<em>${tl('Du')}</em>`:p.id==='host'?`<em>${tl('Host')}</em>`:''}</div>`).join('');
+  return `<div class="sbxPls">${pl}</div><div class="sbxBtns">${NET.role==='host'?`<button class="btn primary" data-sbxa="invite">${tl('Einladen')}</button>`:''}<button class="btn" data-sbxa="leave">${NET.role==='host'?tl('Online beenden'):tl('Verlassen')}</button></div>
+    <p class="mut sm">${NET.role==='host'?tl('Deine Sandbox steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.'):tl('Du bist in der Sandbox des Hosts.')}</p>`}
+function sbnPaintNet(){const el=$('sbxNet');if(!el)return;const s=sbnSig();if(s===SBN.sig)return;
+  const wasCl=SBN.cl,isCl=NET.role==='client'&&sbnOn();SBN.cl=isCl;if(wasCl!==isCl){sbxPanel();return}SBN.sig=s;el.innerHTML=sbnHTML()}
+function sbnTop(){const t=document.querySelector('#sbx .sbxTop');if(!t)return;const b=(a,l,k,c)=>`<button class="btn ${c||''}" data-sbxa="${a}">${tl(l)}${k?`<kbd>${k}</kbd>`:''}</button>`;
+  t.innerHTML=b('panel','Menü','Tab')+b('reset','Aufrichten','R')+b('start','Zum Start')+b('cam','Kamera','V')+b('quit','Beenden','','sbxQuit')}
+{const o=sbxOpen;sbxOpen=function(){const was=SBX.on,r=o.apply(this,arguments);const el=$('sbx');if(el&&!was){sbnTop();
+    if(!$('sbxCmp')){const c=document.createElement('div');c.id='sbxCmp';c.innerHTML='<canvas id="sbxCmpC"></canvas>';el.appendChild(c)}
+    if(!$('sbxTags')){const t=document.createElement('div');t.id='sbxTags';el.appendChild(t)}
+    sbxPanel()}return r}}
+{const o=sbxClose;sbxClose=function(){if(sbnOn())try{netLeave()}catch(_){}SBN.rem={};SBN.tags={};return o.apply(this,arguments)}}
+document.addEventListener('click',e=>{if(!SBX.on)return;const a=e.target.closest&&e.target.closest('[data-sbxa]');if(!a)return;const k=a.dataset.sbxa;
+  if(k==='host'){if(!acc42()){sbxToast(tl('Online nur mit Konto'));return}if(NET.role)netLeave();netHost('sbx');NET.kind='sbx';SBN.inv=true;sbnPaintNet()}
+  else if(k==='invite'){if(typeof soOpen==='function'){SO.inv=true;SO.cur=null;SO.frMaps=null;soOpen()}}
+  else if(k==='leave'){netLeave();SBN.rem={};sbnClearTags();sbnPaintNet()}},true);
+/* ---------- Netz ---------- */
+{const nh=netHost;netHost=function(kind){const r=nh.apply(this,arguments);if(kind==='sbx')NET.kind='sbx';return r}}
+{const ld=lobDoc;lobDoc=function(){const d=ld.apply(this,arguments);if(NET.kind==='sbx'){d.k='sbx';d.txt=tl('Sandbox')+' · '+Math.round(SBX.set.mtn)+' m '+tl('Berge');d.trk=''}return d}}
+{const lr=lobRows;lobRows=function(kind){let h=lr.apply(this,arguments);if(kind)return h;
+  for(const l of LOB.list)if(l.k==='sbx'){const parts=h.split('<div class="lobR">');h=parts.map(p=>p.includes(`:${esc(l.id)}"`)?p.replace(/<span class="lobK ?">[^<]*<\/span>/,`<span class="lobK sbx">${tl('SANDBOX')}</span>`):p).join('<div class="lobR">')}
+  return h}}
+{const lg=lobGo;lobGo=function(l,pw,tok){if(!l||l.k!=='sbx')return lg.apply(this,arguments);if(NET.joining)return;if(NET.role)netLeave();
+  LOB.askOpen=null;LOB.joinPw=pw||'';LOB.joinTok=tok||'';if(!SBX.on)sbxOpen();NET.kind='sbx';NET.joinCode=l.code;netJoin();sbxToast(tl('Verbinde …'))}}
+{const hp=hostPicked;hostPicked=function(conn,pl){const r=hp.apply(this,arguments);if(sbnOn())try{conn.send({t:'sbw',set:sbnTer()})}catch(_){}return r}}
+{const hm=hostMsg;hostMsg=function(conn,d){if(d&&NET.kind==='sbx'&&d.t==='sbp'){if(conn.pid)sbnSet(conn.pid,d.s,d.c);return}return hm.apply(this,arguments)}}
+{const cm=clientMsg;clientMsg=function(d){if(d&&NET.kind==='sbx'){
+    if(d.t==='sbps'){if(Array.isArray(d.L))for(const a of d.L)if(Array.isArray(a)&&a[0]!==NET.myId)sbnSet(String(a[0]),a.slice(2),a[1]);return}
+    if(d.t==='sbw'){const s=d.set||{},S=SBX.set;for(const k of ['mtn','hill','cnt','rough','jump','seed'])if(isFinite(+s[k]))S[k]=+s[k];S.mtn=clamp(S.mtn,0,150);if(SBX.W)sbxRegen();sbxPanel();return}}
+  return cm.apply(this,arguments)}}
+{const rg=sbxRegen;sbxRegen=function(){const r=rg.apply(this,arguments);if(NET.role==='host'&&sbnOn())netAll({t:'sbw',set:sbnTer()});return r}}
+function sbnSet(id,s,car){if(!Array.isArray(s)||s.length<10||!s.every(v=>isFinite(+v)))return;s=s.slice(0,10).map(Number);
+  let r=SBN.rem[id];if(!r)r=SBN.rem[id]={id,s,t:performance.now(),p:null,q:null,grp:null,car:null};
+  r.s=s;r.t=performance.now();r.want=SBX_CARS.some(c=>c.id===car)?car:'gt'}
+function sbnState(){const B=SBX.B;return [B.p.x,B.p.y,B.p.z,B.q.x,B.q.y,B.q.z,B.q.w,B.v.x,B.v.y,B.v.z].map(v=>Math.round(v*1000)/1000)}
+function sbnMesh(car,col){const d=SBX_CARS.find(c=>c.id===car)||SBX_CARS[2];
+  const mesh=d.body==='f1'?egoCarMesh('f1',col,null,false,{team:'',num:7,helmet:'#ffd34d'}):egoCarMesh(d.body,col,d.c2,false,{body:d.body,S:{body:d.body,col,c2:d.c2,liv:2,num:7}});
+  mesh.traverse(o=>{if(o.isMesh)o.castShadow=true});
+  const xs=(mesh.userData.wheels||[]).map(s=>{const o=s.parent&&s.parent!==mesh?s.parent:s;return o.position.x*SBX_S}).filter(isFinite),xc=xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0;
+  mesh.scale.setScalar(SBX_S);mesh.position.set(-xc,-d.cog,0);const g=new THREE.Group();g.add(mesh);return g}
+function sbnDrop(r){if(r.grp&&SBX.W){SBX.W.scene.remove(r.grp);try{egoDispose(r.grp)}catch(_){}}r.grp=null;const t=SBN.tags[r.id];if(t){t.remove();delete SBN.tags[r.id]}}
+function sbnClearTags(){for(const id in SBN.tags)SBN.tags[id].remove();SBN.tags={}}
+function sbnTick(dt){const B=SBX.B,W=SBX.W;if(!B||!W)return;
+  /* Rolle verloren (Host weg / verlassen) */
+  if(SBN.was&&!sbnOn()){for(const id in SBN.rem)sbnDrop(SBN.rem[id]);SBN.rem={};if(SBN.was==='client')sbxToast(tl('Verbindung zum Host beendet'))}
+  SBN.was=sbnOn()?NET.role:null;
+  if(SBN.was&&SBN.inv&&NET.role==='host'&&NET.code){SBN.inv=false;if(typeof soOpen==='function'){SO.inv=true;SO.cur=null;SO.frMaps=null;soOpen()}}
+  if(!SBN.was)return;
+  /* senden (15 Hz) */
+  if((SBN.sendT+=dt)>.066){SBN.sendT=0;const s=sbnState();
+    if(NET.role==='client')netSend({t:'sbp',s,c:SBX.set.car});
+    else{const L=[[NET.myId||'host',SBX.set.car,...s]];for(const id in SBN.rem){const r=SBN.rem[id];if(performance.now()-r.t<3000)L.push([id,r.want,...r.s])}netAll({t:'sbps',L})}}
+  /* Mitspieler darstellen */
+  const ids=new Set(NET.players.map(p=>p.id));const now=performance.now(),k=1-Math.exp(-dt*12);
+  for(const id in SBN.rem){const r=SBN.rem[id];
+    if(!ids.has(id)||now-r.t>8000){sbnDrop(r);delete SBN.rem[id];continue}
+    const pl=NET.players.find(p=>p.id===id)||{},col=pl.col||'#aaa';r.name=pl.name||'?';r.col=col;
+    if(!r.grp||r.car!==r.want||r.colB!==col){sbnDrop(r);r.grp=sbnMesh(r.want,col);r.car=r.want;r.colB=col;W.scene.add(r.grp)}
+    const s=r.s,age=Math.min(.3,(now-r.t)/1000),tx=s[0]+s[7]*age,ty=s[1]+s[8]*age,tz=s[2]+s[9]*age;
+    if(!r.p){r.p=new THREE.Vector3(tx,ty,tz);r.q=new THREE.Quaternion(s[3],s[4],s[5],s[6])}
+    const dx=sbxW(tx-r.p.x),dz=sbxW(tz-r.p.z);if(Math.hypot(dx,dz)>40){r.p.set(tx,ty,tz)}else{r.p.x=sbxW(r.p.x+dx*k);r.p.z=sbxW(r.p.z+dz*k);r.p.y+=(ty-r.p.y)*k}
+    r.q.slerp(new THREE.Quaternion(s[3],s[4],s[5],s[6]).normalize(),k);
+    r.grp.position.set(B.p.x+sbxW(r.p.x-B.p.x),r.p.y,B.p.z+sbxW(r.p.z-B.p.z));r.grp.quaternion.copy(r.q)}
+  sbnTags()}
+/* Namensschilder über den Autos */
+function sbnTags(){const box=$('sbxTags'),W=SBX.W,B=SBX.B;if(!box||!W)return;const v=new THREE.Vector3();
+  for(const id in SBN.rem){const r=SBN.rem[id];if(!r.grp)continue;let t=SBN.tags[id];if(!t){t=SBN.tags[id]=document.createElement('div');t.className='sbxTag';box.appendChild(t)}
+    v.copy(r.grp.position);v.y+=1.9;const d=v.distanceTo(B.p);v.project(W.cam);const on=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1&&d<400;t.style.display=on?'':'none';if(!on)continue;
+    t.style.transform=`translate(-50%,-100%) translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px)`;
+    const h=`<s style="background:${r.col}"></s>${esc(r.name)}<em>${sbnDist(d)}</em>`;if(t.innerHTML!==h)t.innerHTML=h}
+  for(const id in SBN.tags)if(!SBN.rem[id]){SBN.tags[id].remove();delete SBN.tags[id]}}
+/* ---------- Kompass mit Locator-Leiste ---------- */
+function sbnCompass(){const cv=$('sbxCmpC'),W=SBX.W,B=SBX.B;if(!cv||!W||!B)return;const dpr=Math.min(2,devicePixelRatio||1),Wd=cv.clientWidth,Ht=cv.clientHeight;if(!Wd)return;
+  if(cv.width!==Math.round(Wd*dpr)||cv.height!==Math.round(Ht*dpr)){cv.width=Math.round(Wd*dpr);cv.height=Math.round(Ht*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,Wd,Ht);
+  const dir=W.cam.getWorldDirection(new THREE.Vector3()),hd=Math.atan2(dir.x,-dir.z)*180/Math.PI,SPAN=90,px=Wd/(2*SPAN),cx=Wd/2,yb=Ht-22;
+  /* Skala */
+  g.fillStyle='rgba(14,14,19,.82)';g.fillRect(0,yb-2,Wd,24);g.fillStyle=getComputedStyle(document.body).getPropertyValue('--acc')||'#e10600';g.fillRect(0,yb-2,Wd,2);
+  g.textAlign='center';g.textBaseline='middle';
+  const L={0:'N',45:'NO',90:'O',135:'SO',180:'S',225:'SW',270:'W',315:'NW'};if(SETS.lang==='en'){L[90]='E';L[45]='NE';L[135]='SE'}
+  for(let a=Math.ceil((hd-SPAN)/15)*15;a<=hd+SPAN;a+=15){const x=cx+(a-hd)*px,n=((a%360)+360)%360,lab=L[n];const fade=1-Math.abs(a-hd)/SPAN*.6;
+    if(lab){g.globalAlpha=fade;g.fillStyle=n===0?'#ff4d5e':'#fff';g.font=`900 ${lab.length>1?13:17}px 'Barlow Condensed',sans-serif`;g.fillText(lab,x,yb+10)}
+    else{g.globalAlpha=fade*.7;g.fillStyle='#aab';g.fillRect(x-.5,yb+5,1,n%30===0?9:5)}}
+  g.globalAlpha=1;g.fillStyle='#fff';g.beginPath();g.moveTo(cx-5,yb-2);g.lineTo(cx+5,yb-2);g.lineTo(cx,yb+4);g.closePath();g.fill();
+  /* Markierungen: Mitspieler (mit Entfernung darüber) und Start */
+  const M=[];const sp=[sbxW(SBX_SP[0]-B.p.x),sbxW(SBX_SP[1]-B.p.z)];M.push({dx:sp[0],dz:sp[1],col:'#fff',start:true});
+  for(const id in SBN.rem){const r=SBN.rem[id];if(!r.p)continue;M.push({dx:sbxW(r.p.x-B.p.x),dz:sbxW(r.p.z-B.p.z),col:r.col,name:r.name})}
+  for(const m of M){const d=Math.hypot(m.dx,m.dz);if(m.start&&d<25)continue;const rel=sbnW180(Math.atan2(m.dx,-m.dz)*180/Math.PI-hd),out=Math.abs(rel)>SPAN-4,x=cx+clamp(rel,-SPAN+4,SPAN-4)*px,y=yb-12;
+    g.globalAlpha=out?.55:1;
+    if(m.start){g.strokeStyle='#fff';g.lineWidth=1.5;g.fillStyle='rgba(14,14,19,.9)';g.beginPath();g.arc(x,y,6,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.font="900 8px sans-serif";g.fillText('S',x,y+.5)}
+    else{const rr=clamp(8-d/150,5,8);g.fillStyle=m.col;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,rr,0,TAU);g.fill();g.stroke()}
+    if(out){g.fillStyle='#fff';g.beginPath();const s=Math.sign(rel);g.moveTo(x+s*11,y);g.lineTo(x+s*7,y-3.5);g.lineTo(x+s*7,y+3.5);g.closePath();g.fill()}
+    g.font="800 13px 'Barlow Condensed',sans-serif";const t=sbnDist(d);g.lineWidth=3.5;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(t,x,y-17);g.fillStyle='#fff';g.fillText(t,x,y-17)}
+  g.globalAlpha=1}
+/* ---------- Karte: Ausschnitt um das eigene Auto, Norden oben ---------- */
+const SBN_MV=360;   // Kartenausschnitt in Metern
+sbxmBuild=function(){const H=SBX.H,N=SBX_N,W=N+1;let lo=1e9,hi=-1e9;for(let i=0;i<H.length;i++){const h=H[i];if(h<lo)lo=h;if(h>hi)hi=h}
+  if(hi-lo<1)hi=lo+1;SBXM.lo=lo;SBXM.hi=hi;const at=(i,j)=>H[(((j%N)+N)%N)*W+(((i%N)+N)%N)];
+  const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),step=hi-lo>80?10:hi-lo>24?4:2;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const h=at(i,j),t=clamp((h-lo)/(hi-lo),0,1);let col=sbxmCol(t);
+    const hx=at(i+1,j)-at(i-1,j),hz=at(i,j+1)-at(i,j-1),sh=clamp(1-(hx*.6+hz*.6)/(2*SBX_D)*.5,.55,1.3);col=col.map(v=>v*sh);
+    const a=Math.floor(h/step);if(h>.4&&[at(i+1,j),at(i,j+1)].some(q=>Math.floor(q/step)!==a))col=col.map(v=>v*.62);
+    const o=(j*N+i)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=255}
+  g.putImageData(im,0,0);const k=N/SBX_SZ,half=SBX_SZ/2;g.lineCap='round';
+  for(const J of SBX.jumps||[])for(const ox of [-SBX_SZ,0,SBX_SZ])for(const oz of [-SBX_SZ,0,SBX_SZ]){const ax=(J.x+ox+half)*k,az=(J.z+oz+half)*k,bx=ax+Math.cos(J.a)*J.len*k,bz=az+Math.sin(J.a)*J.len*k;
+    g.strokeStyle='rgba(40,40,46,.95)';g.lineWidth=Math.max(1.5,J.w*2*k);g.beginPath();g.moveTo(ax,az);g.lineTo(bx,bz);g.stroke()}
+  SBXM.bg=c;SBXM.H=H;SBXM.trail=[];sbxmLegend()};
+sbxmLegend=function(){const el=$('sbxMmL');if(!el)return;const f=v=>Math.round(v);
+  el.innerHTML=`<b>${f(SBXM.hi)} m</b><div class="sbxMmBar"><i></i><u id="sbxMmT"></u></div><b>${f(SBXM.lo)} m</b>`};
+sbxmDraw=function(dt){const cv=$('sbxMmC'),B=SBX.B;if(!cv||!B||!SBX.H)return;if(SBXM.H!==SBX.H)sbxmBuild();
+  if((SBXM.tt+=dt)>.15){SBXM.tt=0;SBXM.trail.push([B.p.x,B.p.z]);if(SBXM.trail.length>160)SBXM.trail.shift()}
+  const t=$('sbxMmT'),gh=sbxH(B.p.x,B.p.z);if(t){const q=clamp((gh-SBXM.lo)/(SBXM.hi-SBXM.lo),0,1);t.style.bottom=(q*100).toFixed(1)+'%';const y=$('sbxMmY');if(y)y.textContent=tl('Du')+': '+Math.round(gh)+' m'}
+  const hud=$('sbxHud'),mm=$('sbxMm');if(hud&&mm)mm.style.bottom=(hud.offsetHeight+20+(parseFloat(getComputedStyle(hud).bottom)||12)-12)+'px';
+  if(!SBXM.on)return;
+  const S=cv.width,g=cv.getContext('2d'),k=S/SBN_MV,half=SBX_SZ/2,T=SBX_SZ*k,P=(dx,dz)=>[S/2+dx*k,S/2+dz*k];
+  g.fillStyle='#222';g.fillRect(0,0,S,S);g.imageSmoothingEnabled=true;
+  const x0=S/2+(-half-B.p.x)*k,z0=S/2+(-half-B.p.z)*k;for(const ox of [-1,0,1])for(const oz of [-1,0,1])g.drawImage(SBXM.bg,x0+ox*T,z0+oz*T,T,T);
+  /* Spur */
+  if(SBXM.trail.length>1){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();let pv=null;
+    for(const [x,z] of SBXM.trail){const [a,b]=P(sbxW(x-B.p.x),sbxW(z-B.p.z));if(pv&&Math.hypot(a-pv[0],b-pv[1])<S/3)g.lineTo(a,b);else g.moveTo(a,b);pv=[a,b]}g.stroke()}
+  /* Start */
+  {const [sx,sz]=P(sbxW(SBX_SP[0]-B.p.x),sbxW(SBX_SP[1]-B.p.z));if(sx>-10&&sx<S+10&&sz>-10&&sz<S+10){g.fillStyle='rgba(14,14,19,.9)';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(sx,sz,9,0,TAU);g.fill();g.stroke();
+    g.fillStyle='#fff';g.font='900 12px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('S',sx,sz+1)}}
+  /* Mitspieler */
+  for(const id in SBN.rem){const r=SBN.rem[id];if(!r.p)continue;let [a,b]=P(sbxW(r.p.x-B.p.x),sbxW(r.p.z-B.p.z));const out=a<8||b<8||a>S-8||b>S-8;a=clamp(a,8,S-8);b=clamp(b,8,S-8);
+    g.globalAlpha=out?.6:1;g.fillStyle=r.col;g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(a,b,8,0,TAU);g.fill();g.stroke();g.globalAlpha=1}
+  /* eigenes Auto */
+  const fw=new THREE.Vector3(1,0,0).applyQuaternion(B.q),ang=Math.atan2(fw.z,fw.x);
+  g.save();g.translate(S/2,S/2);g.rotate(ang);g.fillStyle=getComputedStyle(document.body).getPropertyValue('--acc')||'#e10600';g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(16,0);g.lineTo(-10,-10);g.lineTo(-5,0);g.lineTo(-10,10);g.closePath();g.fill();g.stroke();g.restore();
+  /* Norden */
+  g.fillStyle='rgba(14,14,19,.85)';g.beginPath();g.arc(S-22,22,15,0,TAU);g.fill();g.fillStyle='#ff4d5e';g.font="900 17px 'Barlow Condensed',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText('N',S-22,23)};
+/* in die Darstellung einhängen */
+{const o=sbxSync;sbxSync=function(dt){o.apply(this,arguments);try{sbnTick(dt||0)}catch(e){console.error(e)}try{sbnCompass()}catch(_){}}}
+{const o=sbxHud;sbxHud=function(){const r=o.apply(this,arguments);try{sbnPaintNet()}catch(_){}return r}}
+/* ---------- Freundesliste: einer Lobby eines Freundes direkt beitreten ---------- */
+{const sr=soRow;soRow=function(u,sub,right){try{const p=SO.pres&&SO.pres[u];if(SO.tab==='friends'&&!SO.inv&&p&&p.st==='lobby'&&presTxt(u).on&&!NET.role)right=`<button class="btn sm primary" data-sbnj="${esc(u)}">${tl('Beitreten')}</button>`+(right||'')}catch(_){}return sr.call(this,u,sub,right)}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-sbnj]');if(!b)return;e.preventDefault();e.stopPropagation();const A=acc42();if(!A||NET.role||NET.joining)return;
+  b.disabled=true;try{const d=await A.db.collection('lobbies').doc(String(b.dataset.sbnj)).get();const v=d.exists?d.data():null;
+    if(!v||typeof v.code!=='string'||Date.now()-msOf(v.at)>90000){SO.err=tl('Diese Lobby gibt es nicht mehr.');soErr();b.disabled=false;return}
+    if(v.v!==String(GAMEVER)){SO.err=tl('Der Host spielt eine andere Version.');soErr();b.disabled=false;return}
+    if(v.pw){SO.err=tl('Diese Lobby hat ein Passwort – lass dich einladen.');soErr();b.disabled=false;return}
+    soClose();lobGo({code:v.code,k:v.k},'','')}catch(_){SO.err=tl('Keine Verbindung.');soErr();b.disabled=false}},true);
+Object.assign(EN,{'Das Gelände wiederholt sich endlos. Nichts wird gespeichert.':'The terrain repeats endlessly. Nothing is saved.','ONLINE':'ONLINE','STEUERUNG':'CONTROLS',
+ 'Der Host bestimmt das Gelände.':'The host decides the terrain.','Gas · Bremse / Rückwärts':'Throttle · brake / reverse','Lenken':'Steer','Leertaste':'Space','Handbremse':'Handbrake','Karte':'Map',
+ 'Verbinde …':'Connecting …','Fahrt zusammen mit Freunden durch dasselbe Gelände.':'Drive through the same terrain together with friends.','Freunde einladen':'Invite friends',
+ 'Freunde treten dir über die Einladung, die Freundesliste oder die Lobby-Liste bei.':'Friends join you via the invite, the friends list or the lobby list.','Du':'You','Host':'Host','Einladen':'Invite',
+ 'Online beenden':'Stop online','Verlassen':'Leave','Deine Sandbox steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.':'Your sandbox is in the lobby list. Friends see you in their friends list.',
+ 'Du bist in der Sandbox des Hosts.':"You are in the host's sandbox.",'Online nur mit Konto':'Online needs an account','Sandbox':'Sandbox','Berge':'mountains','Verbindung zum Host beendet':'Connection to the host ended',
+ 'Diese Lobby hat ein Passwort – lass dich einladen.':'This lobby has a password – ask for an invite.'});
 
 /* =====================================================================
    66.3 – Startbildschirm neu angeordnet (altes Kachel-Design bleibt):
