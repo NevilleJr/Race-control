@@ -2305,6 +2305,14 @@ body.sbxOn #soc{z-index:450}
 #sbx .owGfx button{padding:7px 4px;border-radius:4px;border:1px solid rgba(255,255,255,.1);background:#101016;color:#dfe3ea;font:700 12px 'Titillium Web',sans-serif;cursor:pointer}
 #sbx .owGfx button:hover{border-color:rgba(255,255,255,.3)}#sbx .owGfx button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #sbx .owGfxD{margin:6px 0 0}
+/* 67.0 Navi */
+#owNav{position:absolute;left:50%;top:92px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-width:260px;max-width:min(460px,92vw);padding:8px 12px 8px 8px;background:rgba(14,14,19,.88);border:1px solid rgba(255,255,255,.12);border-left:4px solid #2fd3ff;border-radius:8px;color:#fff;z-index:6;pointer-events:auto;font-family:'Barlow Condensed',sans-serif}
+#owNav .nvI{width:42px;height:42px;display:grid;place-items:center;font-size:30px;font-weight:900;background:#2fd3ff;color:#0e0e13;border-radius:6px;flex:none}
+#owNav b{display:block;font-size:19px;font-weight:800;letter-spacing:.02em}
+#owNav small{display:block;font-size:14px;opacity:.75}
+#owNav>div:nth-child(2){flex:1}
+#owNav button{background:none;border:0;color:#fff;opacity:.6;font-size:18px;cursor:pointer;padding:4px}
+#owNav button:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -6672,7 +6680,7 @@ addEventListener('resize',()=>{if(G)hudLayout()});
    Sobald das Formular existiert, hier die Adresse und die entry-IDs eintragen (aus „Vorausgefüllten Link abrufen“). */
 const BUGFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSebb6va9q3Y3lpRF2cBUcBEONyq7UumrJIYpb5XAQHZFNUvEg/formResponse',
   name:'entry.1280007893',kind:'entry.464884109',area:'entry.536085958',text:'entry.1649161762',ver:'entry.2051325342',imgs:['entry.1391382836','entry.631126596','entry.1702414347']};
-const GAMEVER='66.9';
+const GAMEVER='67.0';
 function fbHTML(){
   const nm=esc(lsGet('rc_fb_name')||lsGet('rc_name')||''),live=!!BUGFORM.url;
   return `<div class="fb">
@@ -17538,7 +17546,7 @@ function sbxHud(){const B=SBX.B,el=$('sbxHud');if(!el||!B)return;const up=new TH
    ${up.y<.2&&sp<8?`<div class="sbxWarn">${tl('Auto liegt auf der Seite – R zum Aufrichten')}</div>`:''}`}
 function sbxPanel(){const P=$('sbxPanel');if(!P)return;const S=SBX.set;
   const sl=(k,lab,min,max,step,unit)=>`<label class="sbxSl"><span>${tl(lab)}<b id="sbxV_${k}">${S[k]}${unit||''}</b></span><input type="range" data-sbx="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}" style="--p:${(S[k]-min)/(max-min)*100}%"></label>`;
-  P.innerHTML=`<div class="sbxHead"><small>${tl('SANDBOX')}</small><h3>${tl('Gelände & Auto')}</h3><p class="mut sm">${tl('Nichts wird gespeichert – beim Verlassen ist alles weg.')}</p></div>
+  P.innerHTML=`<div class="sbxHead"><small>${tl('OPEN WORLD')}</small><h3>${tl('Gelände & Auto')}</h3><p class="mut sm">${tl('Nichts wird gespeichert – beim Verlassen ist alles weg.')}</p></div>
    <h4>${tl('AUTO')}</h4><div class="sbxCars">${SBX_CARS.map(c=>`<button data-sbxc="${c.id}" class="${c.id===S.car?'on':''}"><s style="background:${c.col}"></s>${tl(c.n)}</button>`).join('')}</div>
    <h4>${tl('GELÄNDE')}</h4>
    ${sl('mtn','Berg-Höhe',0,60,1,' m')}${sl('hill','Hügel-Höhe',0,16,.5,' m')}${sl('cnt','Hügel-Anzahl',0,40,1,'')}${sl('rough','Unebenheit',0,100,5,' %')}${sl('jump','Schanzen',0,6,1,'')}
@@ -17546,7 +17554,7 @@ function sbxPanel(){const P=$('sbxPanel');if(!P)return;const S=SBX.set;
    <p class="mut sm sbxKeys">${tl('W/S Gas & Bremse/Rückwärts · A/D lenken · Leertaste Handbremse · R aufrichten · V Kamera · Tab Menü · Esc beenden')}</p>`}
 function sbxOpen(){if(SBX.on)return;try{if(G)toMenu()}catch(_){}
   let el=$('sbx');if(el)el.remove();el=document.createElement('div');el.id='sbx';
-  el.innerHTML=`<div id="sbxLoad">${tl('Sandbox wird geladen …')}</div><div id="sbxPanel"></div><div id="sbxHud"></div><div id="sbxToast"></div>
+  el.innerHTML=`<div id="sbxLoad">${tl('Open World wird geladen …')}</div><div id="sbxPanel"></div><div id="sbxHud"></div><div id="sbxToast"></div>
    <div class="sbxTop"><button class="btn" data-sbxa="panel">☰ ${tl('Menü')} (Tab)</button><button class="btn" data-sbxa="reset">⟲ ${tl('Aufrichten')} (R)</button><button class="btn" data-sbxa="start">⌂ ${tl('Zum Start')}</button><button class="btn" data-sbxa="cam">🎥 ${tl('Kamera')} (V)</button><button class="btn sbxQuit" data-sbxa="quit">${tl('Beenden')}</button></div>
    <div class="sbxTouch"><button data-sbxk="a">◀</button><button data-sbxk="d">▶</button><span></span><button data-sbxk="s">▼</button><button data-sbxk="w">▲</button></div>`;
   document.body.appendChild(el);document.body.classList.add('sbxOn');SBX.on=true;SBX.panel=true;sbxPanel();
@@ -17587,15 +17595,15 @@ document.addEventListener('input',e=>{if(!SBX.on)return;const t=e.target;if(!t||
 ['pointerdown','pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(!SBX.on)return;const b=e.target.closest&&e.target.closest('[data-sbxk]');if(!b)return;e.preventDefault();SBX.k[b.dataset.sbxk]=ev==='pointerdown'?1:0;b.classList.toggle('on',ev==='pointerdown')},true));
 /* ---------- Startmenü-Kachel ---------- */
 function sbxTile(){return `<div class="hm hSbx" data-home="sbx" tabindex="0"><svg class="sbxArt" viewBox="0 0 220 110" aria-hidden="true"><path d="M0 96 Q40 40 78 70 T150 34 T220 80 V110 H0Z" fill="rgba(61,220,132,.28)"/><path d="M0 104 Q60 70 110 88 T220 92 V110 H0Z" fill="rgba(61,220,132,.45)"/><g transform="translate(92 46) rotate(-18)"><rect x="0" y="6" width="42" height="12" rx="4" fill="#14a8ff"/><rect x="10" y="0" width="20" height="9" rx="3" fill="#0b7dc4"/><circle cx="9" cy="19" r="5" fill="#111"/><circle cx="33" cy="19" r="5" fill="#111"/></g></svg>
-  <div class="hTx"><div class="hT">SANDBOX</div><div class="hS">${tl('Riesige Insel erkunden – mit allen online')}</div></div></div>`}
+  <div class="hTx"><div class="hT">OPEN WORLD</div><div class="hS">${tl('Riesige Insel erkunden – mit allen online')}</div></div></div>`}
 function sbxTileAdd(){const h=$('lHome');if(h&&!h.querySelector('.hSbx'))h.insertAdjacentHTML('beforeend',sbxTile())}
 try{sbxTileAdd()}catch(_){}
 {const im=initMenu;initMenu=function(){const r=im.apply(this,arguments);try{sbxTileAdd()}catch(_){}return r}}
 {const ha=homeAct;homeAct=function(a){if(a==='sbx'){sbxOpen();return}return ha.apply(this,arguments)}}
-Object.assign(EN,{'SANDBOX':'SANDBOX','Gelände & Auto':'Terrain & car','Nichts wird gespeichert – beim Verlassen ist alles weg.':'Nothing is saved – everything is gone when you leave.','AUTO':'CAR','GELÄNDE':'TERRAIN',
+Object.assign(EN,{'OPEN WORLD':'OPEN WORLD','Gelände & Auto':'Terrain & car','Nichts wird gespeichert – beim Verlassen ist alles weg.':'Nothing is saved – everything is gone when you leave.','AUTO':'CAR','GELÄNDE':'TERRAIN',
  'Berg-Höhe':'Mountain height','Hügel-Höhe':'Hill height','Hügel-Anzahl':'Number of hills','Unebenheit':'Bumpiness','Schanzen':'Ramps','Neues Gelände':'New terrain','Flach':'Flat',
  'W/S Gas & Bremse/Rückwärts · A/D lenken · Leertaste Handbremse · R aufrichten · V Kamera · Tab Menü · Esc beenden':'W/S throttle & brake/reverse · A/D steer · Space handbrake · R reset · V camera · Tab menu · Esc quit',
- 'Sandbox wird geladen …':'Loading sandbox …','Menü':'Menu','Aufrichten':'Reset','Zum Start':'To start','Kamera':'Camera','Beenden':'Quit','Viel Spaß! W = Gas':'Have fun! W = throttle',
+ 'Open World wird geladen …':'Loading open world …','Menü':'Menu','Aufrichten':'Reset','Zum Start':'To start','Kamera':'Camera','Beenden':'Quit','Viel Spaß! W = Gas':'Have fun! W = throttle',
  '3D-Grafik konnte nicht geladen werden. Prüfe die Internetverbindung.':'3D graphics could not be loaded. Check your internet connection.','Aufgerichtet':'Reset','ÜBERSCHLAG!':'ROLLOVER!',
  'Neigung':'Pitch','Seitenlage':'Roll','Über Boden':'Above ground','Höhe':'Altitude','Letzter Sprung':'Last jump','Überschläge':'Rollovers','Spitze':'Top speed',
  'Auto liegt auf der Seite – R zum Aufrichten':'Car is on its side – press R to reset','Kamera: Verfolger':'Camera: chase','Kamera: Weit':'Camera: wide','Kamera: Motorhaube':'Camera: hood',
@@ -17662,7 +17670,7 @@ const sbnW180=a=>{a=(a+540)%360-180;return a};
 /* ---------- Oberfläche ---------- */
 sbxPanel=function(){const P=$('sbxPanel');if(!P)return;const S=SBX.set,cl=NET.role==='client'&&sbnOn();
   const sl=(k,lab,min,max,step,unit)=>`<label class="sbxSl"><span>${tl(lab)}<b id="sbxV_${k}">${S[k]}${unit||''}</b></span><input type="range" data-sbx="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}" style="--p:${(S[k]-min)/(max-min)*100}%" ${cl?'disabled':''}></label>`;
-  P.innerHTML=`<div class="sbxHead"><small>${tl('SANDBOX')}</small><h3>${tl('Gelände & Auto')}</h3><p class="mut sm">${tl('Das Gelände wiederholt sich endlos. Nichts wird gespeichert.')}</p></div>
+  P.innerHTML=`<div class="sbxHead"><small>${tl('OPEN WORLD')}</small><h3>${tl('Gelände & Auto')}</h3><p class="mut sm">${tl('Das Gelände wiederholt sich endlos. Nichts wird gespeichert.')}</p></div>
    <div class="sbxSec"><h4>${tl('AUTO')}</h4><div class="sbxCars">${SBX_CARS.map(c=>`<button data-sbxc="${c.id}" class="${c.id===S.car?'on':''}"><s style="background:${c.col}"></s>${tl(c.n)}</button>`).join('')}</div></div>
    <div class="sbxSec"><h4>${tl('GELÄNDE')}</h4>${cl?`<p class="mut sm sbxNote">${tl('Der Host bestimmt das Gelände.')}</p>`:''}
    ${sl('mtn','Berg-Höhe',0,150,1,' m')}${sl('hill','Hügel-Höhe',0,24,.5,' m')}${sl('cnt','Hügel-Anzahl',0,40,1,'')}${sl('rough','Unebenheit',0,100,5,' %')}${sl('jump','Schanzen',0,6,1,'')}
@@ -17678,7 +17686,7 @@ function sbnHTML(){
       <p class="mut sm">${tl('Freunde treten dir über die Einladung, die Freundesliste oder die Lobby-Liste bei.')}</p>`}
   const pl=NET.players.map(p=>`<div class="sbxPl"><s style="background:${p.col||'#aaa'}"></s><b>${esc(p.name)}</b>${p.id===NET.myId?`<em>${tl('Du')}</em>`:p.id==='host'?`<em>${tl('Host')}</em>`:''}</div>`).join('');
   return `<div class="sbxPls">${pl}</div><div class="sbxBtns">${NET.role==='host'?`<button class="btn primary" data-sbxa="invite">${tl('Einladen')}</button>`:''}<button class="btn" data-sbxa="leave">${NET.role==='host'?tl('Online beenden'):tl('Verlassen')}</button></div>
-    <p class="mut sm">${NET.role==='host'?tl('Deine Sandbox steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.'):tl('Du bist in der Sandbox des Hosts.')}</p>`}
+    <p class="mut sm">${NET.role==='host'?tl('Deine Open World steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.'):tl('Du bist in der Open World des Hosts.')}</p>`}
 function sbnPaintNet(){const el=$('sbxNet');if(!el)return;const s=sbnSig();if(s===SBN.sig)return;
   const wasCl=SBN.cl,isCl=NET.role==='client'&&sbnOn();SBN.cl=isCl;if(wasCl!==isCl){sbxPanel();return}SBN.sig=s;el.innerHTML=sbnHTML()}
 function sbnTop(){const t=document.querySelector('#sbx .sbxTop');if(!t)return;const b=(a,l,k,c)=>`<button class="btn ${c||''}" data-sbxa="${a}">${tl(l)}${k?`<kbd>${k}</kbd>`:''}</button>`;
@@ -17694,9 +17702,9 @@ document.addEventListener('click',e=>{if(!SBX.on)return;const a=e.target.closest
   else if(k==='leave'){netLeave();SBN.rem={};sbnClearTags();sbnPaintNet()}},true);
 /* ---------- Netz ---------- */
 {const nh=netHost;netHost=function(kind){const r=nh.apply(this,arguments);if(kind==='sbx')NET.kind='sbx';return r}}
-{const ld=lobDoc;lobDoc=function(){const d=ld.apply(this,arguments);if(NET.kind==='sbx'){d.k='sbx';d.txt=tl('Sandbox')+' · '+Math.round(SBX.set.mtn)+' m '+tl('Berge');d.trk=''}return d}}
+{const ld=lobDoc;lobDoc=function(){const d=ld.apply(this,arguments);if(NET.kind==='sbx'){d.k='sbx';d.txt=tl('Open World')+' · '+Math.round(SBX.set.mtn)+' m '+tl('Berge');d.trk=''}return d}}
 {const lr=lobRows;lobRows=function(kind){let h=lr.apply(this,arguments);if(kind)return h;
-  for(const l of LOB.list)if(l.k==='sbx'){const parts=h.split('<div class="lobR">');h=parts.map(p=>p.includes(`:${esc(l.id)}"`)?p.replace(/<span class="lobK ?">[^<]*<\/span>/,`<span class="lobK sbx">${tl('SANDBOX')}</span>`):p).join('<div class="lobR">')}
+  for(const l of LOB.list)if(l.k==='sbx'){const parts=h.split('<div class="lobR">');h=parts.map(p=>p.includes(`:${esc(l.id)}"`)?p.replace(/<span class="lobK ?">[^<]*<\/span>/,`<span class="lobK sbx">${tl('OPEN WORLD')}</span>`):p).join('<div class="lobR">')}
   return h}}
 {const lg=lobGo;lobGo=function(l,pw,tok){if(!l||l.k!=='sbx')return lg.apply(this,arguments);if(NET.joining)return;if(NET.role)netLeave();
   LOB.askOpen=null;LOB.joinPw=pw||'';LOB.joinTok=tok||'';if(!SBX.on)sbxOpen();NET.kind='sbx';NET.joinCode=l.code;netJoin();sbxToast(tl('Verbinde …'))}}
@@ -17822,8 +17830,8 @@ Object.assign(EN,{'Das Gelände wiederholt sich endlos. Nichts wird gespeichert.
  'Der Host bestimmt das Gelände.':'The host decides the terrain.','Gas · Bremse / Rückwärts':'Throttle · brake / reverse','Lenken':'Steer','Leertaste':'Space','Handbremse':'Handbrake','Karte':'Map',
  'Verbinde …':'Connecting …','Fahrt zusammen mit Freunden durch dasselbe Gelände.':'Drive through the same terrain together with friends.','Freunde einladen':'Invite friends',
  'Freunde treten dir über die Einladung, die Freundesliste oder die Lobby-Liste bei.':'Friends join you via the invite, the friends list or the lobby list.','Du':'You','Host':'Host','Einladen':'Invite',
- 'Online beenden':'Stop online','Verlassen':'Leave','Deine Sandbox steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.':'Your sandbox is in the lobby list. Friends see you in their friends list.',
- 'Du bist in der Sandbox des Hosts.':"You are in the host's sandbox.",'Online nur mit Konto':'Online needs an account','Sandbox':'Sandbox','Berge':'mountains','Verbindung zum Host beendet':'Connection to the host ended',
+ 'Online beenden':'Stop online','Verlassen':'Leave','Deine Open World steht in der Lobby-Liste. Freunde sehen dich in der Freundesliste.':'Your sandbox is in the lobby list. Friends see you in their friends list.',
+ 'Du bist in der Open World des Hosts.':"You are in the host's open world.",'Online nur mit Konto':'Online needs an account','Open World':'Open World','Berge':'mountains','Verbindung zum Host beendet':'Connection to the host ended',
  'Diese Lobby hat ein Passwort – lass dich einladen.':'This lobby has a password – ask for an invite.'});
 /* =====================================================================
    66.7 – OPEN WORLD: feste, immer gleiche Insel (10 × 10 km) mit Städten,
@@ -17857,7 +17865,7 @@ const OW_RIV=[{n:'Silberbach',p:[[-900,-2200],[-1100,-1300],[-1900,-300],[-2700,
 const OW_FEAT={air:{n:'Flugplatz',x:-2300,z:3300,hx:620,hz:40},oval:{n:'Rennoval',x:-700,z:1500,a:260,b:130},stunt:{n:'Stuntpark',x:900,z:-700,r:170}};
 function owBase(x,z){const wx=x+(owF(x/1500,z/1500,2,11)-.5)*600,wz=z+(owF(x/1500+9,z/1500,2,12)-.5)*600;
   const r=Math.hypot(x,z)/4500+(owF(x/2000,z/2000,3,3)-.5)*.3,L=owSS((1-r)/.16);
-  let h=6+owF(x/1100,z/1100,4,5)*38+(owF(x/300,z/300,3,6)-.5)*14;
+  let h=6+owF(x/1100,z/1100,4,5)*38+(owF(x/300,z/300,3,6)-.5)*22+(owF(x/620,z/620,3,41)-.5)*30+(owF(x/160,z/160,2,42)-.5)*5;
   for(const M of OW_MTN){let d=1e9;for(let i=0;i<M.p.length-1;i++)d=Math.min(d,owSegD(wx,wz,M.p[i][0],M.p[i][1],M.p[i+1][0],M.p[i+1][1])[0]);if(d<M.w*2.6)h+=M.h*Math.exp(-((d/M.w)**2)*1.6)*(.45+.75*owR(x/900,z/900,5))}
   return -30+(h+30)*L}
 function owWiggle(P,amp,seed){const out=[P[0]];for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/320)),nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L;
@@ -17898,7 +17906,7 @@ function owGen(){if(OW.ready)return;const t0=performance.now(),G=OW_G;
   const RD=[[cp('Neustadt'),[700,1500],[1100,2300],cp('Hafenstadt')],[cp('Neustadt'),[-600,500],[-1500,700],cp('Seestadt')],[cp('Neustadt'),[1300,1100],[2100,1700],cp('Ostheim')],
     [cp('Ostheim'),[2750,2750],[2700,3080],[1950,3150],cp('Hafenstadt')],[cp('Seestadt'),[-1900,1600],[-1200,2300],cp('Waldhof'),[300,3200],cp('Hafenstadt')],
     [cp('Neustadt'),[0,-300],[-700,-1000],cp('Bergdorf')],[cp('Bergdorf'),[-1300,-2700],[-900,-3400],lh],[cp('Neustadt'),[1200,200],cp('Felsental'),[3200,-200],cape],
-    [[-1200,2300],[-1700,2950],[A.x+A.hx-30,A.z]],[[-600,500],[-700,1000],[O.x,O.z+O.b]],[[1200,200],[S.x,S.z+S.r*.4]],[cp('Hafenstadt'),[900,3550],beach],[cp('Seestadt'),[-1400,-700],cp('Bergdorf')]];
+    [[-1200,2300],[-1700,2950],[A.x+A.hx-30,A.z]],[[-600,500],[-700,1000],[O.x,O.z-O.b-2]],[[1200,200],[S.x,S.z+S.r*.4]],[cp('Hafenstadt'),[900,3550],beach],[cp('Seestadt'),[-1400,-700],cp('Bergdorf')]];
   const G2=G*G,rD=new Float32Array(G2).fill(1e9),rL=new Float32Array(G2),rW=new Float32Array(G2);
   OW.props=[];OW.decals=[];OW.lamps=[];OW.wind=[];OW.rails=[];OW.tls=[];
   for(const c of C0)c.rc=c.r*.9;
@@ -17931,6 +17939,7 @@ function owGen(){if(OW.ready)return;const t0=performance.now(),G=OW_G;
     for(let i=1;i<n;i++)if(fx[i]!==fx[i])lv[i]=clamp(lv[i],lv[i-1]-gr,lv[i-1]+gr);
     for(let i=n-2;i>=0;i--)if(fx[i]!==fx[i])lv[i]=clamp(lv[i],lv[i+1]-gr,lv[i+1]+gr);
     for(let i=0;i<n;i++)if(lv[i]<mn[i])lv[i]=mn[i];
+    for(let i=1;i<n;i++)if(fx[i]!==fx[i])lv[i]=Math.max(lv[i],lv[i-1]-gr);for(let i=n-2;i>=0;i--)if(fx[i]!==fx[i])lv[i]=Math.max(lv[i],lv[i+1]-gr);
     const ty=new Uint8Array(n);for(let i=0;i<n;i++){const d=t[i]-lv[i];ty[i]=fx[i]===fx[i]?0:d>9?2:(wt[i]||d<-14)?1:0}
     for(let i=0;i<n;){let j=i;while(j<n&&ty[j]===ty[i])j++;if(ty[i]===2){let a=i,b=j-1;while(a<=b&&t[a]-lv[a]<6)ty[a++]=0;while(b>=a&&t[b]-lv[b]<6)ty[b--]=0}i=j}
     for(let i=0;i<n;){let j=i;while(j<n&&ty[j]===ty[i])j++;let w=false;for(let q=i;q<j;q++)if(wt[q])w=true;
@@ -17961,7 +17970,7 @@ function owGen(){if(OW.ready)return;const t0=performance.now(),G=OW_G;
   /* Tunnel, Brücken */
   for(const R of OW.roads){const P=R.pts;for(let i=0;i<P.length;){let j=i;while(j<P.length&&P[j][3]===P[i][3])j++;
       if(P[i][3]===2){const run=P.slice(Math.max(0,i-1),Math.min(P.length,j+1));OW.tunnels.push({pts:run});
-        const td=new Map();for(let q=0;q<run.length-1;q++){const a=run[q],b=run[q+1];owEach(a[0],a[1],R.hw+8,(k,x,z)=>{const [d,tt]=owSegD(x,z,a[0],a[1],b[0],b[1]);if((q===0&&tt<=0)||(q===run.length-2&&tt>=1))return;if(d<R.hw+3&&d<(td.get(k)??1e9)){td.set(k,d);OW.tun.set(k,a[2]+(b[2]-a[2])*tt)}})}
+        const td=new Map();for(let q=0;q<run.length-1;q++){const a=run[q],b=run[q+1];owEach(a[0],a[1],R.hw+8,(k,x,z)=>{const [d,tt]=owSegD(x,z,a[0],a[1],b[0],b[1]);if(q===0||q===run.length-2||(q===1&&tt<=0)||(q===run.length-3&&tt>=1))return;if(d<R.hw+3&&d<(td.get(k)??1e9)){td.set(k,d);OW.tun.set(k,a[2]+(b[2]-a[2])*tt)}})}
         for(const [k] of td){const f=OW.tun.get(k);if(H[k]<f+.6)H[k]=f}
         for(const e of [run.slice(0,9),run.slice(-9)])for(let q=0;q<e.length-1;q++){const a=e[q],b=e[q+1];owEach(a[0],a[1],R.hw+3,(k,x,z)=>{if(owSegD(x,z,a[0],a[1],b[0],b[1])[0]<R.hw+1.5&&H[k]<a[2]+12)F[k]|=16})}}
       if(P[i][3]===1){const run=P.slice(Math.max(0,i-1),Math.min(P.length,j+1));OW.bridges.push({pts:run,hw:R.hw});for(let q=0;q<run.length-1;q++){const a=run[q],b=run[q+1];owEach(a[0],a[1],R.hw+8,(k,x,z)=>{if(owSegD(x,z,a[0],a[1],b[0],b[1])[0]<R.hw+5)F[k]|=4})}
@@ -18047,7 +18056,7 @@ function owGen(){if(OW.ready)return;const t0=performance.now(),G=OW_G;
   /* Flugplatz, Rennoval */
   for(let i=0;i<3;i++){const x=A.x-200+i*90,z=A.z-110;bAdd(x,z-26,x+60,z+26,A.lv,14,'#b8bcc2','h')}
   bAdd(A.x+120,A.z-95,A.x+132,A.z-83,A.lv,24,'#d8dadc','b');bAdd(A.x+70,A.z-100,A.x+118,A.z-80,A.lv,8,'#cfd3d8','b');
-  bAdd(O.x-120,O.z-O.b-60,O.x+120,O.z-O.b-36,O.lv,10,'#d0d4da','g');
+  bAdd(O.x-120,O.z+O.b+36,O.x+120,O.z+O.b+60,O.lv,10,'#d0d4da','g');{const ez=O.z-O.b-30;bAdd(O.x-9.4,ez-.4,O.x-8.6,ez+.4,O.lv,7.8,'#30343a','w');bAdd(O.x+8.6,ez-.4,O.x+9.4,ez+.4,O.lv,7.8,'#30343a','w');bAdd(O.x-9.4,ez-.55,O.x+9.4,ez+.55,O.lv+6,1.9,'#1b1d22','w');OW.signs=[{x:O.x,z:ez-.57,y:O.lv+6.95,w:17.6,h:1.7,txt:'RENNOVAL',ry:Math.PI},{x:O.x,z:ez+.57,y:O.lv+6.95,w:17.6,h:1.7,txt:'RENNOVAL',ry:0}];OW.decals.push({x:O.x,z:O.z+O.b,w:3,d:18,y:O.lv+.06,k:'finish'})};
   /* Leuchtturm, Gipfel */
   OW.lh={x:lh[0],z:lh[1],y:owHg(lh[0],lh[1])};bAdd(lh[0]-4,lh[1]-4,lh[0]+4,lh[1]+4,OW.lh.y,0,'#fff','l');
   const top=M=>{let best=[0,0,-1e9];for(const p of M.p)owEach(p[0],p[1],M.w*1.2,(k,x,z)=>{if((x|0)%20===0&&(z|0)%20===0&&H[k]>best[2]&&!(F[k]&1))best=[x,z,H[k]]});return {n:M.n,x:best[0],z:best[1],y:best[2]}};
@@ -18081,7 +18090,7 @@ function owEachW(cx,cz,R,fn){const i0=Math.max(0,Math.floor((cx-R+OW_H)/10)),i1=
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)fn(j*OW_WN+i,-OW_H+i*10,-OW_H+j*10)}
 /* ---------- Höhe für die Physik (Tunnelboden, Brücken) ---------- */
 sbxH=function(x,z,y){if(!OW.H)return 0;let h=owHg(x,z);
-  if(y!==undefined&&OW.tun.size){const f=owFloor(x,z);if(f!==undefined&&y<f+4.5&&h>f+.5)return f}
+  if(y!==undefined&&OW.tun.size){const f=owFloor(x,z);if(f!==undefined&&y<f+4.5&&h>f+.05)return f}
   const L=OW.bk.get(Math.floor((x+OW_H)/100)*1000+Math.floor((z+OW_H)/100));
   if(L){let best=null,bd=1e9;for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,l2=dx*dx+dz*dz||1,t=((x-s.ax)*dx+(z-s.az)*dz)/l2;if(t<-.02||t>1.02)continue;const d=Math.abs((x-s.ax)*dz-(z-s.az)*dx)/Math.sqrt(l2);if(d<=s.hw&&d<bd){bd=d;best=s.la+(s.lb-s.la)*clamp(t,0,1)}}
     if(best!==null&&(y===undefined||y>best-3))h=Math.max(h,best)}
@@ -18268,11 +18277,13 @@ function owStatic(){const W=SBX.W,sc=W.scene,grp=W.ow=new THREE.Group();sc.add(g
       const r=new THREE.Group();r.position.set(-4.3,70.5,0);const hub=new THREE.Mesh(new THREE.SphereGeometry(1.1,10,8),white);r.add(hub);for(let i=0;i<3;i++){const bl=new THREE.Mesh(new THREE.BoxGeometry(.3,25,1.3).translate(0,13,0),white);bl.rotation.x=i/3*TAU;r.add(bl)}
       r.rotation.x=p.cx*.37;g.add(r);W.rotors.push(r);g.rotation.y=.35}
     g.traverse(o=>{if(o.isMesh)o.castShadow=true});grp.add(g)}
-  for(const d of OW.decals){const tex=d.k==='lot'?owTex((g,w,h)=>{g.fillStyle='#4f5156';g.fillRect(0,0,w,h);g.strokeStyle='#dcdcdc';g.lineWidth=2;for(let x=6;x<w;x+=11){for(const y0 of [.56,.86]){g.beginPath();g.moveTo(x,h*y0);g.lineTo(x,h*y0+22);g.stroke()}}},256,256):d.k==='pitch'?owTex((g,w,h)=>{for(let i=0;i<10;i++){g.fillStyle=i%2?'#3f8f3a':'#479a40';g.fillRect(i*w/10,0,w/10,h)}g.strokeStyle='#f4f4f4';g.lineWidth=3;g.strokeRect(6,6,w-12,h-12);g.beginPath();g.moveTo(w/2,6);g.lineTo(w/2,h-6);g.stroke();g.beginPath();g.arc(w/2,h/2,26,0,TAU);g.stroke();g.strokeRect(6,h/2-40,40,80);g.strokeRect(w-46,h/2-40,40,80)},320,200)
+  for(const d of OW.decals){const tex=d.k==='finish'?owTex((g,w,h)=>{for(let y=0;y<12;y++)for(let x=0;x<2;x++){g.fillStyle=(x+y)%2?'#111':'#f4f4f4';g.fillRect(x*w/2,y*h/12,w/2,h/12)}},32,192):d.k==='lot'?owTex((g,w,h)=>{g.fillStyle='#4f5156';g.fillRect(0,0,w,h);g.strokeStyle='#dcdcdc';g.lineWidth=2;for(let x=6;x<w;x+=11){for(const y0 of [.56,.86]){g.beginPath();g.moveTo(x,h*y0);g.lineTo(x,h*y0+22);g.stroke()}}},256,256):d.k==='pitch'?owTex((g,w,h)=>{for(let i=0;i<10;i++){g.fillStyle=i%2?'#3f8f3a':'#479a40';g.fillRect(i*w/10,0,w/10,h)}g.strokeStyle='#f4f4f4';g.lineWidth=3;g.strokeRect(6,6,w-12,h-12);g.beginPath();g.moveTo(w/2,6);g.lineTo(w/2,h-6);g.stroke();g.beginPath();g.arc(w/2,h/2,26,0,TAU);g.stroke();g.strokeRect(6,h/2-40,40,80);g.strokeRect(w-46,h/2-40,40,80)},320,200)
       :owTex((g,w,h)=>{g.fillStyle='#b9b2a6';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8)for(let x=(y/8%2)*6;x<w;x+=12){g.fillStyle=`rgb(${170+Math.random()*40|0},${164+Math.random()*36|0},${150+Math.random()*34|0})`;g.fillRect(x,y,11,7)}g.strokeStyle='#8f877a';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6)},256,256);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(d.w,d.d),new THREE.MeshLambertMaterial({map:tex,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));m.rotation.x=-Math.PI/2;m.position.set(d.x,d.y,d.z);m.receiveShadow=true;grp.add(m)}
   if(OW.lamps.length){const lg=owGeoM([[new THREE.CylinderGeometry(.09,.14,7,6).translate(0,3.5,0),[.36,.38,.4]],[new THREE.BoxGeometry(1.7,.12,.12).translate(.8,6.95,0),[.36,.38,.4]],[new THREE.BoxGeometry(.85,.2,.38).translate(1.55,6.85,0),[1,.97,.85]]]);
     const im=W.lampM=new THREE.InstancedMesh(lg,new THREE.MeshLambertMaterial({vertexColors:true}),OW.lamps.length);OW.lamps.forEach((l,i)=>{q4.setFromAxisAngle(Y,Math.atan2(-l[4],l[3]));im4.compose(v3.set(l[0],l[2],l[1]),q4,s3.set(1,1,1));im.setMatrixAt(i,im4)});im.visible=!!GP.lamps;grp.add(im)}
+  for(const sg of OW.signs||[]){const tex=owTex((g,w,h)=>{g.fillStyle='#e10600';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font="900 italic 50px 'Barlow Condensed',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(sg.txt,w/2,h/2+2)},512,52);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(sg.w,sg.h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(sg.x,sg.y,sg.z);m.rotation.y=sg.ry;grp.add(m)}
   /* Ampeln */
   W.tl=null;if(OW.tls.length){const L=[];for(const t of OW.tls){const {x,z,y,hx,hz}=t;
       L.push([x-hx-1.2,z+hz+1,-1,0,0,t.ph],[x+hx+1.2,z-hz-1,1,0,0,t.ph],[x-hx-1,z-hz-1.2,0,-1,1,t.ph],[x+hx+1,z+hz+1.2,0,1,1,t.ph])}
@@ -18344,7 +18355,7 @@ function owPush(B,nx,nz,pen){B.p.x+=nx*pen;B.p.z+=nz*pen;const vn=B.v.x*nx+B.v.z
   /* Tunnelwände */
   const f=owFloor(p.x,p.z);if(f!==undefined&&p.y<f+5){if(!B.tun||!OW.tunnels[B.tun.t]){let best=null;OW.tunnels.forEach((T,ti)=>T.pts.forEach((q,qi)=>{const d=Math.hypot(q[0]-p.x,q[1]-p.z);if(!best||d<best.d)best={t:ti,i:qi,d}}));B.tun=best}
     const T=OW.tunnels[B.tun.t].pts;let bi=Math.min(B.tun.i,T.length-2),bd=1e9;for(let q=Math.max(0,bi-6);q<Math.min(T.length-1,bi+6);q++){const [d]=owSegD(p.x,p.z,T[q][0],T[q][1],T[q+1][0],T[q+1][1]);if(d<bd){bd=d;bi=q}}B.tun.i=bi;
-    if(bd>4.6){const a=T[bi],b=T[bi+1],[,t]=owSegD(p.x,p.z,a[0],a[1],b[0],b[1]),cx=a[0]+(b[0]-a[0])*t,cz=a[1]+(b[1]-a[1])*t;owPush(B,(cx-p.x)/bd,(cz-p.z)/bd,bd-4.6)}}else B.tun=null;
+    if(bd>4.6){const a=T[bi],b=T[bi+1],[,t]=owSegD(p.x,p.z,a[0],a[1],b[0],b[1]),cx=a[0]+(b[0]-a[0])*t,cz=a[1]+(b[1]-a[1])*t,inside=!((bi===0&&t<.35)||(bi>=T.length-2&&t>.65))&&p.y<owHg(p.x,p.z)-2.5;if(inside)owPush(B,(cx-p.x)/bd,(cz-p.z)/bd,Math.min(.5,bd-4.6))}}else B.tun=null;
   /* Wasser: Auftrieb und Bremsen */
   const wl=owWater(p.x,p.z);if(wl>-1e8&&p.y<wl+.5&&p.y>owHg(p.x,p.z)-2.5){const k=Math.exp(-dt*1.8);B.v.x*=k;B.v.z*=k;B.v.y=B.v.y*Math.exp(-dt*3)+(wl+.1-p.y)*9*dt;B.w.multiplyScalar(Math.exp(-dt*2));B.wet=true}else B.wet=false}}
 /* Aufrichten im Wasser → nächste Straße; Start mit richtiger Richtung */
@@ -18406,7 +18417,7 @@ sbnCompass=function(){const cv=$('sbxCmpC'),W=SBX.W,B=SBX.B;if(!cv||!W||!B)retur
   g.globalAlpha=1};
 /* ---------- Weltkarte (Vollbild) ---------- */
 function owMapOpen(){if(!OW.ready)return;let el=$('owMap');if(el){el.remove();return}el=document.createElement('div');el.id='owMap';
-  el.innerHTML=`<div class="owMapC"><canvas id="owMapCv"></canvas></div><div class="owMapS"><small>${tl('OPEN WORLD')}</small><h3>${tl('Weltkarte')}</h3><p class="mut sm">${tl('Klicke auf einen Ort, um ihn zu markieren. Entdeckte Orte erreichst du per Schnellreise.')}</p><div id="owMapL"></div><button class="btn" data-owm="close">${tl('Schließen')} <kbd>K</kbd></button></div>`;
+  el.innerHTML=`<div class="owMapC"><canvas id="owMapCv"></canvas></div><div class="owMapS"><small>${tl('OPEN WORLD')}</small><h3>${tl('Weltkarte')}</h3><p class="mut sm">${tl('Klicke auf einen Ort oder irgendwo auf die Karte – das Navi führt dich auf dem schnellsten Weg dorthin. Entdeckte Orte erreichst du per Schnellreise.')}</p><div id="owMapL"></div><button class="btn" data-owm="close">${tl('Schließen')} <kbd>K</kbd></button></div>`;
   $('sbx').appendChild(el);owMapPaint()}
 function owMapList(){const by={};for(const p of OW.poi)(by[p.k]=by[p.k]||[]).push(p);
   return Object.keys(by).map(k=>`<h4>${tl(k==='Stadt'?'STÄDTE':k==='See'?'SEEN':k==='Gipfel'?'GIPFEL':k==='Anlage'?'ANLAGEN':k==='Fluss'?'FLÜSSE':k==='Tunnel'?'TUNNEL':'ORTE')}</h4>`+by[k].map(p=>{const d=OWD.set.has(p.id);
@@ -18450,7 +18461,7 @@ sbnHTML=function(){const A=acc42();
   if(!SBW.auto&&!sbnOn())return `<p class="mut sm">${tl('Du fährst offline.')}</p><div class="sbxBtns"><button class="btn primary" data-sbxa="owon">${tl('Online gehen')}</button></div>`;
   if(NET.joining||!sbnOn())return `<p class="mut sm">${esc(SBW.st||tl('Verbinde mit der Online-Welt …'))}</p>`;
   const pl=NET.players.map(p=>`<div class="sbxPl"><s style="background:${p.col||'#aaa'}">${esc(owInit(p.name))}</s><b>${esc(p.name)}</b>${p.id===NET.myId?`<em>${tl('Du')}</em>`:''}</div>`).join('');
-  return `<p class="sm owOn"><i></i>${NET.players.length} ${tl(NET.players.length===1?'Spieler online':'Spieler online')}</p><div class="sbxPls">${pl}</div><p class="mut sm">${tl('Alle Spieler fahren in derselben Welt. Wer die Sandbox öffnet, kommt automatisch dazu.')}</p>
+  return `<p class="sm owOn"><i></i>${NET.players.length} ${tl(NET.players.length===1?'Spieler online':'Spieler online')}</p><div class="sbxPls">${pl}</div><p class="mut sm">${tl('Alle Spieler fahren in derselben Welt. Wer die Open World öffnet, kommt automatisch dazu.')}</p>
     <div class="sbxBtns"><button class="btn" data-sbxa="owoff">${tl('Offline fahren')}</button></div>`};
 function sbnSigX(){return sbnSig()+'|'+SBW.st+'|'+SBW.auto}
 {const o=sbnPaintNet;sbnPaintNet=function(){const el=$('sbxNet');if(!el)return;const s=sbnSigX();if(s===SBN.sigX)return;SBN.sigX=s;el.innerHTML=sbnHTML()}}
@@ -18498,7 +18509,7 @@ Object.assign(EN,{'GRAFIK':'GRAPHICS','Grafik':'Graphics','Niedrig':'Low','Mitte
  'Flugplatz':'Airfield','Rennoval':'Race oval','Stuntpark':'Stunt park','Leuchtturm':'Lighthouse','Ostkap':'East Cape','Sandstrand':'Sandy beach',
  'Online gibt es nur mit Konto – du fährst gerade allein.':'Online needs an account – you are driving alone.','Du fährst offline.':'You are driving offline.','Online gehen':'Go online','Offline fahren':'Drive offline',
  'Verbinde mit der Online-Welt …':'Connecting to the online world …','Suche die Online-Welt …':'Looking for the online world …','Öffne die Online-Welt …':'Opening the online world …','Spieler online':'players online',
- 'Alle Spieler fahren in derselben Welt. Wer die Sandbox öffnet, kommt automatisch dazu.':'All players drive in the same world. Anyone who opens the sandbox joins automatically.','Open World':'Open World','Spieler':'players',
+ 'Alle Spieler fahren in derselben Welt. Wer die Open World öffnet, kommt automatisch dazu.':'All players drive in the same world. Anyone who opens the sandbox joins automatically.','Open World':'Open World','Spieler':'players',
  'Im Wasser – R bringt dich zur Straße':'In the water – R takes you to the road','Die Insel wird erzeugt …':'Generating the island …'});
 
 document.addEventListener('click',e=>{if(!SBX.on)return;const a=e.target.closest&&e.target.closest('[data-owg]');if(!a)return;e.preventDefault();e.stopPropagation();a.blur();
@@ -18529,6 +18540,63 @@ function owTlTick(){const T=SBX.W&&SBX.W.tl;if(!T)return;_owC=_owC||new THREE.Co
   if(ch)for(const m of T.M)m.instanceColor.needsUpdate=true}
 let _owC;
 {const o=sbxSync;sbxSync=function(dt){o.apply(this,arguments);try{const W=SBX.W;if(W&&W.shoreU)W.shoreU.value+=(dt||0);owTlTick();owSkid(dt||0)}catch(e){console.error(e)}}}
+
+/* ---- 67.0: Bodenneigung mit Höhe (Brücken/Tunnel), Esc, schnellere Autos -- */
+sbxNorm=function(x,z,o,y){const e=.6;if(y===undefined){const hx=sbxH(x+e,z)-sbxH(x-e,z),hz=sbxH(x,z+e)-sbxH(x,z-e);return o.set(-hx/(2*e),1,-hz/(2*e)).normalize()}
+  const h0=sbxH(x,z,y+.5),g=(a,b)=>{const h=sbxH(a,b,y+.5);return Math.abs(h-h0)>.5?h0:h};return o.set(-(g(x+e,z)-g(x-e,z))/(2*e),1,-(g(x,z+e)-g(x,z-e))/(2*e)).normalize()};
+for(const c of SBX_CARS){c.pow*=1.6;c.vmax*=1.3}
+{const o=sbxKey;sbxKey=function(e,down){if(SBX.on&&down&&(e.key||'').toLowerCase()==='escape'&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))){e.preventDefault();e.stopImmediatePropagation();
+  const m=$('owMap');if(m){m.remove();return}
+  SBX.panel=!SBX.panel;$('sbx').classList.toggle('noPanel',!SBX.panel);return}return o.apply(this,arguments)}}
+/* ---- 67.0: Navi – schnellster Weg über die Straßen ------------------------ */
+const NAV={g:null,route:null,t:0,mesh:null,last:''};
+function navGraph(){if(NAV.g)return NAV.g;const X=[],Z=[],Y=[],adj=[],hash=new Map(),SP={main:25,ring:13,city:13.9,oval:20};const key=(x,z)=>Math.floor(x/10)*100003+Math.floor(z/10);
+  const add=(a,b,w)=>{adj[a].push(b,w);adj[b].push(a,w)};const pieces=[];
+  for(const R of OW.roads){if(!(R.k in SP))continue;const ids=[];for(const p of R.pts){const id=X.length;X.push(p[0]);Z.push(p[1]);Y.push(p[2]);adj.push([]);ids.push(id);const k=key(p[0],p[1]);(hash.get(k)||hash.set(k,[]).get(k)).push(id)}
+    for(let i=0;i<ids.length-1;i++){const a=ids[i],b=ids[i+1];add(a,b,Math.hypot(X[b]-X[a],Z[b]-Z[a])/SP[R.k])}pieces.push(ids)}
+  const pc=new Int32Array(X.length);pieces.forEach((ids,pi)=>ids.forEach(id=>pc[id]=pi));
+  const near=(id,r,fn)=>{const cx=Math.floor(X[id]/10),cz=Math.floor(Z[id]/10);for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++){const L=hash.get(a*100003+b);if(L)for(const j of L)if(pc[j]!==pc[id]&&Math.abs(Y[j]-Y[id])<3){const d=Math.hypot(X[j]-X[id],Z[j]-Z[id]);if(d<r)fn(j,d)}}};
+  pieces.forEach(ids=>{ids.forEach((id,i)=>{const end=i===0||i===ids.length-1;let bj=-1,bd=1e9;near(id,end?9:3.2,(j,d)=>{if(end){if(d<bd){bd=d;bj=j}}else add(id,j,d/10)});if(bj>=0)add(id,bj,bd/10)})});
+  return NAV.g={X,Z,Y,adj,hash,key}}
+function navNearest(x,z,r){const G=navGraph();let best=-1,bd=1e9;const cx=Math.floor(x/10),cz=Math.floor(z/10),R=Math.ceil(r/10);
+  for(let a=cx-R;a<=cx+R;a++)for(let b=cz-R;b<=cz+R;b++){const L=G.hash.get(a*100003+b);if(L)for(const j of L){const d=Math.hypot(G.X[j]-x,G.Z[j]-z);if(d<bd){bd=d;best=j}}}
+  if(best<0)for(let j=0;j<G.X.length;j++){const d=Math.hypot(G.X[j]-x,G.Z[j]-z);if(d<bd){bd=d;best=j}}return best}
+function navRoute(s,t){const G=navGraph(),n=G.X.length,dist=new Float32Array(n).fill(1e9),prev=new Int32Array(n).fill(-1),H=[];const hv=i=>Math.hypot(G.X[i]-G.X[t],G.Z[i]-G.Z[t])/25;
+  const push=(i,f)=>{H.push([f,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
+  const pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a=2*c+1,b=a+1;let m=c;if(a<H.length&&H[a][0]<H[m][0])m=a;if(b<H.length&&H[b][0]<H[m][0])m=b;if(m===c)break;[H[m],H[c]]=[H[c],H[m]];c=m}}return top};
+  dist[s]=0;push(s,hv(s));while(H.length){const [,u]=pop();if(u===t)break;const A=G.adj[u];for(let k=0;k<A.length;k+=2){const v=A[k],d=dist[u]+A[k+1];if(d<dist[v]){dist[v]=d;prev[v]=u;push(v,d+hv(v))}}}
+  if(prev[t]<0&&s!==t)return null;const P=[];for(let u=t;u>=0;u=prev[u])P.push([G.X[u],G.Z[u],G.Y[u]]);return {pts:P.reverse(),time:dist[t]}}
+function navTurn(P,i0){let acc=0;const hd=(a,b)=>Math.atan2(P[b][1]-P[a][1],P[b][0]-P[a][0]);
+  for(let i=Math.max(2,i0+1);i<P.length-3;i++){acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(acc>1500)break;const a=Math.max(0,i-3),b=Math.min(P.length-1,i+3);
+    let d=hd(i,b)-hd(a,i);d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)>.6)return {d:acc,dir:d>0?1:-1}}return null}
+function navTick(dt){const B=SBX.B,W=SBX.W;let el=$('owNav');if(!B||!W||!OW.ready)return;
+  if(!OW.wp){if(el)el.remove();if(NAV.mesh){NAV.mesh.parent&&NAV.mesh.parent.remove(NAV.mesh);NAV.mesh.geometry.dispose();NAV.mesh=null}NAV.route=null;NAV.wp=null;return}
+  const dw=Math.hypot(OW.wp.x-B.p.x,OW.wp.z-B.p.z);if(dw<35){sbxToast(tl('Ziel erreicht'));OW.wp=null;return}
+  let ci=0;if(NAV.route){let bd=1e9;const P=NAV.route.pts;for(let i=Math.max(0,NAV.ci-5);i<Math.min(P.length,NAV.ci+40);i++){const d=Math.hypot(P[i][0]-B.p.x,P[i][1]-B.p.z);if(d<bd){bd=d;ci=i}}NAV.ci=ci;NAV.off=bd}
+  if((NAV.t-=dt)<=0||NAV.wp!==OW.wp||!NAV.route||NAV.off>28){NAV.t=2;NAV.wp=OW.wp;const s=navNearest(B.p.x,B.p.z,80),t=navNearest(OW.wp.x,OW.wp.z,300);NAV.route=s>=0&&t>=0?navRoute(s,t):null;NAV.ci=0;ci=0;NAV.off=0;
+    if(NAV.mesh){NAV.mesh.parent&&NAV.mesh.parent.remove(NAV.mesh);NAV.mesh.geometry.dispose();NAV.mesh=null}
+    if(NAV.route){const P=NAV.route.pts,pos=[],idx=[];for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*.9,nz=dx/l*.9,y=sbxH(P[i][0],P[i][1],P[i][2]+1)+.22;
+        pos.push(P[i][0]+nx,y,P[i][1]+nz,P[i][0]-nx,y,P[i][1]-nz);if(i)idx.push(2*i-2,2*i-1,2*i,2*i,2*i-1,2*i+1)}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
+      NAV.mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x2fd3ff,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-10}));NAV.mesh.renderOrder=4;NAV.mesh.frustumCulled=false;W.scene.add(NAV.mesh)}}
+  if(!el){el=document.createElement('div');el.id='owNav';$('sbx').appendChild(el)}
+  let h;if(!NAV.route)h=`<div class="nvI">✕</div><div><b>${tl('Keine Route')}</b><small>${tl('Fahre zu einer Straße')}</small></div>`;
+  else{const P=NAV.route.pts;let rest=0;for(let i=ci+1;i<P.length;i++)rest+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);rest+=Math.hypot(OW.wp.x-P[P.length-1][0],OW.wp.z-P[P.length-1][1]);
+    const tn=navTurn(P,ci),fm=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':(Math.round(m/10)*10)+' m',min=Math.max(1,Math.round(rest/22/60));
+    h=`<div class="nvI">${tn&&tn.d<400?(tn.dir>0?'↱':'↰'):'↑'}</div><div><b>${tn&&tn.d<400?(tl(tn.dir>0?'Rechts abbiegen':'Links abbiegen')+' · '+fm(tn.d)):tl('Der Straße folgen')}</b><small>${fm(rest)} · ${min} min · ${tl('Ziel')}: ${esc(tl((OW.poi.find(p=>p.id===OW.wp.id)||{}).n||'Markierung'))}</small></div><button data-owm="navx" title="${tl('Navi beenden')}">✕</button>`}
+  if(h!==NAV.last){el.innerHTML=h;NAV.last=h}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-owm="navx"]');if(a){e.preventDefault();e.stopPropagation();OW.wp=null}},true);
+{const o=owMarks;owMarks=function(g,P,S,r){try{if(NAV.route&&OW.wp){const R=NAV.route.pts;g.save();g.strokeStyle='#2fd3ff';g.lineWidth=Math.max(3,r*.45);g.lineJoin=g.lineCap='round';g.beginPath();for(let i=NAV.ci||0;i<R.length;i++){const [a,b]=P(R[i][0],R[i][1]);i>(NAV.ci||0)?g.lineTo(a,b):g.moveTo(a,b)}g.stroke();g.restore()}}catch(_){}return o.apply(this,arguments)}}
+{const o=sbxSync;sbxSync=function(dt){o.apply(this,arguments);try{navTick(dt||0)}catch(e){console.error(e)}}}
+Object.assign(EN,{'Ziel erreicht':'Destination reached','Keine Route':'No route','Fahre zu einer Straße':'Drive to a road','Rechts abbiegen':'Turn right','Links abbiegen':'Turn left','Der Straße folgen':'Follow the road','Ziel':'Destination','Markierung':'Marker','Navi beenden':'End navigation',
+ 'Klicke auf einen Ort oder irgendwo auf die Karte – das Navi führt dich auf dem schnellsten Weg dorthin. Entdeckte Orte erreichst du per Schnellreise.':'Click a place or anywhere on the map – the satnav guides you the fastest way. Discovered places can be reached by fast travel.'});
+/* ---- 67.0: Fahrstabilität (ESP): kein Wegdrehen nach Lenkimpulsen ---------- */
+{const o=sbxStep;let fw,up,vh;sbxStep=function(dt){o.apply(this,arguments);try{if(!fw){fw=new THREE.Vector3();up=new THREE.Vector3();vh=new THREE.Vector3()}const B=SBX.B,K=SBX.k;if(!B||!B.wh)return;
+  const on=B.wh.filter(w=>w.on).length;if(on<3||K.hb)return;up.set(0,1,0).applyQuaternion(B.q);if(up.y<.6)return;fw.set(1,0,0).applyQuaternion(B.q);fw.addScaledVector(up,-fw.dot(up)).normalize();
+  vh.copy(B.v).addScaledVector(up,-B.v.dot(up));const v=vh.length();if(v<6)return;const vf=vh.dot(fw);if(vf<4)return;
+  if(!B.wb){let a=1e9,b=-1e9;for(const w of B.wh){a=Math.min(a,w.mount.x);b=Math.max(b,w.mount.x)}B.wb=Math.max(1.8,b-a)}
+  const mu=(B.def.mu||1)*9.81,rd=clamp(vf*Math.tan(B.st||0)/B.wb,-mu/v*1.1,mu/v*1.1),wy=B.w.dot(up),k=Math.min(1,dt*6);B.w.addScaledVector(up,(rd-wy)*k);
+  const cr=fw.clone().cross(vh).dot(up)/v,beta=Math.asin(clamp(cr,-1,1));if(Math.abs(beta)>.02){const turn=-Math.sign(beta)*Math.min(Math.abs(beta),dt*2.2);B.v.applyAxisAngle(up,turn)}}catch(_){}}}
 
 /* =====================================================================
    66.3 – Startbildschirm neu angeordnet (altes Kachel-Design bleibt):
